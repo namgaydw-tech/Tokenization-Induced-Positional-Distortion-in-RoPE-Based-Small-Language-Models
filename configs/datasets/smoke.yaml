@@ -1,0 +1,8 @@
+name: DATA-SMOKE-001
+kind: deterministic_generated
+target_utf8_bytes: 1048576
+seed: 2027
+domains: [natural, code, science, logs, math]
+split: {train: 0.8, validation: 0.1, test: 0.1}
+output_format: parquet
+compression: zstd

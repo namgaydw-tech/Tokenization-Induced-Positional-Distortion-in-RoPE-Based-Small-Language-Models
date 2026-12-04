@@ -97,3 +97,33 @@ smoke test passes below 5.2 GiB allocated VRAM; checkpoint resume reproduces the
 next-step loss within tolerance; all three tokenizer reconstructions pass the
 common-valid-subset policy; and one pilot completes with artifact hashes.
 
+## Phase II–IV amendments (2026-12-04)
+
+The decoder computes CA positions from the count of complete Unicode code points
+in the byte stream of the available prefix. If a token begins mid-code-point,
+its start is the index of that code point. The teacher-forced path uses the same
+ID-prefix protocol. Raw offsets are checked for agreement and disagreement is
+reported. NFC differences, unknown tokens, and ambiguous reserved-token text
+can exclude a document from exact reconstruction. BPE, WordPiece and Unigram
+keep their frozen segmentation families. For the adapted WordPiece decoder,
+strip continuation markers before inverting the byte alphabet. Record this
+configuration separately from the historical WordPiece decoder. Literal hash
+runs can collide with the historical continuation marker. The reversible
+WordPiece variant trains with a continuation marker outside the byte alphabet,
+which removes that ambiguity from its vocabulary.
+
+For intrinsic analyses use identical raw anchors across tokenizers, compare
+interior quartile anchors with word spans, and retain both unaligned and
+multi-token cases. Report per-tokenizer normalization as a sensitivity analysis.
+The shared scale divides training units by the average token count across the
+three tokenizer families. Use separate training scales for bytes and code points.
+For the single-tokenizer feasibility pilot, fit global scale by least squares
+to the CA coordinates of training tokens. Match sample order, byte exposure and
+token counts across position variants.
+
+For likelihood comparisons, exact round trips and a common raw subset are
+necessary. Confirm identical scored bytes and context accounting and predefine
+whether likelihood means probability of the deterministic segmentation or
+probability marginalized over all token sequences decoding to that string.
+Neither definition is implemented as a cross-tokenizer metric in the pilot.
+

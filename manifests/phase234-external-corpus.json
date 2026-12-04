@@ -1,0 +1,62 @@
+{
+  "math": {
+    "bytes": 1000307,
+    "test": 201,
+    "train": 1514,
+    "validation": 205,
+    "actual_bytes": 1000307,
+    "target_bytes": 1000000,
+    "error": null,
+    "quota_met": true
+  },
+  "logs": {
+    "bytes": 1500051,
+    "validation": 736,
+    "test": 503,
+    "train": 28386,
+    "actual_bytes": 1500051,
+    "target_bytes": 1500000,
+    "error": null,
+    "quota_met": true
+  },
+  "science": {
+    "bytes": 2001715,
+    "validation": 70,
+    "train": 651,
+    "test": 69,
+    "actual_bytes": 2001715,
+    "target_bytes": 2000000,
+    "error": null,
+    "quota_met": true
+  },
+  "code": {
+    "bytes": 2511221,
+    "train": 14,
+    "validation": 11,
+    "test": 7,
+    "actual_bytes": 2511221,
+    "target_bytes": 2500000,
+    "error": null,
+    "quota_met": true
+  },
+  "natural": {
+    "bytes": 3001382,
+    "validation": 67,
+    "train": 553,
+    "test": 77,
+    "actual_bytes": 3001382,
+    "target_bytes": 3000000,
+    "error": null,
+    "quota_met": true
+  },
+  "parquet_sha256": "af21abf9f9dd0309e30094a14ffd81be1ccc041f8e79218366a24898ecf52d60",
+  "integrity": {
+    "records": 33064,
+    "groups": 3413,
+    "split_records": {
+      "test": 857,
+      "train": 31118,
+      "validation": 1089
+    }
+  }
+}

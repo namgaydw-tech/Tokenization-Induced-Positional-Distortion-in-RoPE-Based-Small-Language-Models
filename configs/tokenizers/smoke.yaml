@@ -1,0 +1,7 @@
+name: TOK-SMOKE-001
+families: [bpe, wordpiece, unigram]
+vocab_size: 1024
+special_tokens: ['[PAD]', '[UNK]', '[BOS]', '[EOS]']
+normalization: NFC
+pretokenization: byte_level_no_prefix_space
+training_split: train

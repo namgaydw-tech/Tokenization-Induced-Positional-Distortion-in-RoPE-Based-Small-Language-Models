@@ -32,3 +32,47 @@ citation chasing. Record search dates and exclusion reasons.
 - The current smoke corpus downloads neither source and is MIT-licensed generated
   content. These findings are candidate-source notes, not approval to redistribute.
 
+## Targeted follow-up (2026-12-04)
+
+- Selialia, Nzeyimana and Anwar explicitly study tokenization-induced distance
+  distortion in long-context multilingual translation. DCARPE conditions
+  position bias on sequence length and fragmentation. The overlap is direct at
+  the problem level. This project tests cumulative decoded-character positions
+  and matched positional controls in a small causal model across domains.
+  [ACL 2026](https://aclanthology.org/2026.acl-long.1696/)
+- Position Interpolation rescales token indices inside RoPE and supplies an
+  established comparison for global frequency rescaling.
+  [Chen et al.](https://arxiv.org/abs/2306.15595)
+- Position Engineering changes logical positions at inference while preserving
+  the text. Token-Conditioned RoPE explores alternative rotations and reports
+  mixed outcomes. These studies motivate controls and a cautious interpretation.
+  [He et al.](https://aclanthology.org/2024.emnlp-main.417/)
+  [Token-Conditioned RoPE](https://aclanthology.org/2026.insights-1.13/)
+- Word-pooled tokenization and token-internal position awareness use
+  character information at different stages of the model. They support
+  including tokenizer and granularity controls.
+  [Word-pooled tokenization](https://aclanthology.org/2023.findings-emnlp.662/)
+  [Token-internal position awareness](https://aclanthology.org/2025.acl-long.194/)
+
+The planned contribution is the controlled cross-domain benchmark and
+comparison. Priority for character-coordinate RoPE remains unresolved.
+
+## External pilot source verification
+
+FineWeb-Edu uses the versioned Hugging Face shard with its published ODC-By
+terms. The code loaders select Python files from pinned NumPy, pandas and
+CPython revisions with their repository license notices. GSM8K uses the MIT
+training JSONL and reserves the upstream test text for overlap checks. PLOS
+abstracts use DOI provenance, record hashes and attribution under PLOS terms.
+Loghub data is research-use material from the pinned GitHub fixtures and
+versioned Zenodo archive. All external text stays in local research artifacts.
+
+- [FineWeb-Edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu)
+  and [GSM8K](https://huggingface.co/datasets/openai/gsm8k)
+- [NumPy license](https://github.com/numpy/numpy/blob/main/LICENSE.txt),
+  [pandas license](https://github.com/pandas-dev/pandas/blob/main/LICENSE),
+  and [CPython license](https://github.com/python/cpython/blob/main/LICENSE)
+- [PLOS API](https://api.plos.org/text-and-data-mining.html),
+  [PLOS terms](https://plos.org/terms-of-use/),
+  and [Loghub archive terms](https://zenodo.org/records/8196385)
+

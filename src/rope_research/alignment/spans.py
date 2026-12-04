@@ -11,7 +11,7 @@ def intersecting_token_indices(
     return [
         index
         for index, (token_start, token_end) in enumerate(token_offsets)
-        if token_start < anchor_end and anchor_start < token_end
+        if token_start < token_end and token_start < anchor_end and anchor_start < token_end
     ]
 
 

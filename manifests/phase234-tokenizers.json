@@ -1,0 +1,32 @@
+{
+  "corpus_sha256": "af21abf9f9dd0309e30094a14ffd81be1ccc041f8e79218366a24898ecf52d60",
+  "shared_scales": [
+    3.455181001480705,
+    3.461140346253951
+  ],
+  "tokenizers": {
+    "bpe": {
+      "vocab": 8192,
+      "used": 7763,
+      "train_tokens": 1975470
+    },
+    "wordpiece": {
+      "vocab": 8192,
+      "used": 7589,
+      "train_tokens": 2002139
+    },
+    "unigram": {
+      "vocab": 8192,
+      "used": 7299,
+      "train_tokens": 2264688
+    }
+  },
+  "common_native": 0,
+  "common_adapted": 1534,
+  "common_reversible": 1943,
+  "held_out": 1946,
+  "reversible_wordpiece": {
+    "vocab": 8192,
+    "successful": 1943
+  }
+}

@@ -35,3 +35,23 @@ See [RESEARCH_PROTOCOL.md](RESEARCH_PROTOCOL.md),
 [EXPERIMENT_REGISTRY.md](EXPERIMENT_REGISTRY.md), and
 [reports/VERIFICATION_REPORT.md](reports/VERIFICATION_REPORT.md).
 
+## Phase II–IV commands
+
+```powershell
+$env:HF_HOME = 'D:/RoPE_Research/cache/hf'
+$env:MPLCONFIGDIR = 'D:/RoPE_Research/cache/matplotlib'
+python -m pip install -e '.[dev,research]'
+python -m rope_research.data.external D:/RoPE_Research/datasets/external-010
+python -m rope_research.benchmark D:/RoPE_Research/datasets/posdist-006/raw.parquet
+python -m rope_research.audit --corpus D:/RoPE_Research/datasets/external-010/corpus.parquet --output D:/RoPE_Research/experiments/external-audit --benchmark D:/RoPE_Research/datasets/posdist-006/raw.parquet
+python -m rope_research.cuda_probe
+```
+
+Run `python -m rope_research.pilot --help` for the bounded trainer. An existing
+checkpoint resumes automatically when corpus, tokenizer and options match.
+Pass `--stop-after` to test recovery with the same total step budget.
+The external manifest reports quota shortfalls and source errors. Inspect it
+before interpreting measurements or selecting the gated primary corpus scale.
+Artifacts and reproduction notes for the completed runs are indexed in
+`EXPERIMENT_REGISTRY.md` and `reports/PRELIMINARY_RESULTS.md`.
+

@@ -11,6 +11,7 @@ import tokenizers as tokenizers_package
 from tokenizers import Tokenizer, decoders, models, normalizers, pre_tokenizers, trainers
 
 SPECIAL_TOKENS = ["[PAD]", "[UNK]", "[BOS]", "[EOS]"]
+REVERSIBLE_PREFIX = "⟨CONT⟩"
 
 
 def _components() -> tuple[normalizers.Normalizer, pre_tokenizers.PreTokenizer, decoders.Decoder]:
@@ -22,9 +23,12 @@ def build_tokenizer(family: str) -> tuple[Tokenizer, trainers.Trainer]:
     if family == "bpe":
         tokenizer = Tokenizer(models.BPE(unk_token="[UNK]"))
         trainer = trainers.BpeTrainer(special_tokens=SPECIAL_TOKENS, show_progress=False)
-    elif family == "wordpiece":
-        tokenizer = Tokenizer(models.WordPiece(unk_token="[UNK]"))
-        trainer = trainers.WordPieceTrainer(special_tokens=SPECIAL_TOKENS, show_progress=False)
+    elif family in {"wordpiece", "wordpiece_reversible"}:
+        prefix = "##" if family == "wordpiece" else REVERSIBLE_PREFIX
+        tokenizer = Tokenizer(models.WordPiece(unk_token="[UNK]", continuing_subword_prefix=prefix))
+        trainer = trainers.WordPieceTrainer(
+            special_tokens=SPECIAL_TOKENS, show_progress=False, continuing_subword_prefix=prefix,
+        )
     elif family == "unigram":
         tokenizer = Tokenizer(models.Unigram())
         trainer = trainers.UnigramTrainer(unk_token="[UNK]", special_tokens=SPECIAL_TOKENS, show_progress=False)
@@ -36,7 +40,10 @@ def build_tokenizer(family: str) -> tuple[Tokenizer, trainers.Trainer]:
     # byte-level decoder is intentionally shared across families; any native
     # reconstruction mismatch is measured and excluded by the common-valid-
     # subset policy rather than hidden behind a family-specific rewrite.
-    tokenizer.decoder = decoder
+    tokenizer.decoder = (
+        decoders.Sequence([decoders.Replace(REVERSIBLE_PREFIX, ""), decoder])
+        if family == "wordpiece_reversible" else decoder
+    )
     return tokenizer, trainer
 
 

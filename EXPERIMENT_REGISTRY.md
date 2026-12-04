@@ -6,7 +6,13 @@
 | DATA-SMOKE-001 | Phase I | 1 MiB generated five-domain corpus, seed 2027 | COMPLETE | `manifests/smoke-001-dataset.json` |
 | TOK-SMOKE-001 | Phase II smoke | BPE/WP/Unigram, vocab 1,024 | COMPLETE WITH WARNING | `manifests/smoke-001-measurements.json` |
 | MATH-001 | Phase I | Distortion definitions and RoPE identity | IMPLEMENTED | CPU tests |
-| E01–E09 | Primary | 3 tokenizers × 3 position variants | BLOCKED | pilot criteria not yet met |
+| CUDA-001 | Phase III | Official CUDA 12.8 wheel, FP16/BF16 probe | COMPLETE | `reports/ENVIRONMENT.md` |
+| BENCH-006-v2 | Phase II | 6,000 generated paired retrieval prompts | COMPLETE | `benchmarks/DATASET_CARD.md` |
+| EXT-010 | Phase II | Five-domain external 10 MB corpus | COMPLETE | `manifests/phase234-external-corpus.json` |
+| TOK-EXT-8192 | Phase II | Matched external vocabulary and coverage audit | COMPLETE | `manifests/phase234-tokenizers.json` |
+| CUDA-PILOT-001 | Phase IV | 3 × 100-step BPE runs, BF16, seed 42 | COMPLETE | `reports/PRELIMINARY_RESULTS.md` |
+| CUDA-RESUME-001 | Phase IV | Resume standard RoPE after step 30 | COMPLETE | Loss and gradient history matched control |
+| E01–E09 | Primary | 3 tokenizers × 3 position variants | DEFERRED | External-data training budget and scoring protocol pending |
 
 Status values describe executable state, not scientific validation. Registry
 rows are updated only after evidence is preserved.

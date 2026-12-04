@@ -35,9 +35,10 @@ def apply_rope(x: Tensor, positions: Tensor, theta_base: float = 10_000.0) -> Te
         raise ValueError("x must have shape [batch, heads, sequence, even_dimension]")
     if positions.shape != (x.shape[0], x.shape[2]):
         raise ValueError("positions must have shape [batch, sequence]")
-    frequencies = inverse_frequencies(x.shape[-1], theta_base, x.device).to(x.dtype)
-    angles = positions[:, None, :, None].to(x.dtype) * frequencies[None, None, None, :]
-    even, odd = x[..., 0::2], x[..., 1::2]
+    dtype = torch.float64 if x.dtype == torch.float64 else torch.float32
+    frequencies = inverse_frequencies(x.shape[-1], theta_base, x.device)
+    angles = positions[:, None, :, None].to(dtype) * frequencies[None, None, None, :]
+    even, odd = x[..., 0::2].to(dtype), x[..., 1::2].to(dtype)
     cosine, sine = torch.cos(angles), torch.sin(angles)
     output = torch.empty_like(x)
     output[..., 0::2] = even * cosine - odd * sine

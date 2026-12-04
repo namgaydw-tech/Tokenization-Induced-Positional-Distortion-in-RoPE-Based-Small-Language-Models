@@ -21,3 +21,20 @@ Measurement artifact SHA-256:
 This verifies cache-stable reruns, not clean-room trainer determinism; the latter
 remains a documented limitation of the current native trainer path.
 
+## Phase II–IV checks
+
+The Windows CPU and CUDA environments each passed all 26 tests. Ruff passed
+on source, tests and scripts. The CUDA environment also passed `pip check`.
+
+| Check | Status | Evidence |
+|---|---|---|
+| Official CUDA wheel and GPU AMP | PASS | CUDA 12.8, device capability 8.9, FP16/BF16 optimizer steps |
+| Decoder parameter count | PASS | 5,245,184 trainable parameters |
+| Causality, padding and KV cache | PASS | CPU tests across all three modes |
+| CUDA resume reproducibility | PASS | 100 loss and gradient-norm pairs and all 26 final model tensors matched exactly |
+| 6,000 generated paired prompts | PASS | 18,000 tokenizer–record alignments across smoke tokenizers |
+| External 10 MB quotas and group isolation | PASS | 10,014,676 bytes, 33,064 records, zero exact duplicates or cross-split groups |
+| Matched external vocabularies | PASS | 8,192 entries on all families |
+| Exact raw reconstruction subset | WARNING | Historical common subset 0; reversible WordPiece common subset 1,943/1,946 |
+| Phase V likelihood metric | BLOCKED | Finalize scored text, EOS and context accounting before interpreting BPB |
+
