@@ -1,0 +1,46 @@
+{
+  "shared_scales": {
+    "character": 3.454875940667157,
+    "byte": 3.4608354424010184
+  },
+  "specific_scales": {
+    "bpe": {
+      "character": 3.639103192877641,
+      "byte": 3.6453804781290082
+    },
+    "wordpiece_reversible": {
+      "character": 3.5904717794678556,
+      "byte": 3.596665177772915
+    },
+    "unigram": {
+      "character": 3.174300121825492,
+      "byte": 3.1797756432059097
+    }
+  },
+  "training_tokens": {
+    "bpe": 1974739,
+    "wordpiece_reversible": 2001486,
+    "unigram": 2263894
+  },
+  "fertility": {
+    "bpe/math": 1.7523781504364029,
+    "bpe/logs": 4.519021739130435,
+    "bpe/science": 1.524733424196264,
+    "bpe/code": 2.897253274050973,
+    "bpe/natural": 1.7087340869302095,
+    "wordpiece_reversible/math": 1.7571344513092086,
+    "wordpiece_reversible/logs": 4.626358695652174,
+    "wordpiece_reversible/science": 1.536759400304658,
+    "wordpiece_reversible/code": 2.968676577497287,
+    "wordpiece_reversible/natural": 1.7257872781896384,
+    "unigram/math": 2.0377562028047467,
+    "unigram/logs": 5.113677536231884,
+    "unigram/science": 1.735548785376413,
+    "unigram/code": 3.3018764552800985,
+    "unigram/natural": 1.9283506602978364
+  },
+  "aligned_measurements": 26088,
+  "unaligned_intervals": 0,
+  "geometry_sha256": "d8bf07dfa5252395b1c81e00faee7ab04f7273cdd4469fe68f476ea31dc2e862",
+  "validation_manifest_sha256": "fc05c0a645fe7ef3f535907f03d6a5b716b7e556abd0187f7ef0c1b7441cb61f"
+}

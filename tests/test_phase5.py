@@ -5,6 +5,7 @@ import torch
 
 from rope_research.model import Decoder, ModelConfig
 from rope_research.phase5 import bpb, cost, evaluate, losses
+from rope_research.phase5_analysis import holm, paired_bootstrap, seed_effect
 from rope_research.phase5_data import Window, exact, selected, windows
 from rope_research.phase5_eval import greedy_batch, prepare
 from rope_research.tokenization.prefix import PrefixCodec
@@ -103,3 +104,14 @@ def test_retrieval_preserves_prompt_and_scores_only_candidate(tmp_path):
     ))
     assert len(greedy_batch(model, [prefix], codec, torch.device("cpu"), None)) == 1
     assert prepare({"text": text, "domain": "synthetic"}, ["123", "456"], tok, codec, 5) is None
+
+
+def test_seed_uncertainty_and_matched_pair_bootstrap_are_separate():
+    rows = [{"sample_id": f"{pair}-{index}", "pair_id": str(pair), "template_family": "A",
+             "common_fit": True, "exact_match": False} for pair in range(6) for index in range(2)]
+    improvement = [dict(row, exact_match=True) for row in rows[:-1]]
+    result = paired_bootstrap(rows, improvement, "exact_match", repetitions=30)
+    assert result == {"pairs": 5, "templates": 1, "delta": 1.0, "ci95": [1.0, 1.0]}
+    assert seed_effect([1])["p"] is None
+    assert seed_effect([1, 1, 1])["p"] == 0.25
+    assert holm({"x": 0.02, "y": 0.03, "z": 0.04}) == {"x": 0.06, "y": 0.06, "z": 0.06}

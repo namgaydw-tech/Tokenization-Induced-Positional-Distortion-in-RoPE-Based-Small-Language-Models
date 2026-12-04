@@ -162,9 +162,11 @@ def run(args):
     model.load_state_dict(state["model"])
     model.eval()
     args.output.mkdir(parents=True, exist_ok=True)
-    rows = load_frozen(args.corpus, args.frozen, args.tokenizer, family, "test")
-    score = evaluate(model, encode_rows(rows, tok, codec, fit["context"]), tok.token_to_id("[PAD]"),
-                     device, args.device == "cuda", 8)
+    score = None
+    if not args.retrieval_only:
+        rows = load_frozen(args.corpus, args.frozen, args.tokenizer, family, "test")
+        score = evaluate(model, encode_rows(rows, tok, codec, fit["context"]), tok.token_to_id("[PAD]"),
+                         device, args.device == "cuda", 8)
     results = retrieval(model, args.benchmark, fit, family, tok, codec, device)
     path = args.output / "retrieval.parquet"
     pq.write_table(pa.Table.from_pylist(results), path, compression="zstd")
@@ -177,7 +179,8 @@ def run(args):
         }
     atomic_json(args.output / "evaluation.json", {
         "identity": identity, "checkpoint_sha256": sha256_file(args.checkpoint),
-        "test_subset_sha256": sha256_file(args.frozen / "test.json"), "fit_sha256": sha256_file(args.fit),
+        "test_subset_sha256": sha256_file(args.frozen / "test.json") if score else None,
+        "fit_sha256": sha256_file(args.fit),
         "retrieval_sha256": sha256_file(path), "test": score, "retrieval": summary,
     })
 
@@ -187,4 +190,5 @@ if __name__ == "__main__":
     for name in ("checkpoint", "corpus", "tokenizer", "frozen", "benchmark", "fit", "output"):
         cli.add_argument(f"--{name}", type=Path, required=True)
     cli.add_argument("--device", choices=["cpu", "cuda"], default="cuda")
+    cli.add_argument("--retrieval-only", action="store_true")
     run(cli.parse_args())

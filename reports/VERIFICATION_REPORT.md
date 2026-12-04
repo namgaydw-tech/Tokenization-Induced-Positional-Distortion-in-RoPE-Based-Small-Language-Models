@@ -38,3 +38,18 @@ on source, tests and scripts. The CUDA environment also passed `pip check`.
 | Exact raw reconstruction subset | WARNING | Historical common subset 0; reversible WordPiece common subset 1,943/1,946 |
 | Phase V likelihood metric | BLOCKED | Finalize scored text, EOS and context accounting before interpreting BPB |
 
+## Phase V
+
+| Check | Result |
+|---|---|
+| Exact target accounting | PASS, identical validation and test byte denominators across the three families |
+| Canonical BPB, EOS, windowing and gradients | PASS, executable unit tests and real-data accounting |
+| Full prompt fit | PASS, 6,000 common-fit generated prompts at context 256 |
+| Real-data BF16 sweep | PASS, eight context and microbatch configurations |
+| Real-data matched pilots | PASS, three modes at 1,000,020 bytes each |
+| Real-data restart | PASS, bit-identical final model and per-step measurements against control |
+| Compute-budget cap | PASS, bounded CPU run stopped before the first over-budget update |
+| Primary release gate | PASS, evidence hash-bound to the corpus, protocol and subsets |
+| Primary E01 seed 42 | PASS, 6,192 updates and complete cross-domain test and retrieval artifacts |
+| Paired seed inference | PENDING, matched positional runs and replications are queued |
+

@@ -114,6 +114,8 @@ def cost(group, micro, parameters, config):
 def run(args):
     if args.micro < 1 or args.effective < args.micro:
         raise ValueError("require 1 <= micro <= effective")
+    if args.save_every < 1 or (args.stop_after is not None and args.stop_after < 1):
+        raise ValueError("checkpoint and stop intervals must be positive")
     if args.flops is not None and args.flops <= 0:
         raise ValueError("FLOP budget must be positive")
     device = torch.device(args.device)

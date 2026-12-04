@@ -22,4 +22,5 @@
 | Phase V benchmark and common-fit scoring | `phase5_eval.py` | Exact, answer-span and candidate scores |
 | Exposure and FLOP comparison budgets | `phase5_queue.py` | Independent explicit regimes |
 | Paired evidence and publication exports | `phase5_analysis.py` | Seed tests and template-stratified pair bootstrap |
+| Calibration and anchor boundaries for actual primary tokenizers | `phase5_geometry.py` | Validation-only measurement rows, scale provenance and vector figures |
 

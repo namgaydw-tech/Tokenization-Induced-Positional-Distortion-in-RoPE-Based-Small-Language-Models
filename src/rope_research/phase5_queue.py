@@ -23,6 +23,8 @@ def main(args):
     if args.flops is not None and args.flops <= 0:
         raise ValueError("FLOP budget must be positive")
     jobs = []
+    if len(set(args.seeds)) != len(args.seeds):
+        raise ValueError("each registered seed may appear only once")
     for seed in args.seeds:
         if seed not in config["seeds"]:
             raise ValueError(f"unregistered seed {seed}")

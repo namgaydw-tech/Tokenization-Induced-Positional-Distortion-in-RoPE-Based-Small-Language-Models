@@ -14,6 +14,18 @@
 | CUDA-RESUME-001 | Phase IV | Resume standard RoPE after step 30 | COMPLETE | Loss and gradient history matched control |
 | E01–E09 | Primary | 3 tokenizers × 3 position variants | DEFERRED | External-data training budget and scoring protocol pending |
 
+### Phase V
+
+| ID | Configuration | Evidence |
+|---|---|---|
+| V-FREEZE | Exact train/validation/test and common retrieval fit | Hashes in `manifests/phase5-pilot.json` |
+| V-SWEEP | Context 256 and 512, microbatches 1/2/4/8 | Eight completed measurements |
+| V-PILOT | Three matched external BPE runs, 1 MB each | 635 updates per mode |
+| V-RESUME | BPE standard, recovery at update 25 | Exact recovery against control |
+| V-COMPUTE-CHECK | Small CPU FLOP-limited execution | Five updates under cap |
+| V-PRIMARY | E01–E09 for each of 42, 123 and 2027 | Live local state in `D:/RoPE_Research/experiments/phase5/primary/queue.json` |
+| E01-s42 | Standard RoPE with BPE, 10 MB exposure | Complete with test and retrieval artifacts in `manifests/phase5-primary-E01-s42.json` |
+
 Status values describe executable state, not scientific validation. Registry
 rows are updated only after evidence is preserved.
 

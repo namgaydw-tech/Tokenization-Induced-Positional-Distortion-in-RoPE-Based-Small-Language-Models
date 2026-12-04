@@ -170,3 +170,98 @@ each external tokenizer. All 3,000 pairs per tokenizer had distinct token
 counts. Figures and underlying data are in
 `D:/RoPE_Research/experiments/phase234-external-8192`.
 
+## Phase V real-data feasibility
+
+The common exact-text sets contain 31,117 train, 1,087 validation and 856
+test documents. The train set has 7,198,675 bytes. Validation and test
+score 1,567,673 and 1,223,330 bytes respectively for every tokenizer.
+At context 256, the respective validation target counts are 447,775,
+456,214 and 510,045 for BPE, reversible WordPiece and Unigram. The test
+counts are 353,048, 360,630 and 402,378. EOS losses are separate.
+
+| Context | Microbatch 1 | Microbatch 2 | Microbatch 4 | Microbatch 8 |
+|---|---:|---:|---:|---:|
+| 256 | 6.77 kB/s | 14.09 kB/s | 23.26 kB/s | 44.50 kB/s |
+| 512 | 7.82 kB/s | 16.02 kB/s | 29.20 kB/s | 48.65 kB/s |
+
+Each sweep point consumed 289,644 raw bytes and 78,508 targets. The cap
+of 256,000 bytes retains the complete final document. The eight
+configurations peaked at 581 MiB allocated, 920 MiB reserved and 38°C
+sampled. The numbers are optimizer throughput across the complete sweep
+window and exclude tokenization, checkpoint and evaluation time.
+
+| BPE position mode | First to last train NLL | Validation BPB | Tokens/s | Bytes/s |
+|---|---:|---:|---:|---:|
+| Standard | 9.056 to 2.625 | 3.1173 | 12,724 | 45,155 |
+| Character-aligned | 9.058 to 2.613 | 3.1355 | 12,847 | 45,593 |
+| Globally rescaled | 9.057 to 2.622 | 3.1145 | 13,406 | 47,576 |
+
+The 635-update pilots each processed 1,000,020 raw bytes and 281,786
+targets, with 389,599 padding slots and 22,010 repeated context inputs.
+Document-level target truncation was zero. The padded-shape estimate was
+2.368 × 10^13 FLOPs per run. The standard run resumed at update 25.
+All 635 losses and gradient norms and all model tensors matched the
+uninterrupted control exactly. Peak allocation was 338 MiB and
+maximum reservation 408 MiB. Sampled GPU utilization peaked at 55%.
+
+At the observed 45.2–47.6 kB/s, 27 runs at 10 MB each project to
+about 1.58–1.66 optimizer hours before evaluation, checkpointing and
+tokenizer-specific variation. The exposure target requires approximately
+1.39 effective passes through the exact training split. The separate
+CPU compute-budget check stopped after five complete updates, at
+39,990,214,656 estimated FLOPs against a 100 billion cap. The next
+whole update would exceed the cap.
+
+All 6,000 benchmark prompts and candidate answers fit all three tokenizers.
+The standard BPE feasibility checkpoint yielded 3.1043 test BPB,
+0 of 6,000 exact retrieval matches and 1,505 of 6,000 correct choices
+in four-way candidate scoring (25.08%). These single-checkpoint
+figures are feasibility evidence. The separate practice generator
+produced 1,000 training and 100 validation examples with distinct
+template families and zero frozen prompt hash overlap. Task-trained
+results belong in a separate analysis.
+
+Measured inputs and run hashes are in `manifests/phase5-pilot.json`.
+Vector PDF, SVG, 300 DPI PNG and CSV plots are under
+`D:/RoPE_Research/experiments/phase5/figures`.
+
+### Phase V geometry on the primary tokenizer configurations
+
+The frozen validation audit ran two anchor policies and four reference
+calibrations across BPE, reversible WordPiece and Unigram. All 26,088
+rows aligned. Decoded-prefix character starts and tokenizer raw endpoint
+offsets agreed at the selected token anchors in this subset.
+
+| Tokenizer | Shared character | Own character | Shared byte | Own byte |
+|---|---:|---:|---:|---:|
+| BPE | 17.9465 | 17.8052 | 17.8959 | 17.8678 |
+| Reversible WordPiece | 17.8416 | 18.5053 | 17.8778 | 18.5717 |
+| Unigram | 28.9666 | 21.1250 | 29.1381 | 21.2228 |
+
+The table gives mean absolute discrepancy for quartile anchors. The
+decomposition check passed throughout. With shared calibration Unigram's
+mean absolute discrepancy was highest for both reference units. Logs
+showed the highest whitespace-unit fertility for all three families,
+ranging from 4.52 BPE tokens to 5.11 Unigram tokens per unit.
+The audit measures coordinate agreement and segmentation properties.
+Plots and rows are in `D:/RoPE_Research/experiments/phase5/geometry`.
+
+### First primary checkpoint
+
+E01 at seed 42 completed all 6,192 optimizer updates with 10,001,466 raw
+bytes, 2,791,321 targets including EOS, and 42,519 document exposures.
+The plan repeats 11,402 documents and covers 1.389 train-split equivalents
+by bytes. It used 3,784,236 padding slots and 217,403 carried context inputs.
+Training throughput was 47,997 bytes/s and 13,395 tokens/s over 208.38
+optimizer seconds, with 253.46 seconds for the training loop including
+telemetry and checkpoint writes. Peak GPU allocation and reservation were
+336 and 384 MiB. Sampled temperature reached 38°C and sampled GPU utilization
+61%. The checkpoint occupies 64,247,289 bytes. Estimated training compute
+was 2.321 × 10^14 FLOPs.
+
+Validation and test BPB were 2.4606 and 2.5141. The checkpoint had zero
+exact and answer-span matches, with 1,519 correct four-way choices among
+6,000 common-fit prompts (25.32%). This is one standard-RoPE seed.
+The matched positional comparisons and model-training uncertainty depend
+on the queued runs. See `manifests/phase5-primary-E01-s42.json`.
+

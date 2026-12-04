@@ -10,7 +10,6 @@ from pathlib import Path
 import numpy as np
 import pyarrow.parquet as pq
 
-from rope_research.audit import draw
 from rope_research.data.download import sha256_file
 from rope_research.phase5_data import atomic_json
 
@@ -33,7 +32,11 @@ def seed_effect(differences):
         return {"paired_seeds": n, "mean_difference": avg, "sd": None, "p": None, "dz": None}
     sd = float(x.std(ddof=1))
     permutations = [abs(np.mean(x * signs)) for signs in itertools.product((-1, 1), repeat=n)]
+    # The registered experiment has at most three seeds.
+    critical = {2: 12.706204736, 3: 4.302652730}.get(n)
+    margin = critical * sd / np.sqrt(n) if critical is not None else None
     return {"paired_seeds": n, "mean_difference": avg, "sd": sd, "dz": avg / sd if sd else None,
+            "t_ci95": [float(avg - margin), float(avg + margin)] if margin is not None else None,
             "p": float(np.mean(np.asarray(permutations) >= abs(avg) - 1e-12))}
 
 
@@ -67,6 +70,8 @@ def paired_bootstrap(control, treatment, metric, repetitions=2000):
 
 def plot(out, name, series, y, line=False):
     if series:
+        from rope_research.audit import draw
+
         draw(out, name, series, y, line=line, formats=("svg", "pdf", "png"))
 
 
@@ -104,6 +109,12 @@ def intrinsic(source, out):
                 series[row["series"]].append((x, float(row["value"]), int(row["count"])))
         plot(out, chart, series, "Mean circular discrepancy" if chart == "frequency" else "Mean absolute discrepancy",
              line=chart != "discrepancy")
+    atomic_json(out / "intrinsic-provenance.json", {
+        "source": source.name,
+        "artifacts": {name: sha256_file(source / name) for name in (
+            "positions.parquet", "discrepancy.csv", "distance.csv", "anchor-fragmentation.csv", "frequency.csv",
+        )},
+    })
 
 
 def experiments(runs, out):
@@ -130,7 +141,7 @@ def experiments(runs, out):
             retrieval[label] = (
                 r, e, pq.read_table(result).to_pylist(),
             )
-            for domain, score in e["test"].items():
+            for domain, score in (e["test"] or {}).items():
                 if domain != "all":
                     test[label].append((domain, score["bpb"], score["bytes"]))
     plot(out, "training-nll", history, "Training nats per target token", True)
@@ -138,6 +149,41 @@ def experiments(runs, out):
     plot(out, "test-bpb-domain", test, "Test BPB")
     plot(out, "efficiency", {"run": efficient} if efficient else {}, "Optimizer tokens/s")
     if retrieval:
+        domains = defaultdict(list)
+        strata = defaultdict(list)
+        metrics_rows = []
+        for label, (_, _, rows) in retrieval.items():
+            by_domain = defaultdict(list)
+            common = [row for row in rows if row["common_fit"]]
+            cuts = np.quantile([row["tokens_per_char"] for row in common], [1 / 3, 2 / 3])
+            levels = defaultdict(list)
+            by_stratum = defaultdict(list)
+            for row in common:
+                by_domain[row["domain"]].append(row["exact_match"])
+                level = int(np.searchsorted(cuts, row["tokens_per_char"], side="right"))
+                levels[level].append(row["exact_match"])
+                for axis, value in (
+                    ("domain", row["domain"]), ("fragmentation", ("low", "medium", "high")[level]),
+                    ("anchor_distance_bin", row["anchor_distance"] // 64 * 64),
+                    ("prompt_tokens_bin", row["prompt_tokens"] // 32 * 32),
+                    ("raw_chars_bin", row["raw_chars"] // 64 * 64),
+                ):
+                    by_stratum[axis, value].append(row)
+            for (axis, value), subset in by_stratum.items():
+                metrics_rows.append([label, axis, value, len(subset), *(
+                    float(np.mean([r[metric] for r in subset])) for metric in (
+                        "exact_match", "candidate_correct", "answer_span_correct", "answer_nats",
+                    )
+                )])
+            domains[label] = [(name, float(np.mean(v)), len(v)) for name, v in sorted(by_domain.items())]
+            strata[label] = [(("low", "medium", "high")[k], float(np.mean(v)), len(v))
+                             for k, v in sorted(levels.items())]
+        plot(out, "retrieval-domain", domains, "Common-fit exact match")
+        plot(out, "retrieval-fragmentation-tertiles", strata, "Common-fit exact match")
+        with (out / "retrieval-stratified.csv").open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.writer(stream)
+            writer.writerow(["run", "axis", "stratum", "count", "exact", "candidate", "span", "answer_nats"])
+            writer.writerows(metrics_rows)
         for key, width in (("prompt_tokens", 32), ("anchor_distance", 64), ("raw_chars", 64),
                            ("tokens_per_char", 0.1)):
             series = defaultdict(list)
@@ -152,16 +198,22 @@ def experiments(runs, out):
             label: [(r["tokens_per_second"], e["retrieval"]["common_fit"]["exact_match"],
                      e["retrieval"]["common_fit"]["count"])] for label, (r, e, _) in retrieval.items()
         }
-        plot(out, "accuracy-efficiency", tradeoff, "Common-fit exact match")
+        if len(tradeoff) > 1:
+            plot(out, "accuracy-efficiency", tradeoff, "Common-fit exact match")
         compare(retrieval, out)
     atomic_json(out / "figure-provenance.json", artifacts)
 
 
 def compare(retrieval, out):
     runs = {}
+    raw_metrics = defaultdict(list)
     for report, results, rows in retrieval.values():
         src = report["identity"]
-        runs[src["family"], src["seed"], src["model"]["mode"]] = (results, rows)
+        family, mode = src["family"], src["model"]["mode"]
+        runs[family, src["seed"], mode] = (results, rows)
+        raw_metrics[f"{family}:{mode}:exact"].append(results["retrieval"]["common_fit"]["exact_match"])
+        if results["test"]:
+            raw_metrics[f"{family}:{mode}:bpb"].append(results["test"]["all"]["bpb"])
     deltas = defaultdict(list)
     conditional = {}
     for (family, seed, mode), (result, rows) in sorted(runs.items()):
@@ -172,12 +224,11 @@ def compare(retrieval, out):
                 continue
             other, controls = runs[family, seed, baseline]
             key = f"{family}:{baseline}"
-            for metric, value in (
-                ("bpb", result["test"]["all"]["bpb"] - other["test"]["all"]["bpb"]),
-                ("exact", result["retrieval"]["common_fit"]["exact_match"]
-                 - other["retrieval"]["common_fit"]["exact_match"]),
-            ):
-                deltas[f"{key}:{metric}"].append(value)
+            deltas[f"{key}:exact"].append(
+                result["retrieval"]["common_fit"]["exact_match"] - other["retrieval"]["common_fit"]["exact_match"]
+            )
+            if result["test"] and other["test"]:
+                deltas[f"{key}:bpb"].append(result["test"]["all"]["bpb"] - other["test"]["all"]["bpb"])
             conditional[f"{key}:{seed}"] = paired_bootstrap(controls, rows, "exact_match")
     effects = {key: seed_effect(values) for key, values in deltas.items()}
     pvals = holm({k: r["p"] for k, r in effects.items() if r["p"] is not None})
@@ -185,6 +236,11 @@ def compare(retrieval, out):
         effects[key]["holm_p"] = value
     atomic_json(out / "paired-statistics.json", {
         "seed_level": effects, "conditional_pair_bootstrap": conditional,
+        "configuration_summary": {
+            key: {"seeds": len(values), "mean": float(np.mean(values)),
+                  "sd": float(np.std(values, ddof=1)) if len(values) > 1 else None}
+            for key, values in raw_metrics.items()
+        },
     })
     intervals = defaultdict(list)
     for key, effect in conditional.items():
@@ -194,8 +250,9 @@ def compare(retrieval, out):
     plot(out, "retrieval-conditional-ci", intervals, "Paired exact-match difference")
     variability = defaultdict(list)
     for (family, seed, mode), (results, _) in sorted(runs.items()):
-        variability[f"{family}/{mode}"].append((seed, results["test"]["all"]["bpb"], 1))
-    plot(out, "seed-variation", variability, "Test BPB")
+        if results["test"]:
+            variability[f"{family}/{mode}"].append((seed, results["test"]["all"]["bpb"], 1))
+    plot(out, "seed-variation", {key: v for key, v in variability.items() if len(v) > 1}, "Test BPB")
     effects_plot = [
         (key, value["dz"], value["paired_seeds"]) for key, value in effects.items() if value["dz"] is not None
     ]

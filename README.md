@@ -81,8 +81,7 @@ and compute-matched runs. Never run two processes on one output directory.
 
 ```powershell
 $queue = @('--config','configs/experiments/phase5.json','--gate',"$phase/gate.json",'--corpus',$corpus,'--frozen',"$phase/frozen",'--fit',$fit,'--tokenizers',$tok)
-& $py -m rope_research.phase5_queue @queue --output "$phase/primary-42" --seeds 42
-& $py -m rope_research.phase5_queue @queue --output "$phase/primary-replications" --seeds 123 2027
+& $py -m rope_research.phase5_queue @queue --output "$phase/primary" --benchmark $benchmark --seeds 42 123 2027
 # An optional compute-matched queue uses its own directory and explicit FLOP budget.
 # & $py -m rope_research.phase5_queue @queue --output "$phase/compute-42" --seeds 42 --flops 100000000000000
 ```
@@ -91,4 +90,11 @@ For a completed checkpoint, invoke `python -m rope_research.phase5_eval --help`
 for test BPB and retrieval. The tokenizer family and context must match the
 checkpoint. Run `rope_research.phase5_analysis` on a run directory to export
 measurement tables and figures.
+
+The separate generated practice corpus is under `$phase/task-practice`.
+Use `--init-checkpoint` with the same mode, seed and tokenizer to give
+models matched practice exposure in a separately named output tree.
+Use `--retrieval-only` for evaluation of task-trained checkpoints. Retain
+the external benchmark's unchanged fit manifest and the practice corpus
+hash in these runs.
 
