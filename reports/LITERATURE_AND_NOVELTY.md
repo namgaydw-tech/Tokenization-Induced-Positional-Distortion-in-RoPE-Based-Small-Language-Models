@@ -76,3 +76,18 @@ versioned Zenodo archive. All external text stays in local research artifacts.
   [PLOS terms](https://plos.org/terms-of-use/),
   and [Loghub archive terms](https://zenodo.org/records/8196385)
 
+## Phase V interpretation of DCARPE
+
+Selialia, Nzeyimana and Anwar form an input-level feature vector from
+tokenized length and subwords per word. A gated MLP maps those features to a
+per-head coefficient on a linear relative-distance attention bias. Their
+translation encoder observes the entire source sequence. CA-RoPE instead
+rotates queries and keys at cumulative decoded-prefix coordinates, with a
+fixed training-derived scale. Applying DCARPE's sequence-level features to
+teacher-forced decoder inputs would expose future length and fragmentation.
+A decoder adaptation could condition its per-query additive bias on the
+observed prefix. It would constitute a new causal adaptation and would
+require a matched bias-only control and separate overhead measurement.
+The published work itself identifies decoder-only adaptation as open.
+[Selialia et al., ACL 2026, DOI 10.18653/v1/2026.acl-long.1696](https://aclanthology.org/2026.acl-long.1696/)
+

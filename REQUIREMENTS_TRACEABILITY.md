@@ -17,4 +17,9 @@
 | WordPiece reversible variant and coverage policy | `tokenization/prefix.py`, `audit.py` | Implemented and measured |
 | Full corpus and experimental matrix | `data/external.py` scale gate | Pending split remediation and Phase V |
 | Manuscript results | — | Prohibited until experiments complete |
+| Phase V exact canonical-sequence BPB | `phase5_data.py`, `phase5.py` | Hash-bound subsets, explicit EOS, complete targets |
+| Real-data exposure, BF16 and recovery | `phase5.py` | Document-isolated windows and atomic checkpoints |
+| Phase V benchmark and common-fit scoring | `phase5_eval.py` | Exact, answer-span and candidate scores |
+| Exposure and FLOP comparison budgets | `phase5_queue.py` | Independent explicit regimes |
+| Paired evidence and publication exports | `phase5_analysis.py` | Seed tests and template-stratified pair bootstrap |
 

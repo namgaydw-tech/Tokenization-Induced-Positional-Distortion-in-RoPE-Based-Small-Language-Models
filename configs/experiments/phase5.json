@@ -1,0 +1,16 @@
+{
+  "run_order": ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09"],
+  "seeds": [42, 123, 2027],
+  "families": ["bpe", "wordpiece_reversible", "unigram"],
+  "modes": ["standard", "character", "rescaled"],
+  "context": 256,
+  "precision": "bf16",
+  "micro": 8,
+  "effective_windows": 8,
+  "exposure_bytes": 10000000,
+  "exposure_policy": "include whole final document; same order and overshoot across families",
+  "primary_endpoints": ["canonical_sequence_test_bpb", "common_fit_zero_shot_exact_match"],
+  "comparisons": ["character-standard", "character-rescaled"],
+  "test_checkpoint_policy": "final budget step; fixed without test data",
+  "compute_matched": "separate opt-in queue with a common padded-shape FLOP budget"
+}

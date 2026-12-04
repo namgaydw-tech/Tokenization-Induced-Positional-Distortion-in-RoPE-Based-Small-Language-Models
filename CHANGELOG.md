@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-04 Phase V
+
+- Froze exact raw-text and common-fit subsets and the primary comparison plan.
+- Added document-isolated training, byte-normalized evaluation and resumable
+  exposure and compute budget queues.
+- Added retrieval scoring, paired analysis and vector publication exports.
+
 ## 2026-12-04 Phase II–IV
 
 - Added the separate WordPiece reconstruction protocol, ID-prefix coordinates,

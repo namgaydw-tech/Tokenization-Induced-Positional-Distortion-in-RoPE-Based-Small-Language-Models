@@ -55,3 +55,40 @@ before interpreting measurements or selecting the gated primary corpus scale.
 Artifacts and reproduction notes for the completed runs are indexed in
 `EXPERIMENT_REGISTRY.md` and `reports/PRELIMINARY_RESULTS.md`.
 
+## Phase V real-data experiments
+
+From the repository root, use the existing D: drive CUDA environment.
+
+```powershell
+$py = 'D:/RoPE_Research/venvs/phase234/Scripts/python.exe'
+$root = 'D:/RoPE_Research/experiments'
+$phase = "$root/phase5"
+$corpus = 'D:/RoPE_Research/datasets/external-010-final/corpus.parquet'
+$benchmark = 'D:/RoPE_Research/datasets/posdist-006-v2/raw.parquet'
+$tok = "$root/phase234-external-8192/tokenizers"
+$fit = "$phase/frozen/retrieval-256.json"
+$shared = @('--corpus', $corpus, '--frozen', "$phase/frozen", '--tokenizer', "$tok/bpe/tokenizer.json")
+& $py -m rope_research.phase5 @shared --output "$phase/pilot/standard" --stop-after 25
+& $py -m rope_research.phase5 @shared --output "$phase/pilot/standard"
+```
+
+Repeating a training command with the same output and options validates its
+identity and resumes from the last atomic checkpoint. The first command
+above stops after update 25 on a fresh output. Omit the stop option to finish.
+The queue consumes the recorded feasibility gate, verified subset manifests
+and frozen matrix. Use separate output directories for additional seed sets
+and compute-matched runs. Never run two processes on one output directory.
+
+```powershell
+$queue = @('--config','configs/experiments/phase5.json','--gate',"$phase/gate.json",'--corpus',$corpus,'--frozen',"$phase/frozen",'--fit',$fit,'--tokenizers',$tok)
+& $py -m rope_research.phase5_queue @queue --output "$phase/primary-42" --seeds 42
+& $py -m rope_research.phase5_queue @queue --output "$phase/primary-replications" --seeds 123 2027
+# An optional compute-matched queue uses its own directory and explicit FLOP budget.
+# & $py -m rope_research.phase5_queue @queue --output "$phase/compute-42" --seeds 42 --flops 100000000000000
+```
+
+For a completed checkpoint, invoke `python -m rope_research.phase5_eval --help`
+for test BPB and retrieval. The tokenizer family and context must match the
+checkpoint. Run `rope_research.phase5_analysis` on a run directory to export
+measurement tables and figures.
+

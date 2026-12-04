@@ -34,7 +34,7 @@ def anchors(text):
         yield "word", words[len(words) // 4].span(), words[3 * len(words) // 4].span()
 
 
-def draw(output, name, groups, ylabel, line=False):
+def draw(output, name, groups, ylabel, line=False, formats=("svg", "png")):
     fig, ax = plt.subplots(figsize=(8, 4), layout="constrained")
     with (output / f"{name}.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream)
@@ -51,7 +51,7 @@ def draw(output, name, groups, ylabel, line=False):
     ax.set_ylabel(ylabel)
     if len(groups) > 1:
         ax.legend()
-    for suffix in ("svg", "png"):
+    for suffix in formats:
         fig.savefig(output / f"{name}.{suffix}", dpi=300)
     plt.close(fig)
 
