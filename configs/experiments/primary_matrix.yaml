@@ -1,0 +1,6 @@
+tokenizers: [bpe, wordpiece, unigram]
+position_encodings: [standard, character_aligned, globally_rescaled]
+seeds: [42, 123, 2027]
+regimes: [raw_text_matched, compute_matched]
+status: blocked_pending_pilots
+

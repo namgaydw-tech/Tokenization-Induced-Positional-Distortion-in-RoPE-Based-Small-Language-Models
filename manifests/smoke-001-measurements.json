@@ -1,0 +1,209 @@
+{
+  "config": {
+    "seed": 2027,
+    "target_bytes": 1048576,
+    "vocab_size": 1024
+  },
+  "corpus": {
+    "domain_utf8_bytes": {
+      "code": 209952,
+      "logs": 209787,
+      "math": 209861,
+      "natural": 209760,
+      "science": 209859
+    },
+    "license": "MIT",
+    "parquet_bytes": 301887,
+    "parquet_sha256": "d9ba110b8d2d215a610d06265772117527dd741f3cfdd52de42acfdb9890bc9e",
+    "records": 5026,
+    "schema_version": 1,
+    "source": "deterministic generated smoke corpus",
+    "split_records": {
+      "test": 529,
+      "train": 3957,
+      "validation": 540
+    },
+    "utf8_bytes": 1049219
+  },
+  "integrity": {
+    "cross_split_leakage_groups": [],
+    "exact_duplicate_groups": 0,
+    "invalid_utf8": 0,
+    "normalized_duplicate_groups": 0,
+    "records": 5026
+  },
+  "positional_distortion": {
+    "bpe": {
+      "alignment_ambiguities": 0,
+      "alignment_failures": 0,
+      "by_domain": {
+        "code": {
+          "aligned_pairs": 203,
+          "mean_absolute_positional_discrepancy": 9.232581364858447,
+          "mean_phase_discrepancy": 0.33351870341987144,
+          "median_absolute_positional_discrepancy": 9.232581364858447
+        },
+        "logs": {
+          "aligned_pairs": 235,
+          "mean_absolute_positional_discrepancy": 8.526552621856718,
+          "mean_phase_discrepancy": 0.3127289514045006,
+          "median_absolute_positional_discrepancy": 8.421636127940417
+        },
+        "math": {
+          "aligned_pairs": 259,
+          "mean_absolute_positional_discrepancy": 14.850850833966598,
+          "mean_phase_discrepancy": 0.3799836482514886,
+          "median_absolute_positional_discrepancy": 15.383516221315368
+        },
+        "natural": {
+          "aligned_pairs": 181,
+          "mean_absolute_positional_discrepancy": 15.481368083402135,
+          "mean_phase_discrepancy": 0.3894853331405076,
+          "median_absolute_positional_discrepancy": 15.194075265722581
+        },
+        "science": {
+          "aligned_pairs": 191,
+          "mean_absolute_positional_discrepancy": 13.449916477353517,
+          "mean_phase_discrepancy": 0.3549910693779186,
+          "median_absolute_positional_discrepancy": 13.617256163706266
+        }
+      },
+      "overall": {
+        "aligned_pairs": 1069,
+        "mean_absolute_positional_discrepancy": 12.250127146370673,
+        "mean_phase_discrepancy": 0.35351871358376186,
+        "median_absolute_positional_discrepancy": 13.617256163706266
+      },
+      "rotary_dimension": 64,
+      "training_characters_per_token_scale": 2.8887649311797854
+    },
+    "unigram": {
+      "alignment_ambiguities": 0,
+      "alignment_failures": 0,
+      "by_domain": {
+        "code": {
+          "aligned_pairs": 203,
+          "mean_absolute_positional_discrepancy": 8.565688394300096,
+          "mean_phase_discrepancy": 0.31703383579753414,
+          "median_absolute_positional_discrepancy": 8.565688394300096
+        },
+        "logs": {
+          "aligned_pairs": 235,
+          "mean_absolute_positional_discrepancy": 2.0095610986750376,
+          "mean_phase_discrepancy": 0.11732263536731347,
+          "median_absolute_positional_discrepancy": 2.03027798481304
+        },
+        "math": {
+          "aligned_pairs": 259,
+          "mean_absolute_positional_discrepancy": 7.543953319665253,
+          "mean_phase_discrepancy": 0.2952888944087561,
+          "median_absolute_positional_discrepancy": 7.919172613293384
+        },
+        "natural": {
+          "aligned_pairs": 181,
+          "mean_absolute_positional_discrepancy": 2.3420144155796456,
+          "mean_phase_discrepancy": 0.14156089612985034,
+          "median_absolute_positional_discrepancy": 2.535384581325502
+        },
+        "science": {
+          "aligned_pairs": 191,
+          "mean_absolute_positional_discrepancy": 1.452714528188256,
+          "mean_phase_discrepancy": 0.07109339544241144,
+          "median_absolute_positional_discrepancy": 1.7272398550671113
+        }
+      },
+      "overall": {
+        "aligned_pairs": 1069,
+        "mean_absolute_positional_discrepancy": 4.55223442107458,
+        "mean_phase_discrepancy": 0.19420942222552803,
+        "median_absolute_positional_discrepancy": 3.353510047154842
+      },
+      "rotary_dimension": 64,
+      "training_characters_per_token_scale": 1.4776113706867882
+    },
+    "wordpiece": {
+      "alignment_ambiguities": 0,
+      "alignment_failures": 0,
+      "by_domain": {
+        "code": {
+          "aligned_pairs": 203,
+          "mean_absolute_positional_discrepancy": 9.545134097354952,
+          "mean_phase_discrepancy": 0.33849624868295247,
+          "median_absolute_positional_discrepancy": 9.545134097354953
+        },
+        "logs": {
+          "aligned_pairs": 235,
+          "mean_absolute_positional_discrepancy": 8.521723650604162,
+          "mean_phase_discrepancy": 0.3127517302438278,
+          "median_absolute_positional_discrepancy": 8.521861693884624
+        },
+        "math": {
+          "aligned_pairs": 259,
+          "mean_absolute_positional_discrepancy": 14.797206017848621,
+          "mean_phase_discrepancy": 0.37659916890487544,
+          "median_absolute_positional_discrepancy": 15.193935055702735
+        },
+        "natural": {
+          "aligned_pairs": 181,
+          "mean_absolute_positional_discrepancy": 15.708887026670055,
+          "mean_phase_discrepancy": 0.3903371912707935,
+          "median_absolute_positional_discrepancy": 15.498942275288847
+        },
+        "science": {
+          "aligned_pairs": 191,
+          "mean_absolute_positional_discrepancy": 13.898062788717933,
+          "mean_phase_discrepancy": 0.365930267174629,
+          "median_absolute_positional_discrepancy": 13.940056526776424
+        }
+      },
+      "overall": {
+        "aligned_pairs": 1069,
+        "mean_absolute_positional_discrepancy": 12.4140151382135,
+        "mean_phase_discrepancy": 0.35574770111007425,
+        "median_absolute_positional_discrepancy": 13.845204448347364
+      },
+      "rotary_dimension": 64,
+      "training_characters_per_token_scale": 2.8675429655675897
+    }
+  },
+  "tokenizers": {
+    "bpe": {
+      "bytes_per_token": 2.9620102526547054,
+      "characters": 223955,
+      "documents": 1069,
+      "reconstruction_failures": 0,
+      "tokens": 76468,
+      "tokens_per_character": 0.34144359357906723,
+      "unknown_rate": 0.0,
+      "used_vocabulary_items": 680,
+      "utf8_bytes": 226499,
+      "vocabulary_utilization": 0.6640625
+    },
+    "unigram": {
+      "bytes_per_token": 1.4946088264794384,
+      "characters": 223955,
+      "documents": 1069,
+      "reconstruction_failures": 0,
+      "tokens": 151544,
+      "tokens_per_character": 0.6766716527873903,
+      "unknown_rate": 0.0,
+      "used_vocabulary_items": 840,
+      "utf8_bytes": 226499,
+      "vocabulary_utilization": 0.8203125
+    },
+    "wordpiece": {
+      "bytes_per_token": 2.9551313832424393,
+      "characters": 223955,
+      "documents": 1069,
+      "reconstruction_failures": 1069,
+      "tokens": 76646,
+      "tokens_per_character": 0.34223839610636064,
+      "unknown_rate": 0.0,
+      "used_vocabulary_items": 643,
+      "utf8_bytes": 226499,
+      "vocabulary_utilization": 0.6279296875
+    }
+  }
+}
+
+

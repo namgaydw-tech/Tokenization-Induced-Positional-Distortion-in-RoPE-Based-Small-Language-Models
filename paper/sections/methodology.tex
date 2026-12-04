@@ -1,0 +1,22 @@
+\section{Problem Formulation}
+Let $\Delta_t$ be token distance and $\Delta_c$ a raw-text character distance.
+With a scale $s>0$ estimated using training data only, the operational reference
+is $\Delta_p=\Delta_c/s$. We define $\delta=\Delta_t-\Delta_p$ and per-frequency
+phase discrepancy $D_i=1-\cos(\delta\theta_i)$, where
+$\theta_i=10000^{-2i/d}$. Raw characters are an operational coordinate, not an
+assertion of semantic distance.
+
+\section{Character-Aligned Rotary Positioning}
+CA-RoPE applies the ordinary rotary transform at fractional coordinate
+$p_m=c_m/s$, using the start offset $c_m$ of the observed token. The standard
+baseline uses $p_m=m$; a global-rescaling baseline uses $p_m=m/g$. All scaling
+parameters are selected without test data. If $c_m=ms$, CA-RoPE reduces exactly
+to standard RoPE.
+
+\section{Experimental Design}
+Three tokenizer families and three positional variants are compared with seeds
+42, 123, and 2027. One regime matches raw documents and UTF-8 exposure; another
+matches estimated FLOPs. Primary metrics are bits per byte, paired exact-match
+retrieval accuracy, mean phase discrepancy, and bytes per second. Token-level
+perplexity is not compared across tokenizer families.
+

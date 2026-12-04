@@ -1,0 +1,23 @@
+{
+  "domain_utf8_bytes": {
+    "code": 209952,
+    "logs": 209787,
+    "math": 209861,
+    "natural": 209760,
+    "science": 209859
+  },
+  "license": "MIT",
+  "parquet_bytes": 301887,
+  "parquet_sha256": "d9ba110b8d2d215a610d06265772117527dd741f3cfdd52de42acfdb9890bc9e",
+  "records": 5026,
+  "schema_version": 1,
+  "source": "deterministic generated smoke corpus",
+  "split_records": {
+    "test": 529,
+    "train": 3957,
+    "validation": 540
+  },
+  "utf8_bytes": 1049219
+}
+
+

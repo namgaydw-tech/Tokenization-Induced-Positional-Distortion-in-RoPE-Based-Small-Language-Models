@@ -1,0 +1,6 @@
+numpy>=1.26
+pyarrow>=17
+PyYAML>=6
+tokenizers>=0.20
+torch>=2.2
+

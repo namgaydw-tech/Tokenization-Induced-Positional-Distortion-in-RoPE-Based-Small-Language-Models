@@ -1,0 +1,37 @@
+# Tokenization-Induced Positional Distortion in RoPE SLMs
+
+Reproducible research code for measuring how BPE, WordPiece, and Unigram
+tokenization alter relative positional geometry, and for testing
+Character-Aligned RoPE (CA-RoPE) against standard and globally rescaled RoPE.
+
+This repository contains research infrastructure, not a chatbot. No claim of
+CA-RoPE novelty or superiority is made. Results must come from executable
+artifacts and comparable raw-text evaluations.
+
+## Current milestone
+
+Phase I and the bounded smoke-test portion of Phase II are implemented:
+
+- deterministic five-domain generated corpus with document-level splits;
+- Parquet output, SHA-256 manifest, UTF-8 and leakage checks;
+- matched BPE, WordPiece, and Unigram training;
+- character/byte-normalized intrinsic tokenizer measurements;
+- standard, fractional character-aligned, and global-rescaling RoPE primitives;
+- executable distortion definitions and CPU tests.
+
+## Quick start (PowerShell)
+
+```powershell
+$env:PYTHONPATH = "$PWD/src"
+python -m pytest -q
+python -m rope_research.cli --output D:/RoPE_Research/experiments/smoke-001 --target-bytes 1048576 --vocab-size 1024
+```
+
+Large artifacts default to `D:/RoPE_Research`. Override paths with
+`ROPE_RESEARCH_ROOT`, `ROPE_DATASETS_DIR`, `ROPE_TOKENIZERS_DIR`,
+`ROPE_CHECKPOINTS_DIR`, `ROPE_EXPERIMENTS_DIR`, and `ROPE_CACHE_DIR`.
+
+See [RESEARCH_PROTOCOL.md](RESEARCH_PROTOCOL.md),
+[EXPERIMENT_REGISTRY.md](EXPERIMENT_REGISTRY.md), and
+[reports/VERIFICATION_REPORT.md](reports/VERIFICATION_REPORT.md).
+
