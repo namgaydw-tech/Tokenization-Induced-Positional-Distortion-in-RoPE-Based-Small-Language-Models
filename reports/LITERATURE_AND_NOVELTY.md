@@ -91,3 +91,23 @@ require a matched bias-only control and separate overhead measurement.
 The published work itself identifies decoder-only adaptation as open.
 [Selialia et al., ACL 2026, DOI 10.18653/v1/2026.acl-long.1696](https://aclanthology.org/2026.acl-long.1696/)
 
+## Phase VII verification (2026-12-05)
+
+- Gigant, Peng and Quesnelle's byte-level simulation assigns the same subword
+  index to consecutive bytes in a subword as an experimental positional prior.
+  The coordinate intervention is closely related. CA-RoPE evaluates subword
+  prediction with decoded Unicode prefix coordinates under a fixed scale.
+  [Decoupling the Benefits of Subword Tokenization, §5.4](https://arxiv.org/html/2604.27263v2#S5.SS4)
+- Position Interpolation uses linear index rescaling to extend context in
+  pretrained models. The present global control uses a training-fitted constant
+  in the from-scratch comparison. [Position Interpolation](https://arxiv.org/abs/2306.15595)
+- SpaceByte compares byte and subword modeling with compute controls. Compute
+  Optimal Tokenization varies average bytes per token and examines scaling across
+  compression rates. These studies establish prior art on controlling efficiency
+  and granularity. The present experiments hold model size and vocabulary size
+  fixed while varying position coordinates. [SpaceByte](https://proceedings.neurips.cc/paper_files/paper/2024/hash/e1f418450107c4a0ddc16d008d131573-Abstract-Conference.html) · [Compute Optimal Tokenization](https://arxiv.org/abs/2605.01188v3)
+
+The manuscript treats CA-RoPE as the experimental name for a coordinate choice.
+The contribution is the controlled cross-domain comparison, calibration audit
+and regime-specific replication.
+

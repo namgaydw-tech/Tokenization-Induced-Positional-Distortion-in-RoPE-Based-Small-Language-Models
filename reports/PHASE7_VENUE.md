@@ -1,0 +1,5 @@
+# IICIT-2027 submission audit
+
+Checked 5 December 2026. The conference organizers specify Springer LNNS format and Microsoft CMT submission. The conference provides a Springer Word template. The downloaded template names an abstract range of 150–250 words, uses numbered headings through two levels and recommends vector artwork. Its SHA-256 is `ff2ebff73ee10a5f51be7a7e2e52d349b2f17ad62931f8048114efb17b798f56`. [Official submission instructions](https://www.iicit-conf.com/paper-submission) · [Official template downloads](https://www.iicit-conf.com/downloads)
+
+The public submission, call for papers, registration, downloads and Word template contain no numerical page limit. The submission page does not state accepted CMT upload extensions. Those details remain unverified. Treat the research LaTeX source as a draft pending confirmation of the page limit and accepted submission file format. Springer proceedings publication is proposed. [Call for papers](https://www.iicit-conf.com/call-for-papers) · [Registration](https://www.iicit-conf.com/registration) · [Conference and deadlines](https://www.iicit-conf.com/)

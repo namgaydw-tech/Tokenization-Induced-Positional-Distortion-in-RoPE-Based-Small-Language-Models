@@ -218,3 +218,9 @@ shapes from the frozen order and compare forward and backward proxy totals
 to the run history. The estimator counts dense padded attention, so it
 need not match hardware-level operations for a fused causal kernel.
 
+# Phase VII follow-up
+
+The Phase V checkpoint and evaluation definitions carry forward. The separate compute matrix uses a cap of 232,092,325,183,488 padded-shape proxy FLOPs based on E01. Each run uses the longest prefix of complete optimizer updates under the cap and the frozen benchmark. Independent exposure replication uses a fixed prospective registration and the original raw-text budget.
+
+The log sensitivity, short retrieval positive control and context-length pilots use separate output roots and report bounded findings. None changes the primary comparisons. The [replication plan](configs/experiments/phase7-replication-plan.md) establishes the estimand and stopping rule. [Execution and release documentation](reports/PHASE7_REPRODUCTION.md) records commands and verification.
+

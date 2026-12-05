@@ -150,7 +150,7 @@ def score(output, checkpoints):
                              "bytes": result["bytes"], "bpb": result["bpb"],
                              "checkpoint_sha256": run["checkpoint_sha256"], "finite": math.isfinite(result["bpb"])})
     csv_table(output / "log-sensitivity.csv", measures)
-    plot(output, "log-sensitivity", {
+    plot(output, "log-system-bpb", {
         mode: [(r["split"], r["bpb"], r["records"]) for r in measures if r["mode"] == mode]
         for mode in ("standard", "character", "rescaled")
     }, "Held-out log BPB")

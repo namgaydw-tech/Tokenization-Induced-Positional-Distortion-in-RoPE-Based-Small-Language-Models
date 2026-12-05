@@ -78,6 +78,11 @@ def compare(exposure, compute, output):
     csv_table(output / "regime-paired-seeds.csv", data)
     csv_table(output / "regime-summary.csv", summaries)
     plot(output, "compute-exposure-tradeoff", tradeoff, "Compute-matched test BPB")
+    plot(output, "train-memory", {
+        label: [(f"{row['family']}/{row['mode']}", row["peak_allocated"] / 2**20, 1)
+                for row in records]
+        for label, records in (("exposure", exposure), ("compute", compute))
+    }, "Peak allocated GPU memory (MiB)")
 
 
 def one_sided(deltas):
@@ -135,42 +140,83 @@ def replicate(exposure, independent, output):
 def geometry_association(path, regimes, output):
     # Geometry is measured on validation. Held-out BPB comes from the domain test split.
     groups = defaultdict(list)
+    bins = defaultdict(list)
     for row in pq.read_table(path).to_pylist():
-        if row["aligned"] and row["policy"] == "quartile" and row["reference"] == "character_shared":
-            groups[row["tokenizer"], row["domain"]].append(row)
-    features = {}
-    for key, rows in groups.items():
-        features[key] = (fmean(abs(r["global_mismatch"]) for r in rows),
-                         fmean(abs(r["local_residual"]) for r in rows))
+        if row["aligned"] and row["policy"] == "quartile":
+            bins[row["tokenizer"], row["domain"], row["reference"]].append(row)
+            if row["reference"] == "character_shared":
+                groups[row["tokenizer"], row["domain"]].append(row)
+    specifications = {}
+    for label, normalise in (("absolute", False), ("per_codepoint", True)):
+        specifications[label] = {
+            key: tuple(fmean(abs(r[component]) / (r["character_distance"] if normalise else 1)
+                             for r in rows) for component in ("global_mismatch", "local_residual"))
+            for key, rows in groups.items()
+        }
     observations = []
     for label, records in regimes.items():
         values = index(records)
         for seed in sorted({r["seed"] for r in records}):
-            x = np.array([[1, *features[f, d]] for f in FAMILIES for d in DOMAINS])
             y = np.array([values[seed, f, "character"][f"bpb_{d}"]
                           - values[seed, f, "standard"][f"bpb_{d}"] for f in FAMILIES for d in DOMAINS])
             domains = np.tile(DOMAINS, len(FAMILIES))
-            for held in DOMAINS:
-                left = domains != held
-                error = []
-                for width in (2, 3):
-                    fit = np.linalg.lstsq(x[left, :width], y[left], rcond=None)[0]
-                    error.append(float(np.mean((y[~left] - x[~left, :width] @ fit)**2)))
-                observations.append({"regime": label, "seed": seed, "held_domain": held,
-                                     "global_only_mse": error[0], "global_plus_local_mse": error[1],
-                                     "mse_difference": error[1] - error[0]})
+            for specification, features in specifications.items():
+                x = np.array([[1, *features[f, d]] for f in FAMILIES for d in DOMAINS])
+                for held in DOMAINS:
+                    right = domains == held
+                    for exclude_code in (False, True):
+                        if exclude_code and held == "code":
+                            continue
+                        left = ~right & ((domains != "code") if exclude_code else True)
+                        error = []
+                        for width in (2, 3):
+                            fit = np.linalg.lstsq(x[left, :width], y[left], rcond=None)[0]
+                            error.append(float(np.mean((y[right] - x[right, :width] @ fit)**2)))
+                        observations.append({"regime": label, "seed": seed, "held_domain": held,
+                                             "coordinates": specification, "excluded_code": exclude_code,
+                                             "global_only_mse": error[0], "global_plus_local_mse": error[1],
+                                             "mse_difference": error[1] - error[0]})
     csv_table(output / "geometry-held-domain.csv", observations)
-    stats = []
-    for label in regimes:
-        by_seed = defaultdict(list)
-        for row in observations:
-            if row["regime"] == label:
-                by_seed[row["seed"]].append(row["mse_difference"])
+    stats, sets = [], defaultdict(lambda: defaultdict(list))
+    for row in observations:
+        key = row["regime"], row["coordinates"], row["excluded_code"]
+        sets[key][row["seed"]].append(row["mse_difference"])
+    for (label, specification, exclude_code), by_seed in sets.items():
         effects = [fmean(v) for v in by_seed.values()]
         require(all(math.isfinite(x) for x in effects), "nonfinite geometry association")
-        stats.append({"regime": label, "mean_mse_change": fmean(effects), "seed_sd": stdev(effects),
+        stats.append({"regime": label, "coordinates": specification, "excluded_code": exclude_code,
+                      "mean_mse_change": fmean(effects), "seed_sd": stdev(effects),
                       "seed_min": min(effects), "seed_max": max(effects), "seeds": len(effects)})
     csv_table(output / "geometry-association.csv", stats)
+    decomposition = []
+    for (family, domain, reference), rows in sorted(bins.items()):
+        x = np.array([r["local_density"] for r in rows])
+        decomposition.append({"family": family, "domain": domain, "calibration": reference,
+                              "n_intervals": len(rows), "mean_absolute_discrepancy": fmean(
+                                  abs(r["signed"]) for r in rows),
+                              "mean_absolute_local": fmean(abs(r["local_residual"]) for r in rows),
+                              "mean_absolute_global": fmean(abs(r["global_mismatch"]) for r in rows),
+                              "local_rate_p10": np.quantile(x, 0.1), "local_rate_median": np.median(x),
+                              "local_rate_p90": np.quantile(x, 0.9),
+                              "mean_circular_discrepancy": fmean(fmean(r["phase"]) for r in rows)})
+    csv_table(output / "calibration-by-domain.csv", decomposition)
+    for domain in DOMAINS:
+        plot(output, f"calibration-{domain}", {
+            family: [(r["calibration"], r["mean_absolute_discrepancy"], r["n_intervals"])
+                     for r in decomposition if r["family"] == family and r["domain"] == domain]
+            for family in FAMILIES
+        }, "Mean absolute position discrepancy (token coordinate units)")
+    for name, title, columns in (
+        ("density-decomposition", "Mean absolute contribution (token coordinate units)",
+         ("mean_absolute_global", "mean_absolute_local", "mean_absolute_discrepancy")),
+        ("fragmentation-distribution", "Local tokens per Unicode code point",
+         ("local_rate_p10", "local_rate_median", "local_rate_p90")),
+    ):
+        plot(output, name, {
+            column: [(f"{r['domain']}/{r['family']}", r[column], r["n_intervals"])
+                     for r in decomposition if r["calibration"] == "character_shared"]
+            for column in columns
+        }, title)
 
 
 def main(args):
