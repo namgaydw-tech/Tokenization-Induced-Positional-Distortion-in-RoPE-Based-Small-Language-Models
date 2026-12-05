@@ -5,6 +5,7 @@ import difflib
 import math
 import re
 from collections import Counter, defaultdict
+from itertools import combinations
 from pathlib import Path
 from statistics import fmean
 
@@ -52,15 +53,12 @@ def split_logs(rows):
         output.extend({**r, "split": split} for r in group)
     templates = defaultdict(set)
     for r in output:
-        if r["group"] == "HDFS":
-            templates[r["split"]].add(template(r["text"])[2].lower())
-    for a, rest in templates.items():
-        for b, other in templates.items():
-            if a != b:
-                # The generic HDFS object name carries no event-template identity.
-                require(all(difflib.SequenceMatcher(None, x.removesuffix(" block"),
-                                                    y.removesuffix(" block")).ratio() < 0.75
-                            for x in rest for y in other), "near template overlap across HDFS splits")
+        templates[r["split"]].add(template(r["text"])[2].lower().removesuffix(" block"))
+    for left, right in combinations(templates.values(), 2):
+        # The generic HDFS object name carries no event-template identity.
+        require(all(max(difflib.SequenceMatcher(None, x, y).ratio(),
+                        difflib.SequenceMatcher(None, y, x).ratio()) < 0.75
+                    for x in left for y in right), "near log template overlap across splits")
     require(len({r["sha256"] for r in output}) == len(output), "duplicate texts in log artifact")
     return output, removed, dict(templates)
 
@@ -136,10 +134,17 @@ def score(output, checkpoints):
     pad = tok.token_to_id("[PAD]")
     device = torch.device("cuda")
     measures = []
+    training_identity = set()
+    modes = set()
     for path in checkpoints:
         run = read(path.parent / "run.json")
         state = torch.load(path, weights_only=True, map_location="cpu")
-        require(sha256_file(path) == run["checkpoint_sha256"] and run["complete"], "invalid log checkpoint")
+        require(sha256_file(path) == run["checkpoint_sha256"] and run["complete"]
+                and state["identity"] == run["identity"], "invalid log checkpoint")
+        identity = run["identity"]
+        training_identity.add((run["bytes"], identity["order_sha256"], identity["seed"],
+                               identity["corpus_sha256"], identity["tokenizer_sha256"]))
+        modes.add(identity["model"]["mode"])
         model = Decoder(ModelConfig(**state["identity"]["model"])).to(device)
         model.load_state_dict(state["model"])
         for split in ("validation", "test", "cross_linux", "cross_openssh"):
@@ -149,6 +154,8 @@ def score(output, checkpoints):
                              "seed": state["identity"]["seed"], "split": split, "records": len(rows),
                              "bytes": result["bytes"], "bpb": result["bpb"],
                              "checkpoint_sha256": run["checkpoint_sha256"], "finite": math.isfinite(result["bpb"])})
+    require(len(checkpoints) == 3 and modes == {"standard", "character", "rescaled"}
+            and len(training_identity) == 1, "log replication training identities differ")
     csv_table(output / "log-sensitivity.csv", measures)
     plot(output, "log-system-bpb", {
         mode: [(r["split"], r["bpb"], r["records"]) for r in measures if r["mode"] == mode]

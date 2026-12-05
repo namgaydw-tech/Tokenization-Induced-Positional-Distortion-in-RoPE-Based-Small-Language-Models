@@ -120,6 +120,11 @@ try {
         $reserve = [long]($referenceBytes * 45 / 27 * 3 + 2GB)
         $free = (Get-PSDrive -Name D).Free
         if ($free -lt $reserve) { throw 'Insufficient space for fixed replication and pilots' }
+        $wallRate = $null
+        if (Test-Path "$out/compute-wall.json") {
+            $wall = Read-Json "$out/compute-wall.json"
+            $wallRate = (([DateTimeOffset]$wall.end) - ([DateTimeOffset]$wall.start)).TotalHours / 27
+        }
         Save-Json $registrationPath ([ordered]@{
             registered_at = [DateTimeOffset]::Now.ToString('o')
             branch = git branch --show-current
@@ -129,7 +134,8 @@ try {
             sha256 = $contract
             budget = @{
                 optimizer_hours_estimated_from_exposure = $original.optimizer_seconds * 45 / 27 / 3600
-                conservative_wall_hours = 4
+                wall_hours_from_compute_queue_rate = if ($wallRate) { $wallRate * 45 } else { $null }
+                reserved_wall_hours = if ($wallRate) { [Math]::Max(4, $wallRate * 45 * 1.25) } else { 6 }
                 checkpoint_and_artifact_reserve_bytes = $reserve
                 free_before_launch_bytes = $free
             }
@@ -184,6 +190,11 @@ try {
     Invoke-Research phase7_analysis ($analysis + @('--replication', "$out/replication",
         '--replication-config', $repConfig))
     Journal 'final-statistics' 'end'
+
+    Journal 'publication-export' 'start'
+    & $py scripts/phase7_publication.py $out --release "$out/release" --latex "$out/release/results.phase7.tex"
+    if ($LASTEXITCODE) { throw "Publication export exited with code $LASTEXITCODE" }
+    Journal 'publication-export' 'end'
 } finally {
     $lease.Dispose()
 }

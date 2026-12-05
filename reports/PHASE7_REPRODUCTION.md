@@ -36,6 +36,8 @@ pwsh -NoProfile -File ./scripts/phase7_continue.ps1
 
 The script compares both regimes, records the prospective fixed-seed protocol and confirms local disk capacity. It then executes and verifies the 45-run independent exposure matrix. It runs the HDFS sensitivity models, the short retrieval positive controls and the context-length ablation sequentially. Run identities, a follow-up lease and a stage journal support recovery. The 80% practice-validation threshold is assessed after the fixed retrieval budget. No matrix expands automatically.
 
+The final export is generated beneath `D:/RoPE_Research/experiments/phase7/release`. It joins the three run ledgers and indexes verified figure triplets and their underlying measurements. It also creates a standalone LaTeX results fragment for manuscript integration.
+
 ## Environment
 
 Use CPython 3.13 on Windows and the version-pinned packages in `requirements-phase7-lock.txt`. The execution GPU is an NVIDIA RTX 4050 Laptop GPU. The official Windows PyTorch 2.10.0 CUDA 12.8 wheel SHA-256 appears in `ENVIRONMENT.md`. Install the wheel separately into the venv before resolving the lock. For this platform the PyTorch CUDA index can be provided with `--extra-index-url https://download.pytorch.org/whl/cu128`. Install this project editable with `--no-deps` after syncing dependencies. The environment lock pins package versions, with byte-level pinning recorded for the CUDA wheel.

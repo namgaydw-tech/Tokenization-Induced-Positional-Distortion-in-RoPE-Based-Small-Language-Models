@@ -79,6 +79,8 @@ def run(args):
                     "peak_mib": history["peak_allocated"] / 2**20, "optimizer_seconds": history["seconds"],
                     "checkpoint_sha256": history["checkpoint_sha256"], **coverage(windows, cfg),
                 })
+            del model, state
+            torch.cuda.empty_cache()
     require(len(orders) == 1, "raw training exposure differs")
     for group in ("all", "low", "medium", "high"):
         require(len({r["validation_bytes"] for r in measurements if r["density_group"] == group}) == 1,
