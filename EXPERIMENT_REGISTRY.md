@@ -31,6 +31,8 @@
 | VI-COMPUTE-RECONSTRUCTION | Rebuild E01 executed microbatch shapes | 6,192 steps, 232,092,325,183,488 estimated FLOPs |
 | V-PRIMARY-COMPLETE | Nine configurations × seeds 42, 123, 2027 | 27 of 27 complete and verified |
 | VI-COMPUTE-GPU | Three tokenizer families under the same 10-TFLOP proxy cap | Completed; actual exposure and tensor-shape audit preserved |
+| VI-PRACTICE-GPU | Seed-42 BPE, three modes, two validation budgets, three context controls | Completed; 199,140-byte common budget selected, no exact-match transfer |
+| VI-FULL-SECONDARY | Full compute-matched and expanded practice matrices | Not launched; bounded evidence in `manifests/phase6-bounded-pilots.json` |
 
 Status values describe executable state, not scientific validation. Registry
 rows are updated only after evidence is preserved.

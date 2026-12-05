@@ -359,3 +359,32 @@ rates to the E01 exposure-run work estimate projects about 84.1 optimizer
 minutes for 27 compute-matched runs. This estimate excludes evaluation,
 startup and checkpoint writes and assumes throughput scales linearly.
 
+## Controlled task-trained retrieval pilot
+
+Practice validation selected 199,140 bytes. The two budgets averaged
+70/300 and 71/300 correct choices across the three BPE modes. The selected
+budget used the same ordered raw exposure for each mode. The 100 validation
+records are from a separate template family from practice training and the
+frozen benchmark. The pretrained checkpoint hashes remained unchanged.
+
+| Position mode | Balanced zero-shot | Task-trained | Task-trained, token-normalized | High-fragmentation task-trained |
+|---|---:|---:|---:|---:|
+| Standard | 24.97% | 25.77% | 25.27% | 25.80% |
+| Character-aligned | 25.45% | 25.57% | 24.95% | 25.13% |
+| Globally rescaled | 25.58% | 26.13% | 25.37% | 25.53% |
+
+These candidate scores each cover 6,000 prompts. Every greedy exact-match
+score was zero. All task-trained original-answer scores under the
+no-context or shuffled-fact controls ranged from 24.68% to 25.10%.
+On intact prompts, per-token normalization brought all three task-trained
+models within 0.37 percentage points of chance. The higher-fragmentation
+variant reduced candidate accuracy for CA and rescaled RoPE after practice,
+while the standard model had similar scores in both variants. This
+single-seed BPE pilot does not establish robust retrieval transfer or
+a CA-specific improvement. The full task-trained matrix was deferred.
+
+The manifests preserve the validation-only selection, compute pilot and
+six control evaluation hashes. The local pilot outputs include learning
+curves, fragmentation-conditioned tables and the underlying control Parquet
+rows. The full compute-matched queue remains a separate opt-in experiment.
+

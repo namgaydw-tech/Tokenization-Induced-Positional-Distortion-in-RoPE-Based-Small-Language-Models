@@ -31,3 +31,20 @@ The system-shift confound is shared across methods but precludes an
 interpretation of the log-specific improvement as a within-system effect.
 All greedy zero-shot exact-match rates were zero. Individual four-way
 candidate accuracy ranged from 24.65\% to 26.28\%.
+
+\subsection{Bounded retrieval and compute pilots}
+
+For the three seed-42 BPE models, disjoint practice validation selected a
+common exposure of 199,140 bytes. On the balanced 6,000-prompt benchmark
+candidate accuracy after practice was 25.77\%, 25.57\%, and 26.13\% for
+standard, character-aligned and rescaled RoPE. Normalizing by candidate
+token count yielded 25.27\%, 24.95\%, and 25.37\%. All greedy exact-match
+rates were zero. The question-only and donor-fact control scores remained
+close to 25\%. This pilot provides no evidence of robust transfer to the
+frozen benchmark. It covers one training seed and one tokenizer family.
+
+The estimated-compute pilot kept each tokenizer within 0.44\% of a
+10-TFLOP cap using a recorded padded-shape arithmetic proxy. Raw exposure
+varied from 410,975 to 441,933 bytes under that cap. This is a resource
+feasibility result. Section-level predictive comparisons use the
+exposure-matched protocol.

@@ -100,6 +100,21 @@ def practice(args, phase, out, entries):
                 for r in report["controls"] if r["fragmentation_variant"] != "all"
             ]
     plot(out, "practice-retrieval", plots, "Balanced candidate accuracy")
+    learning_curves(out)
+
+
+def learning_curves(out):
+    curves = {}
+    for path in sorted(out.glob("E*-practice-*/run.json")):
+        run = read(path)
+        require(run["complete"], f"incomplete practice checkpoint: {path.parent.name}")
+        cumulative = 0
+        running = []
+        for update in run["history"]:
+            cumulative += update["bytes"]
+            running.append((cumulative, update["nats"] / update["tokens"], update["tokens"]))
+        curves[path.parent.name] = running
+    plot(out, "practice-learning-curves", curves, "Training nats per target token", line=True)
 
 
 def compute(args, phase, out):
@@ -123,7 +138,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     for name in ("phase", "audit", "corpus", "tokenizers", "benchmark", "output"):
         cli.add_argument(f"--{name}", type=Path, required=True)
-    cli.add_argument("--kind", choices=("compute", "practice", "both"), default="both")
+    cli.add_argument("--kind", choices=("compute", "practice", "both", "plots"), default="both")
     args = cli.parse_args()
     require(read(args.phase / "primary/queue.json")["state"] == "complete", "primary GPU queue still pending")
     require(read(args.audit / "verification.json")["complete"] == 27, "verify the full matrix first")
@@ -133,3 +148,5 @@ if __name__ == "__main__":
     if args.kind in ("practice", "both"):
         practice(args, args.phase, args.output,
                  (("E01-s42", "standard"), ("E04-s42", "character"), ("E07-s42", "rescaled")))
+    if args.kind == "plots":
+        learning_curves(args.output)

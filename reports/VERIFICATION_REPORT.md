@@ -72,4 +72,12 @@ on source, tests and scripts. The CUDA environment also passed `pip check`.
   The analysis retained separate byte-weighted, five-domain macro and
   no-code estimands, with three-seed uncertainty kept separate from
   benchmark-pair resampling.
+- The three bounded BF16 compute pilots respected their common cap. Their
+  scored targets, carried inputs, padding and executed shapes reconcile
+  with every logged forward/backward proxy.
+- The six balanced retrieval evaluations passed their checkpoint and
+  benchmark hashes, share 6,000 common-fit prompts under all three context
+  conditions, and each contain 18,000 unique prompt-condition records.
+  The three practice checkpoints share one training-order hash and
+  199,140 raw exposure bytes. Pretrained hashes were unchanged.
 
