@@ -191,3 +191,30 @@ pairs within fixed template strata for evaluation-sample uncertainty.
 Use the paired seed results for uncertainty from training and Holm
 correction across available predeclared contrasts.
 
+## Phase VI follow-up protocol (2026-12-05)
+
+The existing exposure queue, trained models, held-out samples and original
+candidate scoring remain frozen. New results from the balanced-candidate
+follow-up are labelled separately. In addition to the original byte-weighted
+BPB, report the uniform average of the five domain BPBs and the pooled BPB
+excluding code. Report code's byte share and the HDFS, Linux and OpenSSH
+train/validation/test shift separately. Seed-level sign-flip tests and Holm
+correction apply to the registered primary endpoints. Domain and weighting
+sensitivity analyses are descriptive and exploratory.
+
+The generated practice train, practice validation and frozen test templates
+are disjoint. Compare two shared task-training budgets, 40,000 and 199,140
+raw bytes (whole-document exposure), on the three seed-42 BPE modes.
+Select the budget with the highest average practice-validation candidate
+accuracy, breaking ties toward fewer bytes. Freeze the selection before
+evaluating the corresponding task-trained checkpoints on the frozen benchmark.
+Balanced candidate order, fixed-slot and random controls, lexical recoverability,
+question-only and donor-fact controls, per-token candidate normalization and
+greedy exact match are reported independently of canonical Phase V scoring.
+
+The bounded secondary GPU pilot uses the same padded-shape accounting
+formula as Phase V and a common 10-trillion-FLOP cap. Reconstruct microbatch
+shapes from the frozen order and compare forward and backward proxy totals
+to the run history. The estimator counts dense padded attention, so it
+need not match hardware-level operations for a fused causal kernel.
+

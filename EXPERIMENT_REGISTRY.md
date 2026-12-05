@@ -25,6 +25,10 @@
 | V-COMPUTE-CHECK | Small CPU FLOP-limited execution | Five updates under cap |
 | V-PRIMARY | E01–E09 for each of 42, 123 and 2027 | Live local state in `D:/RoPE_Research/experiments/phase5/primary/queue.json` |
 | E01-s42 | Standard RoPE with BPE, 10 MB exposure | Complete with test and retrieval artifacts in `manifests/phase5-primary-E01-s42.json` |
+| V-RESUME-20261205 | Same queue and seeds after desktop restart | Resumed E04-s42 at update 4,400 of 6,192 |
+| VI-AUDIT | Primary identities, hashes, exposure, fit and weighting | `D:/RoPE_Research/experiments/phase6/audit` |
+| VI-RETRIEVAL-DESIGN | Balanced candidates, answer-span recoverability and length controls | `D:/RoPE_Research/experiments/phase6/retrieval-design` |
+| VI-COMPUTE-RECONSTRUCTION | Rebuild E01 executed microbatch shapes | 6,192 steps, 232,092,325,183,488 estimated FLOPs |
 
 Status values describe executable state, not scientific validation. Registry
 rows are updated only after evidence is preserved.

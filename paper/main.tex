@@ -5,10 +5,15 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-This methodology-only draft makes no empirical or novelty claims. Results will
-be inserted only from verified experiment artifacts.
+We study how subword segmentation changes relative position measurements and
+evaluate three positional encodings in small causal language models. The
+cross-domain evaluation distinguishes byte-weighted likelihood, domain-balanced
+likelihood, and retrieval on generated prompts.
 \end{abstract}
 \input{sections/methodology}
+\IfFileExists{sections/results.generated.tex}
+  {\input{sections/results.generated}}
+  {\input{sections/results}}
 \bibliographystyle{plain}
 \bibliography{../references/references}
 \end{document}

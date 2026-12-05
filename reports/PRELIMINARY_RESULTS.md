@@ -265,3 +265,29 @@ exact and answer-span matches, with 1,519 correct four-way choices among
 The matched positional comparisons and model-training uncertainty depend
 on the queued runs. See `manifests/phase5-primary-E01-s42.json`.
 
+## Phase VI preparation snapshot (2026-12-05)
+
+Code is 52.15% of the frozen test bytes. In E01-s42, byte-weighted,
+domain-macro and no-code BPB were 2.5141, 2.7163 and 2.2483. Its domain BPBs
+were 2.7581 code, 4.6541 logs, 2.0353 math, 2.3254 natural and 1.8088
+science. Log evaluation crosses systems from HDFS training to Linux
+validation and OpenSSH test. Group isolation comes with a source shift
+that prevents attributing the elevated log BPB to position encoding alone.
+
+The calibration-dependent winner changed in four of five external
+validation domains and three of five generated-text domains. There was
+no single tokenizer order across domains. The geometry outputs distinguish
+the algebraic local-rate residual from the descriptive word-anchor
+fragmentation proxy.
+
+The balanced retrieval design covers all 6,000 prompts. The fixed-slot
+baseline scored 25.00%, seeded random choice 25.18%, and the unique literal
+mention baseline 100%. Answers are recoverable at the recorded spans.
+Candidate bytes are matched within each probe. Token counts can differ,
+so the follow-up reports both raw summed and token-normalized likelihood.
+
+E01's shape replay verified all 6,192 updates and 232,092,325,183,488
+estimated training FLOPs. This is a dense padded-shape proxy. The new
+bounded compute-matched and task-trained GPU pilots are gated on the
+complete primary matrix.
+

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-05 Phase V completion workflow
+
+- Resumed the interrupted primary queue with its original command and paths.
+- Added strict artifact, exposure and seed verification with domain weighting
+  and supplementary geometry analysis.
+- Added balanced retrieval controls and gated bounded task and compute pilots.
+
 ## 2026-12-04 Phase V
 
 - Froze exact raw-text and common-fit subsets and the primary comparison plan.

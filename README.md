@@ -98,3 +98,24 @@ Use `--retrieval-only` for evaluation of task-trained checkpoints. Retain
 the external benchmark's unchanged fit manifest and the practice corpus
 hash in these runs.
 
+### Completing Phase V and running bounded Phase VI pilots
+
+Use the original `$queue` command above only if the workers have exited.
+Check active Python queue, training and evaluation processes as well as
+`queue.json`; a worker killed during an app restart can leave a stale
+`running` state. The command reuses the same registered seeds and checkpoint paths.
+
+```powershell
+$out = 'D:/RoPE_Research/experiments/phase6'
+& $py -m rope_research.phase6_audit --root "$phase/primary" --config configs/experiments/phase5.json --frozen "$phase/frozen" --fit $fit --output "$out/audit"
+# After the primary queue is complete and no follow-up worker is active:
+powershell.exe -NoProfile -File scripts/phase6_after_primary.ps1 -Kind both
+```
+
+The audit can run while training and emits a completion ledger. Only a
+verified 27-run matrix yields seed-level tables and `results.generated.tex`.
+The script runs bounded compute and practice pilots. It holds a filesystem
+lock, checks the primary ledger and preserves pretrained checkpoints and
+the frozen benchmark. Its optional `-QueueProcessId` waits for one identified
+primary process to exit before attempting the gated follow-up.
+

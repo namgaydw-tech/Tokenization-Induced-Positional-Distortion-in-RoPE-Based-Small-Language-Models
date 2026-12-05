@@ -23,4 +23,8 @@
 | Exposure and FLOP comparison budgets | `phase5_queue.py` | Independent explicit regimes |
 | Paired evidence and publication exports | `phase5_analysis.py` | Seed tests and template-stratified pair bootstrap |
 | Calibration and anchor boundaries for actual primary tokenizers | `phase5_geometry.py` | Validation-only measurement rows, scale provenance and vector figures |
+| Exposure matrix integrity and alternative BPB weighting | `phase6_audit.py` | Full-matrix inference requires 27 verified runs |
+| Domain-specific calibration and anchor fragmentation | `phase6_geometry.py` | Measured descriptive audit and sensitivity figures |
+| Balanced task-trained retrieval controls | `phase6_retrieval.py`, `phase6_pilots.py` | Designs verified, GPU pilot follows primary completion |
+| Executed-shape compute verification | `phase6_compute.py` | E01 history reconstructed, bounded GPU follow-up gated |
 

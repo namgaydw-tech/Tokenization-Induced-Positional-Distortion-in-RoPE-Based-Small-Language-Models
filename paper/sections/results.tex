@@ -1,0 +1,24 @@
+\section{Verified interim measurements}
+
+The numerical audit of quartile anchors showed that the lowest mean absolute
+positional discrepancy changed with character calibration in four of five
+external validation domains and three of five generated-text domains. The
+winning tokenizer varied by domain. This observation concerns the geometry
+metric and does not establish a predictive advantage.
+
+The first complete checkpoint in the predeclared matrix (BPE, standard RoPE,
+seed 42) scored 2.5141 byte-weighted bits per byte (BPB). The mean of the five
+domain BPBs was 2.7163, and the pooled BPB excluding code was 2.2483. Code
+contributed 52.15\% of scored test bytes, so the choice of weighting materially
+changes the aggregate. The log evaluation crosses systems: HDFS appears in
+training, Linux in validation and OpenSSH in testing. Log-domain BPB therefore
+combines modeling difficulty with system shift. Code and log splits also do
+not allow an independent causal attribution of the effects of source shifts.
+
+On the 6,000 generated prompts, the same checkpoint achieved zero exact
+matches and 25.32\% on the original four-way candidate task. In a separate
+balanced control design, a lexical rule identifying the unique supplied
+candidate found in the prompt recovered every answer. This is a diagnostic
+of the generated benchmark construction. It limits the strength of conclusions
+about retrieval beyond those templates. The completed single-seed results
+are descriptive and do not support inference across training seeds.

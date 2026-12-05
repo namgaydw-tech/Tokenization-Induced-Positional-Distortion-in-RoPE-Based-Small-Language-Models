@@ -53,3 +53,19 @@ on source, tests and scripts. The CUDA environment also passed `pip check`.
 | Primary E01 seed 42 | PASS, 6,192 updates and complete cross-domain test and retrieval artifacts |
 | Paired seed inference | PENDING, matched positional runs and replications are queued |
 
+## Phase VI preparation checks
+
+- The primary queue stopped during the desktop restart. Process inspection
+  found no worker before the original queue command resumed E04 at its
+  saved step 4,400. There was no parallel primary launch.
+- The read-only audit binds each completed run to configuration, corpus,
+  tokenizer, fit, checkpoint and retrieval hashes. It checks actual exposure,
+  per-domain evaluation byte totals and complete retrieval sample IDs.
+- The balanced retrieval design passed gold-span recoverability and
+  four-position balance checks. Length audits are recorded for all three
+  tokenizers.
+- E01's forward/backward proxy reconciled exactly with reconstructed
+  microbatch shapes. The common-budget GPU speed pilot is a separate check.
+- The exposure audit reports live completed and pending runs; the final
+  seed tables are gated until all 27 pass verification.
+
