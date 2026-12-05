@@ -50,7 +50,7 @@ def bpb_domains(scores):
     return result, weights
 
 
-def verify(root, config_path, frozen, fit_path):
+def verify(root, config_path, frozen, fit_path, *, flops=None, candidate_bytes=20_000_000):
     config, queue = read(config_path), read(root / "queue.json")
     fit, test = read(fit_path), read(frozen / "test.json")
     val = read(frozen / "validation.json")
@@ -58,7 +58,7 @@ def verify(root, config_path, frozen, fit_path):
     records, pending = [], []
     require(queue["identity"] == {
         "protocol_sha256": sha256_file(config_path), "fit_sha256": sha256_file(fit_path),
-        "corpus_sha256": test["corpus_sha256"], "seeds": config["seeds"], "flops": None,
+        "corpus_sha256": test["corpus_sha256"], "seeds": config["seeds"], "flops": flops,
         "benchmark_sha256": fit["bench_sha256"],
     }, "frozen queue identity differs")
     exposure = {}
@@ -78,7 +78,7 @@ def verify(root, config_path, frozen, fit_path):
                 (ident["seed"], ident["family"], ident["model"]["mode"], ident["model"]["context"],
                  ident["micro"], ident["effective"], ident["precision"], ident["bytes_budget"], ident["flop_budget"])
                 == (seed, family, mode, config["context"], config["micro"], config["effective_windows"],
-                    config["precision"], config["exposure_bytes"], None),
+                    config["precision"], config["exposure_bytes"] if flops is None else candidate_bytes, flops),
                 f"{name}: frozen config mismatch",
             )
             require(
@@ -110,10 +110,16 @@ def verify(root, config_path, frozen, fit_path):
             require([h["step"] for h in hist] == list(range(1, ident["planned_steps"] + 1)), f"{name}: steps")
             for metric in ("bytes", "tokens", "padding", "carried_tokens", "estimated_flops"):
                 require(sum(h[metric] for h in hist) == run[metric], f"{name}: {metric}")
-            require(run["parameters"] == 5_245_184 and run["bytes"] >= config["exposure_bytes"], f"{name}: budget")
+            require(run["parameters"] == 5_245_184, f"{name}: parameters")
             raw_order = (ident["order_sha256"], run["bytes"], {d: r["bytes"] for d, r in
                         run["domain_exposure"].items()})
-            require(exposure.setdefault(seed, raw_order) == raw_order, f"{name}: exposure mismatch")
+            if flops is None:
+                require(run["bytes"] >= config["exposure_bytes"], f"{name}: byte budget")
+                group = seed
+            else:
+                require(0 < run["estimated_flops"] <= flops, f"{name}: compute budget")
+                group = (seed, family)
+            require(exposure.setdefault(group, raw_order) == raw_order, f"{name}: exposure mismatch")
             for split, scores, subset in (("test", evaluation["test"], test), ("val", run["validation"], val)):
                 scored = {d: row["bytes"] for d, row in scores.items() if d != "all"}
                 expect = {d: row["scored_bytes"] for d, row in subset["coverage"].items() if row["scored_bytes"]}
@@ -130,12 +136,15 @@ def verify(root, config_path, frozen, fit_path):
                 "steps": len(hist), "tokens_per_second": run["tokens_per_second"],
                 "bytes_per_second": run["bytes_per_second"], "peak_allocated": run["peak_allocated"],
                 "peak_reserved": run["peak_reserved"], "flops": run["estimated_flops"],
+                "pad_inputs": run["padding"], "repeated_context_inputs": run["carried_tokens"],
+                "peak_sampled_temperature": max((h.get("temperature_c", 0) for h in hist), default=0),
+                "validation_bpb": run["validation"]["all"]["bpb"],
                 **retrieval_metrics, **{f"bpb_{d}": score for d, score in bpb.items()}, "code_share": weights["code"],
             })
     return records, pending
 
 
-def analyse(records, out):
+def analyse(records, out, *, regime="Exposure-matched"):
     excluded = {"run", "seed", "family", "mode", "sha256", "evaluation_sha256"}
     metrics = [k for k in records[0] if k not in excluded]
     grouped = defaultdict(dict)
@@ -171,7 +180,7 @@ def analyse(records, out):
                                       ] for mode in ("standard", "character", "rescaled")},
              "Bits per byte")
     forest(out, [r for r in effects if r["metric"] == "bpb_byte_weighted" and r["ci95"]])
-    latex_results(records, summaries, out)
+    latex_results(records, summaries, out, regime=regime)
 
 
 def forest(out, effects):
@@ -196,16 +205,16 @@ def forest(out, effects):
     plt.close(fig)
 
 
-def latex_results(records, summaries, out):
+def latex_results(records, summaries, out, *, regime="Exposure-matched"):
     labels = {"bpe": "BPE", "wordpiece_reversible": "Reversible WordPiece", "unigram": "Unigram"}
     modes = {"standard": "Standard", "character": "Character-aligned", "rescaled": "Globally rescaled"}
     table = {(r["family"], r["mode"], r["metric"]): r for r in summaries}
     columns = ("bpb_byte_weighted", "bpb_macro", "bpb_without_code", "candidate_correct", "exact_match")
     lines = [
-        r"\section{Exposure-matched results}",
+        rf"\section{{{regime} results}}",
         (f"All {len(records)} checkpoints and corresponding held-out evaluations passed the artifact audit. "
         f"The saved optimizer histories account for {sum(r['optimizer_seconds'] for r in records)/3600:.2f} "
-        "GPU hours. Reported variation is across three matched training seeds."),
+        f"GPU hours. Reported variation is across {len({r['seed'] for r in records})} matched training seeds."),
         r"\begin{center}\small\begin{tabular}{llrrrrr}",
         r"\toprule Family & Position & Byte BPB & Macro BPB & No-code BPB & Candidate & Exact \\ \midrule",
     ]
@@ -222,8 +231,8 @@ def latex_results(records, summaries, out):
         "The macro metric weights domains equally. The no-code sensitivity analysis pools the remaining "
         "domains by byte count. The system-log split uses HDFS for training, Linux for validation "
         "and OpenSSH for testing, so log scores include a system-transfer shift."),
-        ("An exact two-sided sign-flip test with three paired seeds has minimum attainable "
-        r"$p=0.25$. Example-level uncertainty cannot substitute for variation across training seeds."),
+        ("Example-level uncertainty cannot substitute for variation across training seeds. "
+         "Confirmatory replication uses its separate predeclared fixed-sequence procedure."),
         "Candidate and exact-match entries are percentages on the common-fit generated prompts.",
     ])
     (out / "results.generated.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")

@@ -273,7 +273,7 @@ def parser():
     cli.add_argument("--family", choices=FAMILIES, default="bpe")
     cli.add_argument("--mode", choices=["standard", "character", "rescaled"], default="standard")
     cli.add_argument("--device", choices=["cpu", "cuda"], default="cuda")
-    cli.add_argument("--context", type=int, choices=[256, 512], default=256)
+    cli.add_argument("--context", type=int, choices=[128, 256, 512], default=256)
     cli.add_argument("--bytes", type=int, default=1_000_000)
     cli.add_argument("--flops", type=int)
     cli.add_argument("--micro", type=int, default=8)
