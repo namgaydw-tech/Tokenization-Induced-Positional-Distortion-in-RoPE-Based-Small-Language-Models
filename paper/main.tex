@@ -6,10 +6,13 @@
 \maketitle
 \begin{abstract}
 We study how subword segmentation changes relative position measurements and
-evaluate three positional encodings in small causal language models. The
-cross-domain evaluation distinguishes byte-weighted likelihood, domain-balanced
-likelihood, and retrieval on generated prompts.
+evaluate three positional encodings in small causal language models. We report
+byte-weighted and domain-balanced likelihood, alongside retrieval on generated
+prompts.
 \end{abstract}
+Our setting uses rotary position embeddings \cite{su2021roformer} and compares
+subword families including BPE \cite{sennrich2016subword}, WordPiece
+\cite{schuster2012wordpiece}, and unigram segmentation \cite{kudo2018subword}.
 \input{sections/methodology}
 \IfFileExists{sections/results.generated.tex}
   {\input{sections/results.generated}}

@@ -278,7 +278,12 @@ The calibration-dependent winner changed in four of five external
 validation domains and three of five generated-text domains. There was
 no single tokenizer order across domains. The geometry outputs distinguish
 the algebraic local-rate residual from the descriptive word-anchor
-fragmentation proxy.
+fragmentation proxy. Adding word-anchor fragmentation after log-distance
+raised in-sample explained variance by 0.583 for BPE and 0.213 for reversible
+WordPiece in the log-validation domain. These are descriptive fits to
+absolute residuals after removing global calibration mismatch. Other
+domain/tokenizer combinations were smaller in this audit, and the
+code-validation group had only eleven documents.
 
 The balanced retrieval design covers all 6,000 prompts. The fixed-slot
 baseline scored 25.00%, seeded random choice 25.18%, and the unique literal
@@ -290,4 +295,10 @@ E01's shape replay verified all 6,192 updates and 232,092,325,183,488
 estimated training FLOPs. This is a dense padded-shape proxy. The new
 bounded compute-matched and task-trained GPU pilots are gated on the
 complete primary matrix.
+
+A separate CPU practice smoke adapted a copy of E01 on 4,170 generated
+bytes in three updates. On a 16-item practice-validation control check,
+full-context candidate accuracy went from 4/16 to 3/16 and greedy exact
+match stayed at 0/16. This verified the execution path only. It did not
+select the task-training budget or evaluate the frozen test benchmark.
 
