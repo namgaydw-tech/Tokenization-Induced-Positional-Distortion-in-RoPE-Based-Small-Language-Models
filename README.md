@@ -119,3 +119,22 @@ lock, checks the primary ledger and preserves pretrained checkpoints and
 the frozen benchmark. Its optional `-QueueProcessId` waits for one identified
 primary process to exit before attempting the gated follow-up.
 
+After reviewing the bounded pilot, the optional secondary matrix command
+uses the audited E01 reference cap. This is a separate output directory.
+
+```powershell
+& $py -m rope_research.phase5_queue @queue --output "$phase/compute-full" --benchmark $benchmark --seeds 42 123 2027 --flops 232092325183488
+```
+
+For a further task-trained run, copy the selected validation budget from
+`$out/pilots/practice-selection.json`. Set the family, mode and seed to
+match the selected original checkpoint. This example uses seed-42 BPE CA-RoPE.
+
+```powershell
+$budget = (Get-Content "$out/pilots/practice-selection.json" -Raw | ConvertFrom-Json).chosen_target_bytes
+$practice = "$phase/task-practice"
+$dest = "$out/task-extension/E04-s42"
+& $py -m rope_research.phase5 --corpus "$practice/corpus.parquet" --frozen "$practice/frozen" --tokenizer "$tok/bpe/tokenizer.json" --output $dest --mode character --seed 42 --bytes $budget --init-checkpoint "$phase/primary/E04-s42/checkpoint.pt"
+& $py -m rope_research.phase6_retrieval --benchmark $benchmark --tokenizer "$tok/bpe/tokenizer.json" --checkpoint "$dest/checkpoint.pt" --output "$dest/controls"
+```
+

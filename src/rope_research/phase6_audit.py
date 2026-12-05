@@ -170,7 +170,30 @@ def analyse(records, out):
                                       if r["mode"] == mode and r["metric"] == f"bpb_{kind}"
                                       ] for mode in ("standard", "character", "rescaled")},
              "Bits per byte")
+    forest(out, [r for r in effects if r["metric"] == "bpb_byte_weighted" and r["ci95"]])
     latex_results(records, summaries, out)
+
+
+def forest(out, effects):
+    from matplotlib import pyplot as plt
+
+    if not effects:
+        return
+    labels = [f"{r['family'].replace('_', ' ')} vs. {r['baseline']}" for r in effects]
+    y = list(range(len(effects)))
+    estimates = [r["delta"] for r in effects]
+    low = [r["delta"] - r["ci95"][0] for r in effects]
+    high = [r["ci95"][1] - r["delta"] for r in effects]
+    fig, ax = plt.subplots(figsize=(8, 3.6), layout="constrained")
+    ax.axvline(0, color="0.5", linestyle="--", linewidth=1)
+    ax.errorbar(estimates, y, xerr=[low, high], fmt="o", capsize=3)
+    ax.set_yticks(y, labels)
+    ax.invert_yaxis()
+    ax.set_xlabel("CA-RoPE minus baseline test BPB")
+    ax.set_title("Paired training-seed estimates with nominal 95% t intervals")
+    for extension in ("svg", "pdf", "png"):
+        fig.savefig(out / f"paired-bpb-intervals.{extension}", dpi=300)
+    plt.close(fig)
 
 
 def latex_results(records, summaries, out):

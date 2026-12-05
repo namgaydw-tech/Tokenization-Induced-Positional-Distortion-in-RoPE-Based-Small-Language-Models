@@ -302,3 +302,60 @@ full-context candidate accuracy went from 4/16 to 3/16 and greedy exact
 match stayed at 0/16. This verified the execution path only. It did not
 select the task-training budget or evaluate the frozen test benchmark.
 
+## Completed exposure matrix
+
+All 27 checkpoint and evaluation bundles passed the frozen identity audit.
+The matrix processed 270,246,456 training bytes in 169,794 optimizer updates.
+Its saved histories contain 4,862.19 optimizer seconds (81.04 minutes). The
+last-segment training timers sum to 5,769.22 seconds, excluding the
+pre-restart wall segment of E04, evaluation and startup. The optimization
+sum includes both saved segments of E04.
+
+| Tokenizer | Standard mean BPB | CA mean BPB | Rescaled mean BPB | CA − standard | CA − rescaled |
+|---|---:|---:|---:|---:|---:|
+| BPE | 2.516 | 2.499 | 2.511 | −0.0164 | −0.0112 |
+| Reversible WordPiece | 2.537 | 2.515 | 2.534 | −0.0221 | −0.0197 |
+| Unigram | 2.452 | 2.433 | 2.449 | −0.0184 | −0.0159 |
+
+Each mean uses the same three registered seeds. The exact paired
+two-sided sign-flip tests give unadjusted p=0.25 for all six BPB contrasts
+and Holm-adjusted p=1 within the primary family. Macro and no-code
+contrasts retain the direction of the byte-weighted results. The
+mean BPB gain against global rescaling was present in these runs.
+Three training seeds leave substantial uncertainty about generalization.
+
+| Domain | Standard | CA | Rescaled |
+|---|---:|---:|---:|
+| Code | 2.7419 | 2.7320 | 2.7385 |
+| Logs | 4.8283 | 4.5079 | 4.7927 |
+| Math | 2.0127 | 1.9925 | 2.0099 |
+| Natural | 2.3059 | 2.2959 | 2.3044 |
+| Science | 1.7903 | 1.7818 | 1.7893 |
+
+Each domain row equally averages the nine tokenizer-by-seed observations
+per position mode. Mean macro BPBs were 2.7358, 2.6620 and 2.7270 for
+standard, CA and rescaled RoPE. For the no-code pooled score these
+were 2.2395, 2.2105 and 2.2360. All 27 greedy exact-match rates were zero,
+and four-way candidate accuracy ranged from 24.65% to 26.28%.
+
+Mean throughput was 16.00k, 16.56k and 16.46k target tokens/s for standard,
+CA and rescaled RoPE. Mean peak allocated memory was approximately 336 MiB
+in each mode. These are system measurements. Sequential run timing and GPU
+state can affect small differences, and a fused-kernel efficiency effect
+cannot be isolated from these measurements.
+
+## Bounded common-compute GPU pilot
+
+| Tokenizer | Target tokens | Carried inputs | Padding | Raw bytes | Estimated TFLOPs | Optimizer seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| BPE | 119,957 | 9,672 | 161,939 | 441,933 | 9.9714 | 7.55 |
+| Reversible WordPiece | 117,813 | 9,610 | 164,817 | 430,251 | 9.9967 | 7.36 |
+| Unigram | 126,715 | 10,664 | 153,389 | 410,975 | 9.9562 | 9.20 |
+
+The shared cap was 10 TFLOPs. Reconstructed microbatch shapes matched
+every logged forward-plus-backward arithmetic proxy. Equal estimated
+compute produced different raw exposures. Scaling the observed pilot
+rates to the E01 exposure-run work estimate projects about 84.1 optimizer
+minutes for 27 compute-matched runs. This estimate excludes evaluation,
+startup and checkpoint writes and assumes throughput scales linearly.
+

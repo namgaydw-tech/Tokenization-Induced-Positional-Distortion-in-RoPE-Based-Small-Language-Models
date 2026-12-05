@@ -35,7 +35,11 @@ def anchors(text):
 
 
 def draw(output, name, groups, ylabel, line=False, formats=("svg", "png")):
-    fig, ax = plt.subplots(figsize=(8, 4), layout="constrained")
+    categories = {point[0] for points in groups.values() for point in points if isinstance(point[0], str)}
+    legend_rows = (len(groups) + 2) // 3 if len(groups) > 1 else 0
+    width = max(8, min(18, 0.42 * len(categories) + 2))
+    height = 4 + min(4, 0.30 * legend_rows)
+    fig, ax = plt.subplots(figsize=(width, height), layout="constrained")
     with (output / f"{name}.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(["series", "x", "value", "count"])
@@ -49,8 +53,10 @@ def draw(output, name, groups, ylabel, line=False, formats=("svg", "png")):
             else:
                 ax.plot(x, y, marker="o", linestyle="none", label=series)
     ax.set_ylabel(ylabel)
+    if len(categories) > 7 or any(len(label) > 16 for label in categories):
+        plt.setp(ax.get_xticklabels(), rotation=40, ha="right")
     if len(groups) > 1:
-        ax.legend()
+        ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.02), ncol=min(3, len(groups)), fontsize=8)
     for suffix in formats:
         fig.savefig(output / f"{name}.{suffix}", dpi=300)
     plt.close(fig)

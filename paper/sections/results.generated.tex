@@ -1,0 +1,33 @@
+\section{Exposure-matched results}
+All 27 checkpoints and corresponding held-out evaluations passed the artifact audit. The saved optimizer histories account for 1.35 GPU hours. Reported variation is across three matched training seeds.
+\begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{llrrrrr}
+\toprule Family & Position & Byte BPB & Macro BPB & No-code BPB & Candidate & Exact \\ \midrule
+BPE & Standard & $2.516\pm0.005$ & $2.753\pm0.033$ & $2.264\pm0.014$ & $25.022\pm0.340$ & $0.000\pm0.000$ \\
+BPE & Character-aligned & $2.499\pm0.010$ & $2.680\pm0.027$ & $2.237\pm0.010$ & $25.811\pm0.484$ & $0.000\pm0.000$ \\
+BPE & Globally rescaled & $2.511\pm0.009$ & $2.740\pm0.046$ & $2.261\pm0.018$ & $25.233\pm0.300$ & $0.000\pm0.000$ \\
+Reversible WordPiece & Standard & $2.537\pm0.010$ & $2.762\pm0.018$ & $2.265\pm0.006$ & $25.222\pm0.301$ & $0.000\pm0.000$ \\
+Reversible WordPiece & Character-aligned & $2.515\pm0.016$ & $2.672\pm0.017$ & $2.232\pm0.007$ & $25.450\pm0.142$ & $0.000\pm0.000$ \\
+Reversible WordPiece & Globally rescaled & $2.534\pm0.012$ & $2.747\pm0.031$ & $2.260\pm0.008$ & $25.022\pm0.329$ & $0.000\pm0.000$ \\
+Unigram & Standard & $2.452\pm0.012$ & $2.692\pm0.017$ & $2.189\pm0.011$ & $25.350\pm0.208$ & $0.000\pm0.000$ \\
+Unigram & Character-aligned & $2.433\pm0.004$ & $2.633\pm0.018$ & $2.162\pm0.006$ & $25.433\pm0.350$ & $0.000\pm0.000$ \\
+Unigram & Globally rescaled & $2.449\pm0.007$ & $2.694\pm0.018$ & $2.187\pm0.004$ & $25.483\pm0.324$ & $0.000\pm0.000$ \\
+\bottomrule\end{tabular}}\end{center}
+Code accounts for 52.15\% of test bytes. The macro metric weights domains equally. The no-code sensitivity analysis pools the remaining domains by byte count. The system-log split uses HDFS for training, Linux for validation and OpenSSH for testing, so log scores include a system-transfer shift.
+An exact two-sided sign-flip test with three paired seeds has minimum attainable $p=0.25$. Example-level uncertainty cannot substitute for variation across training seeds.
+Candidate and exact-match entries are percentages on the common-fit generated prompts.
+
+CA-RoPE reduced mean byte-weighted BPB for each tokenizer. The changes were
+between \(-0.0221\) and \(-0.0164\) against standard RoPE and between
+\(-0.0197\) and \(-0.0112\) against global rescaling. Macro and no-code
+averages retained the direction of these changes. All six exact paired
+tests on byte-weighted BPB yielded unadjusted \(p=0.25\), and the
+Holm-adjusted primary comparisons yielded \(p=1\). These estimates describe
+the observed runs. They do not identify which intervention explains
+performance outside the tested corpus, budgets and seeds.
+
+Mean log-domain BPB across tokenizer families and seeds was 4.828 for
+standard, 4.508 for character-aligned and 4.793 for rescaled RoPE.
+The system-shift confound is shared across methods but precludes an
+interpretation of the log-specific improvement as a within-system effect.
+All greedy zero-shot exact-match rates were zero. Individual four-way
+candidate accuracy ranged from 24.65\% to 26.28\%.

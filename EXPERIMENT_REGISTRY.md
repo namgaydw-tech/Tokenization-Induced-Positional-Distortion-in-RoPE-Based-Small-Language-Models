@@ -29,6 +29,8 @@
 | VI-AUDIT | Primary identities, hashes, exposure, fit and weighting | `D:/RoPE_Research/experiments/phase6/audit` |
 | VI-RETRIEVAL-DESIGN | Balanced candidates, answer-span recoverability and length controls | `D:/RoPE_Research/experiments/phase6/retrieval-design` |
 | VI-COMPUTE-RECONSTRUCTION | Rebuild E01 executed microbatch shapes | 6,192 steps, 232,092,325,183,488 estimated FLOPs |
+| V-PRIMARY-COMPLETE | Nine configurations × seeds 42, 123, 2027 | 27 of 27 complete and verified |
+| VI-COMPUTE-GPU | Three tokenizer families under the same 10-TFLOP proxy cap | Completed; actual exposure and tensor-shape audit preserved |
 
 Status values describe executable state, not scientific validation. Registry
 rows are updated only after evidence is preserved.

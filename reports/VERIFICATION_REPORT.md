@@ -68,4 +68,8 @@ on source, tests and scripts. The CUDA environment also passed `pip check`.
   microbatch shapes. The common-budget GPU speed pilot is a separate check.
 - The exposure audit reports live completed and pending runs; the final
   seed tables are gated until all 27 pass verification.
+- All 27 exposure-matched checkpoint and evaluation bundles passed.
+  The analysis retained separate byte-weighted, five-domain macro and
+  no-code estimands, with three-seed uncertainty kept separate from
+  benchmark-pair resampling.
 
