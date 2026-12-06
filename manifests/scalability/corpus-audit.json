@@ -1,0 +1,103 @@
+{
+  "benchmark_sha256": "01efd986ab41b3d594a780db7ddd9d6859aa85786dbcf221fbcb9c662495b27e",
+  "corpus_sha256": "b5cec126ce7f6bd6c0f07f79b3cd155738194947cc1bb910a8080b00a9be40d6",
+  "domains": {
+    "code": {
+      "test": {
+        "bytes": 4504104,
+        "records": 97
+      },
+      "train": {
+        "bytes": 15665826,
+        "records": 217
+      },
+      "validation": {
+        "bytes": 4862901,
+        "records": 55
+      }
+    },
+    "logs": {
+      "test": {
+        "bytes": 1528616,
+        "records": 24607
+      },
+      "train": {
+        "bytes": 11956576,
+        "records": 192510
+      },
+      "validation": {
+        "bytes": 1514833,
+        "records": 24375
+      }
+    },
+    "math": {
+      "test": {
+        "bytes": 372078,
+        "records": 712
+      },
+      "train": {
+        "bytes": 7417987,
+        "records": 102944
+      },
+      "validation": {
+        "bytes": 2209957,
+        "records": 26908
+      }
+    },
+    "natural": {
+      "test": {
+        "bytes": 2797281,
+        "records": 590
+      },
+      "train": {
+        "bytes": 24453646,
+        "records": 4990
+      },
+      "validation": {
+        "bytes": 2750068,
+        "records": 612
+      }
+    },
+    "science": {
+      "test": {
+        "bytes": 2038076,
+        "records": 848
+      },
+      "train": {
+        "bytes": 15918223,
+        "records": 6814
+      },
+      "validation": {
+        "bytes": 2045029,
+        "records": 856
+      }
+    }
+  },
+  "groups": 60557,
+  "normalized_benchmark_matches_by_domain": {},
+  "programming_languages_per_split": {
+    "test": [
+      "c",
+      "cpp",
+      "java",
+      "javascript",
+      "python"
+    ],
+    "train": [
+      "c",
+      "cpp",
+      "java",
+      "javascript",
+      "python"
+    ],
+    "validation": [
+      "c",
+      "cpp",
+      "java",
+      "javascript",
+      "python"
+    ]
+  },
+  "records": 387135,
+  "utf8_bytes": 100035201
+}

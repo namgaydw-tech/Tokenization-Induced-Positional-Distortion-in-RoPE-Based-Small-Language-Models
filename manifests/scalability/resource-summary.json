@@ -1,0 +1,12 @@
+{
+  "core_fit_cpu_seconds": 4070.328125,
+  "core_fit_wall_seconds": 5269.059806799993,
+  "fresh_fit_wall_seconds": 161.97637220000615,
+  "peak_observed_worker_rss_bytes": 2459348992,
+  "sampling_first": "2026-12-06T18:42:52.0152374+05:30",
+  "sampling_last": "2026-12-06T20:15:12.5061867+05:30",
+  "fit_launch_to_figure_seconds": 5501.548583507538,
+  "archive_cache_bytes": 941039669,
+  "tokenizer_and_analysis_bytes": 17963280,
+  "corpus_and_stages_bytes": 141955251
+}

@@ -239,3 +239,15 @@ code-point and UTF-8 byte scales from training only. Compute the mean
 circular discrepancy across the 32 rotary pairs of a 64-dimensional head.
 These measurements are descriptive and leave the frozen model protocols
 and checkpoints intact.
+## Supplementary external scalability study
+
+Keep the frozen primary and replication protocols intact. Acquire the
+100 MB corpus under a separate version and validate repository, host,
+document, log-session and mathematics-family isolation before fitting
+tokenizers. Compare all five vocabulary sizes on common validation
+documents with shared and family-specific character and byte reference
+rates estimated on training only. The matched pilot-validation
+comparison uses the original saved fits and excludes training overlap
+with the larger corpus. Report the large-corpus validation comparison
+separately. Use source-group resampling for descriptive paired
+intervals, and interpret rankings as intrinsic measurements.

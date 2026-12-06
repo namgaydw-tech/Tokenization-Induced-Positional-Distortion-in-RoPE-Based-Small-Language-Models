@@ -41,3 +41,11 @@
 | Test the prospectively registered contrasts | [Seed estimates](manifests/phase7/replication-seed-effects.csv) · [Exact tests and uncertainty](manifests/phase7/replication-primary.json) |
 | Validate log-system sensitivity and bounded follow-ups | [Log BPB](manifests/phase7/log-sensitivity.csv) · [Retrieval inference audit](manifests/phase7/retrieval-prediction-audit.csv) · [Context-length measurements](manifests/phase7/context-ablation.csv) |
 | Verify publication exports and update research manuscript | [Figure and measurement catalog](manifests/phase7/figure-catalog.csv) · [LaTeX source](paper/main.tex) |
+## Supplementary scalability validation
+
+| Requirement | Evidence |
+|---|---|
+| Corpus quotas, source provenance and isolated splits | [Acquisition manifest](manifests/scalability/corpus-manifest.json) and [independent integrity audit](manifests/scalability/corpus-audit.json) |
+| 20 fits on a common larger training partition and four fresh re-fits | [Tokenizer measurement manifest](manifests/scalability/tokenizer-measurements.json) |
+| Vocabulary, corpus scale, calibration, domain, fragmentation and distance | [Supplementary results](reports/SCALABILITY_VALIDATION.md) |
+| Verified supplementary figures and original confirmatory protocol | [Scalability manuscript](paper/scalability_supplement.tex) and [figure manifest](manifests/scalability/figure-manifest.json) |

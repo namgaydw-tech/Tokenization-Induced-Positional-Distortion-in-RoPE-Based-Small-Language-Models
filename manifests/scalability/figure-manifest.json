@@ -1,0 +1,70 @@
+{
+  "bootstrap": "2,000 paired source-group resamples within domains; conditional on fitted tokenizers",
+  "figures": {
+    "corpus-scale": {
+      "sha256": {
+        "pdf": "e7fe9c0f67be367fc57a1b74e165b7b9bf4555bbfd5511e24370cca9c3741e81",
+        "png": "40634304abe018fef3ee892879517fd5d074a43a6627eb55b7d479a79e5f5a7e",
+        "svg": "4994d7d3d5f5fed4dadf6a2ec59bd7c01e6620e403a0f1604d7cfd31263e746d"
+      },
+      "source_tables": [
+        "phase-ranking.csv"
+      ]
+    },
+    "domain-sensitivity": {
+      "sha256": {
+        "pdf": "b75f8e0c44f749d1e235daa5a4f307bf4901d0627c058799bdcc67b1f4db8479",
+        "png": "e591759f466fd0029c04a3637af2f2f8a4da5d64a3101722a86dc0c1bf9b63b3",
+        "svg": "25ed290dca95cac36f12b8f5b2ae5275ff4f4540e2896fffab1bd59c9ddd2fb7"
+      },
+      "source_tables": [
+        "domain-phase.csv"
+      ]
+    },
+    "fresh-fit-repeatability": {
+      "sha256": {
+        "pdf": "e5dc256c2d762823b8eb22b9849f227c9e84a005f8ecbefc56e15c1e4504488c",
+        "png": "c86cd117a04641e09d81534c49ec1cf9701ed5cae006605c09326a1eb5737673",
+        "svg": "53fd932029e531d9629aa89c840a88e2e7bfe289afe5900f08eeceda0c6eef7e"
+      },
+      "source_tables": [
+        "fresh-fit-repeatability.csv"
+      ]
+    },
+    "local-fragmentation": {
+      "sha256": {
+        "pdf": "4172933d77f668221ccb252d36f699e1318babfba0ae7ad60409c97add5e7a3c",
+        "png": "75a025bd46a5c3dfefdde64191e03c9cb490737f49e3e0d582a2693aa3f5417b",
+        "svg": "cb16c32d1ec92c8081310eb58602739afe94621b5585ad9b860be6d979752756"
+      },
+      "source_tables": [
+        "local-rate.csv",
+        "local-rate-interaction.csv"
+      ]
+    },
+    "reconstruction": {
+      "sha256": {
+        "pdf": "c2703ddc6a86f3370cc0dc1406ad233d80bdb162c0702bf83345402760ae3a92",
+        "png": "f2330eb9f681f118e6e9d0e941b158ae1f58b7b1141acfbb54a5bd43ed9fd674",
+        "svg": "9fa4f257c22e3aa9576c0f44a2a278ebd7953b4f4fd7122e47598ffd1efb8e63"
+      },
+      "source_tables": [
+        "coverage.csv"
+      ]
+    },
+    "vocabulary-rank": {
+      "sha256": {
+        "pdf": "5e6a4d84c7630b6b76077eeb332d139ac47f073205c24b5d5d24acfad61b81ac",
+        "png": "8ada359280b7a935fb62e80b7e30d838d928e5086ebb8c8aa2b3c00b0728ca3a",
+        "svg": "45128d19ca3ad66d2844277eea2c72bed4eb730dd0323325b95cda811dd55454"
+      },
+      "source_tables": [
+        "phase-ranking.csv"
+      ]
+    }
+  },
+  "source_sha256": {
+    "coverage.parquet": "75e2a05ccf45d0f6bc457d7865766810891a365f6b75aa1bd0c9bf578a674619",
+    "geometry.parquet": "70ddf8c70f7d3d3669147cfc2055b7b6148f5caa2747fb883b6b9b82b47543f2"
+  }
+}

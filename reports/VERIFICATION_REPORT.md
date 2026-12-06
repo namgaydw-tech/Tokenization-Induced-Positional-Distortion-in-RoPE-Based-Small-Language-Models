@@ -96,3 +96,11 @@ reproduced the BPE smoke artifact, with serialization drift in both
 WordPiece configurations and Unigram. See the
 [foundation verification report](FOUNDATION_VALIDATION.md) for scope and
 reproduction commands.
+## Supplementary external scalability
+
+All 387,135 records passed the UTF-8, hash, normalized-duplicate, provenance
+and split audit. The original Phase VII checkpoint and evaluation ledgers
+were rechecked before acquisition. The supplementary tokenizer fits,
+fresh fits and figure inputs have separate hashes. See the
+[scalability report](SCALABILITY_VALIDATION.md) for measured results and
+scope.

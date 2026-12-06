@@ -174,6 +174,12 @@ def family(text):
     return re.sub(r"\d+(?:\.\d+)?", "<n>", " ".join(text.lower().split()))
 
 
+def word_shingles(text):
+    words = text.casefold().split()
+    return {hashlib.blake2b(" ".join(words[i:i + 5]).encode(), digest_size=8).digest()
+            for i in range(len(words) - 4)}
+
+
 class DuplicateIndex:
     """Candidate retrieval via stable sampled five-word shingles, then exact Jaccard."""
     def __init__(self):
@@ -185,11 +191,7 @@ class DuplicateIndex:
         exact = normalized_fingerprint(text)
         if exact in self.exact:
             return "exact"
-        words = text.casefold().split()
-        shingles = {
-            hashlib.blake2b(" ".join(words[i:i + 5]).encode(), digest_size=8).digest()
-            for i in range(len(words) - 4)
-        }
+        shingles = word_shingles(text)
         keys = sorted(shingles)[:8]
         candidates = {i for key in keys for i in self.postings.get(key, [])}
         for i in candidates:

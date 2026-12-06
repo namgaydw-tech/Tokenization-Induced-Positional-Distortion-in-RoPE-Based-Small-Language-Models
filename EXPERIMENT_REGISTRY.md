@@ -60,3 +60,10 @@ The log-system sensitivity, short positive retrieval control and context-length 
 | Foundation smoke rebuild | 1 MiB target, seed 2027, three 1,024-entry tokenizer configurations | [Smoke measurements](manifests/foundation/smoke-measurements.json) |
 | Intrinsic vocabulary sweep | Four tokenizer configurations at each of five vocabulary targets, frozen external train and validation splits | [Fit and geometry manifest](manifests/foundation/vocabulary-sweep.json) |
 | Tokenizer repeatability check | Two separate fits per configuration, synthetic smoke train and validation, vocabulary 1,024 | [Serialization, segmentation and ID comparisons](manifests/foundation/tokenizer-repeatability.json) |
+## Supplementary scalability validation
+
+| Series | Design | Evidence |
+|---|---|---|
+| External 100 MB v1 | Five domains and repository, host, DOI, session and math-family isolation | [Audited corpus](manifests/scalability/corpus-audit.json) |
+| Full-corpus vocabulary grid | Four tokenizer configurations, five vocabulary sizes, same 75,412,258 training bytes | [Verified fits](manifests/scalability/tokenizer-measurements.json) |
+| Fresh tokenizer fits | One additional 1,024-entry fit per family on the same large training partition | [Serialization and held-out token stability](manifests/scalability/tokenizer-measurements.json) |

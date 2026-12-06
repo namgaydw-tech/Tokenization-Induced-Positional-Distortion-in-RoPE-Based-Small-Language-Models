@@ -1,0 +1,552 @@
+{
+  "approximate_deduplication": "sampled five-word shingle candidates, exact Jaccard >= 0.85",
+  "domains": {
+    "code": {
+      "bytes": 25032831,
+      "language_bytes": {
+        "c": 5155361,
+        "cpp": 5071311,
+        "java": 5195624,
+        "javascript": 4494409,
+        "python": 5116126
+      },
+      "quota_met": true,
+      "split_bytes": {
+        "test": 4504104,
+        "train": 15665826,
+        "validation": 4862901
+      },
+      "target_bytes": 25000000,
+      "test": 97,
+      "train": 217,
+      "validation": 55
+    },
+    "logs": {
+      "bytes": 15000025,
+      "language_bytes": {
+        "structured": 15000025
+      },
+      "quota_met": true,
+      "split_bytes": {
+        "test": 1528616,
+        "train": 11956576,
+        "validation": 1514833
+      },
+      "target_bytes": 15000000,
+      "test": 24607,
+      "train": 192510,
+      "validation": 24375
+    },
+    "math": {
+      "bytes": 10000022,
+      "language_bytes": {
+        "en": 10000022
+      },
+      "quota_met": true,
+      "split_bytes": {
+        "test": 372078,
+        "train": 7417987,
+        "validation": 2209957
+      },
+      "target_bytes": 10000000,
+      "test": 712,
+      "train": 102944,
+      "validation": 26908
+    },
+    "natural": {
+      "bytes": 30000995,
+      "language_bytes": {
+        "en": 30000995
+      },
+      "quota_met": true,
+      "split_bytes": {
+        "test": 2797281,
+        "train": 24453646,
+        "validation": 2750068
+      },
+      "target_bytes": 30000000,
+      "test": 590,
+      "train": 4990,
+      "validation": 612
+    },
+    "science": {
+      "bytes": 20001328,
+      "language_bytes": {
+        "en": 20001328
+      },
+      "quota_met": true,
+      "split_bytes": {
+        "test": 2038076,
+        "train": 15918223,
+        "validation": 2045029
+      },
+      "target_bytes": 20000000,
+      "test": 848,
+      "train": 6814,
+      "validation": 856
+    }
+  },
+  "integrity": {
+    "groups": 60557,
+    "records": 387135,
+    "split_records": {
+      "test": 26854,
+      "train": 307475,
+      "validation": 52806
+    }
+  },
+  "log_deduplication": "normalized exact after allowlist redaction; pseudo-session grouped",
+  "parquet_bytes": 47836451,
+  "parquet_sha256": "b5cec126ce7f6bd6c0f07f79b3cd155738194947cc1bb910a8080b00a9be40d6",
+  "schema_version": 1,
+  "sources": {
+    "code": {
+      "bytes": 26112203,
+      "domain": "code",
+      "errors": {},
+      "parts": {
+        "abseil/abseil-cpp": {
+          "bytes": 944136,
+          "test": 11
+        },
+        "apache/kafka": {
+          "bytes": 3326171,
+          "train": 32
+        },
+        "curl/curl": {
+          "bytes": 964906,
+          "validation": 11
+        },
+        "eslint/eslint": {
+          "bytes": 3315198,
+          "train": 61
+        },
+        "facebook/react": {
+          "bytes": 993428,
+          "validation": 9
+        },
+        "google/googletest": {
+          "bytes": 944568,
+          "validation": 15
+        },
+        "google/guava": {
+          "bytes": 933344,
+          "near": 5,
+          "normalized_exact": 5,
+          "validation": 11
+        },
+        "junit-team/junit-framework": {
+          "bytes": 936109,
+          "test": 16
+        },
+        "libuv/libuv": {
+          "bytes": 932113,
+          "test": 16
+        },
+        "numpy/numpy": {
+          "bytes": 3304797,
+          "train": 51
+        },
+        "pandas-dev/pandas": {
+          "bytes": 1026655,
+          "validation": 9
+        },
+        "prettier/prettier": {
+          "bytes": 929167,
+          "near": 1,
+          "test": 66
+        },
+        "protocolbuffers/protobuf": {
+          "bytes": 3322039,
+          "train": 49
+        },
+        "python/cpython": {
+          "bytes": 939127,
+          "test": 8
+        },
+        "sqlite/sqlite": {
+          "bytes": 3300445,
+          "train": 47
+        }
+      },
+      "provenance": {
+        "abseil/abseil-cpp": {
+          "archive_bytes": 3705358,
+          "archive_sha256": "59d3f7f50be0814af6596356d6b1ae860df818dbfd03ba0c0d5c3c45e969ceaf",
+          "language": "cpp",
+          "license": "Apache-2.0",
+          "license_sha256": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747",
+          "license_url": "https://raw.githubusercontent.com/abseil/abseil-cpp/7a776b01713f53c96e0100da205e4b1d33a987a2/LICENSE",
+          "revision": "7a776b01713f53c96e0100da205e4b1d33a987a2",
+          "split": "test"
+        },
+        "apache/kafka": {
+          "archive_bytes": 24258132,
+          "archive_sha256": "a11d38f5443284d4f6215eb329b1ff3548f17934b72d337b3be0c5efa3e74576",
+          "language": "java",
+          "license": "Apache-2.0",
+          "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "license_url": "https://raw.githubusercontent.com/apache/kafka/fe6a9472d1e91ca385d93b3c7b72a1f468092e54/LICENSE",
+          "revision": "fe6a9472d1e91ca385d93b3c7b72a1f468092e54",
+          "split": "train"
+        },
+        "curl/curl": {
+          "archive_bytes": 7002450,
+          "archive_sha256": "8c8be407a3a5f749e3bdea95a4c37b5ba506254505f934d05ab3c97d228663ae",
+          "language": "c",
+          "license": "curl",
+          "license_sha256": "82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681",
+          "license_url": "https://raw.githubusercontent.com/curl/curl/fb33362e42407edc50bc7d0c9a03e81499cb1763/COPYING",
+          "revision": "fb33362e42407edc50bc7d0c9a03e81499cb1763",
+          "split": "validation"
+        },
+        "eslint/eslint": {
+          "archive_bytes": 7631382,
+          "archive_sha256": "f29af48ddf8e9b31e9ca00b5be279862b341792517d12ccba7f3b649e291d82d",
+          "language": "javascript",
+          "license": "MIT",
+          "license_sha256": "3b6be04f862a077a4b97929dbf247299360824d9365f8603c263769303ace18c",
+          "license_url": "https://raw.githubusercontent.com/eslint/eslint/8f5174c30536b9eef15fad4251d9ed86f6693414/LICENSE",
+          "revision": "8f5174c30536b9eef15fad4251d9ed86f6693414",
+          "split": "train"
+        },
+        "facebook/react": {
+          "archive_bytes": 15091095,
+          "archive_sha256": "c1a80ebb12e6bc3f3c2e0ba16b0338a6fc3a9fbc70c69b9f82dffb75d75fd763",
+          "language": "javascript",
+          "license": "MIT",
+          "license_sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+          "license_url": "https://raw.githubusercontent.com/facebook/react/1b7f0e2940856d3bf7aaf4be97b5f236691feec3/LICENSE",
+          "revision": "1b7f0e2940856d3bf7aaf4be97b5f236691feec3",
+          "split": "validation"
+        },
+        "google/googletest": {
+          "archive_bytes": 1156298,
+          "archive_sha256": "e72273f30526ed7c6ea6f1a2cf61c534d7028c5a1db4e156eb0bc15c3c857495",
+          "language": "cpp",
+          "license": "BSD-3-Clause",
+          "license_sha256": "9702de7e4117a8e2b20dafab11ffda58c198aede066406496bef670d40a22138",
+          "license_url": "https://raw.githubusercontent.com/google/googletest/d8a8cd5ba501883131dfe41e39ee33759371b6e0/LICENSE",
+          "revision": "d8a8cd5ba501883131dfe41e39ee33759371b6e0",
+          "split": "validation"
+        },
+        "google/guava": {
+          "archive_bytes": 9500294,
+          "archive_sha256": "002d603c862aba63a8144130aa4f6c7bc11126c47fedfb5e37e66f7b7ff36c02",
+          "language": "java",
+          "license": "Apache-2.0",
+          "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "license_url": "https://raw.githubusercontent.com/google/guava/d99e36da947b20b7d6067f13d1b087dab0758476/LICENSE",
+          "revision": "d99e36da947b20b7d6067f13d1b087dab0758476",
+          "split": "validation"
+        },
+        "junit-team/junit-framework": {
+          "archive_bytes": 4374592,
+          "archive_sha256": "b6b864ecda1de45743df23bff57d0d467c6022a74b5da222dd5b6c6e0641b684",
+          "language": "java",
+          "license": "EPL-2.0",
+          "license_sha256": "5aa4cd44c111add178d1c2e2fe36d58a484012c80167df925f826cd64d411bf0",
+          "license_url": "https://raw.githubusercontent.com/junit-team/junit-framework/84fc84bbba16633bbf613748313b52435e5b84f5/LICENSE.md",
+          "revision": "84fc84bbba16633bbf613748313b52435e5b84f5",
+          "split": "test"
+        },
+        "libuv/libuv": {
+          "archive_bytes": 1874558,
+          "archive_sha256": "6dd6ce1f78b9227a96603712dafe7059922c0f840ec27a7c93d3f53607272f03",
+          "language": "c",
+          "license": "MIT",
+          "license_sha256": "16de0c32b265cb7d46a6d3bd614f259dd4d693a5e26b3407b04aae8d73041f0c",
+          "license_url": "https://raw.githubusercontent.com/libuv/libuv/38a2ba80088ef38d968cfbf05455adcedd35919f/LICENSE",
+          "revision": "38a2ba80088ef38d968cfbf05455adcedd35919f",
+          "split": "test"
+        },
+        "numpy/numpy": {
+          "archive_bytes": 11215680,
+          "archive_sha256": "0e257df291a061d3f74e3d0d699db3e36bda13a9edd2738f930c16f5a9a212a0",
+          "language": "python",
+          "license": "BSD-3-Clause",
+          "license_sha256": "a71740d1db015fd7e9d03304554231e47d5bd4712d7e9d43c14164219828db20",
+          "license_url": "https://raw.githubusercontent.com/numpy/numpy/f14ff1a5b61f361633abe7e708e28dd055837b70/LICENSE.txt",
+          "revision": "f14ff1a5b61f361633abe7e708e28dd055837b70",
+          "split": "train"
+        },
+        "pandas-dev/pandas": {
+          "archive_bytes": 6729398,
+          "archive_sha256": "372a900ec553b58d6d63b99904e7e8481cbd14d1d089ac162d7c95927171cc3b",
+          "language": "python",
+          "license": "BSD-3-Clause",
+          "license_sha256": "9850f6b5bdef7346503065807b878deb8058b976c5c329f4c4d23bf4796ce9ae",
+          "license_url": "https://raw.githubusercontent.com/pandas-dev/pandas/4e25e60b8bf6b16f6c871a757c8b6d55f54f8629/LICENSE",
+          "revision": "4e25e60b8bf6b16f6c871a757c8b6d55f54f8629",
+          "split": "validation"
+        },
+        "prettier/prettier": {
+          "archive_bytes": 10810277,
+          "archive_sha256": "b4ef357b1a1cb97ff9ccbab8f64223944a2657551aa57b0943363b1a8bcd50cd",
+          "language": "javascript",
+          "license": "MIT",
+          "license_sha256": "b0f2417199889f1c0d28ec4e0244eacf1a15de5819d61f641dd7d8f45153ac9c",
+          "license_url": "https://raw.githubusercontent.com/prettier/prettier/4ee3d36b3fd31532c11f41ce8e75b11dfea1fa2e/LICENSE",
+          "revision": "4ee3d36b3fd31532c11f41ce8e75b11dfea1fa2e",
+          "split": "test"
+        },
+        "protocolbuffers/protobuf": {
+          "archive_bytes": 10665507,
+          "archive_sha256": "a942f9ebf263bcfb95957cec6c23c2989a7456e3e6810d68b6807f1dc9e1a2e5",
+          "language": "cpp",
+          "license": "BSD-3-Clause",
+          "license_sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d",
+          "license_url": "https://raw.githubusercontent.com/protocolbuffers/protobuf/32ba43ca7d1bf0da67009940605d4140f9229d09/LICENSE",
+          "revision": "32ba43ca7d1bf0da67009940605d4140f9229d09",
+          "split": "train"
+        },
+        "python/cpython": {
+          "archive_bytes": 37709883,
+          "archive_sha256": "e218570fe98756545b59874efcd0737dcdc3a971ca76e2163b4d01fafac6095f",
+          "language": "python",
+          "license": "PSF-2.0",
+          "license_sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231",
+          "license_url": "https://raw.githubusercontent.com/python/cpython/a92a4d1e5aa7656f7a808f97c7ca4f082fbae319/LICENSE",
+          "revision": "a92a4d1e5aa7656f7a808f97c7ca4f082fbae319",
+          "split": "test"
+        },
+        "sqlite/sqlite": {
+          "archive_bytes": 15294908,
+          "archive_sha256": "651e80586085d94220e3ae2134bb8243a994d1d7fb99ee273e708c71ae16fdaa",
+          "language": "c",
+          "license": "blessing",
+          "license_sha256": "c9053892d578840a196d588ff68baa9bc0f5240eb215fb9cf91cd6b0b3209305",
+          "license_url": "https://raw.githubusercontent.com/sqlite/sqlite/398900625d8889f9335482267b507805369b75a9/LICENSE.md",
+          "revision": "398900625d8889f9335482267b507805369b75a9",
+          "split": "train"
+        }
+      },
+      "records": 412,
+      "sha256": "65e55d6b39dd27d229e912ffd1391eb8be586f5b91f7f483c91a964503af68fa",
+      "target": 25750000,
+      "wall_seconds": 7.532615399999486
+    },
+    "logs": {
+      "bytes": 15450046,
+      "domain": "logs",
+      "errors": {},
+      "parts": {
+        "logs": {
+          "bytes": 15450046,
+          "normalized_exact": 258247,
+          "test": 25342,
+          "train": 198468,
+          "validation": 24956
+        }
+      },
+      "provenance": {
+        "hdfs_archive": {
+          "archive_bytes": 186645559,
+          "archive_sha256": "04f919f2185821f23f045dca611a7586429bdabc601bd7b43f30005f8e289b01",
+          "release": "zenodo:8196385",
+          "url": "https://zenodo.org/records/8196385/files/HDFS_v1.zip"
+        }
+      },
+      "records": 248766,
+      "sha256": "4d8e80b2a344feca68c55222311d489644ffc14bc7c1e98088b2d7982e37b661",
+      "target": 15450000,
+      "wall_seconds": 13.75952529999995
+    },
+    "math": {
+      "bytes": 10300084,
+      "domain": "math",
+      "errors": {},
+      "parts": {
+        "math": {
+          "bytes": 10300084,
+          "normalized_exact": 2,
+          "test": 712,
+          "train": 105417,
+          "validation": 26908
+        }
+      },
+      "provenance": {
+        "deepmind_archive_prefix": {
+          "archive_prefix_bytes": 180000000,
+          "archive_prefix_sha256": "866e4697755af199a81c752c733fb14fde21b108e241c312bb5960500fa1beca",
+          "license_url": "https://github.com/google-deepmind/mathematics_dataset/blob/427f45075f84b8b9774950196ad63867ca20ffb3/LICENSE",
+          "range": "bytes=0-179999999",
+          "url": "https://storage.googleapis.com/mathematics-dataset/mathematics_dataset-v1.0.tar.gz"
+        },
+        "gsm8k_test": {
+          "bytes": 749738,
+          "sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+          "url": "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl"
+        },
+        "gsm8k_train": {
+          "bytes": 4166206,
+          "sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+          "url": "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/train.jsonl"
+        }
+      },
+      "records": 133037,
+      "sha256": "9d783787d5d1a99316c6dbdc419139b209eaa63cea9a79a896db6be13fd7d01a",
+      "target": 10300000,
+      "wall_seconds": 96.8737930999996
+    },
+    "natural": {
+      "bytes": 30905157,
+      "domain": "natural",
+      "errors": {},
+      "parts": {
+        "natural": {
+          "bytes": 30905157,
+          "invalid_length": 1,
+          "test": 606,
+          "train": 5169,
+          "validation": 627
+        }
+      },
+      "provenance": {},
+      "records": 6402,
+      "sha256": "2ca80a5a2cd6252ff700c76b8f28eab5a6db706f2f2ed9efcf24ff7a3fd70711",
+      "target": 30900000,
+      "wall_seconds": 121.9411282000001
+    },
+    "science": {
+      "bytes": 20602345,
+      "domain": "science",
+      "errors": {},
+      "parts": {
+        "science": {
+          "bytes": 20602345,
+          "near": 6,
+          "normalized_exact": 3,
+          "test": 876,
+          "train": 6987,
+          "validation": 877
+        }
+      },
+      "provenance": {
+        "plos_pages": [
+          {
+            "bytes": 360873,
+            "query": "https://api.plos.org/search?q=doc_type%3Afull+AND+publication_date%3A%5B2019-01-01T00%3A00%3A00Z+TO+2023-12-31T23%3A59%3A59Z%5D&fl=id%2Ctitle%2Cabstract%2Cpublication_date%2Cjournal_key&rows=400&sort=id+asc&wt=json&cursorMark=%2A",
+            "sha256": "ebda70d2537b9f1c9f1c1a3b4ee077b925909ef0e6b2fa097044b2b1c4c7a7aa"
+          },
+          {
+            "bytes": 889675,
+            "query": "https://api.plos.org/search?q=doc_type%3Afull+AND+publication_date%3A%5B2019-01-01T00%3A00%3A00Z+TO+2023-12-31T23%3A59%3A59Z%5D&fl=id%2Ctitle%2Cabstract%2Cpublication_date%2Cjournal_key&rows=400&sort=id+asc&wt=json&cursorMark=AoE8MTAuMTM3MS9qb3VybmFsLnBiaW8uMjAwNDQxMw%3D%3D",
+            "sha256": "9ee63d223308c41392dbee5b4720c33d0942bee8a2abf2233df8e8524b6879d7"
+          },
+          {
+            "bytes": 764962,
+            "query": "https://api.plos.org/search?q=doc_type%3Afull+AND+publication_date%3A%5B2019-01-01T00%3A00%3A00Z+TO+2023-12-31T23%3A59%3A59Z%5D&fl=id%2Ctitle%2Cabstract%2Cpublication_date%2Cjournal_key&rows=400&sort=id+asc&wt=json&cursorMark=AoE8MTAuMTM3MS9qb3VybmFsLnBiaW8uMzAwMDQ1Ng%3D%3D",
+            "sha256": "45ed6bd95671a71db8cb516b010ef0bfb2c6f2ee872640595d55264e623cd917"
+          },
+          {
+            "bytes": 705412,
+            "query": "https://api.plos.org/search?q=doc_type%3Afull+AND+publication_date%3A%5B2019-01-01T00%3A00%3A00Z+TO+2023-12-31T23%3A59%3A59Z%5D&fl=id%2Ctitle%2Cabstract%2Cpublication_date%2Cjournal_key&rows=400&sort=id+asc&wt=json&cursorMark=AoE8MTAuMTM3MS9qb3VybmFsLnBiaW8uMzAwMDk0Nw%3D%3D",
+            "sha256": "ca79d95ee38cf363213fc0a11872d217befcb9652a50760ec79678d7df35a1b5"
+          },
+          {
+            "bytes": 703673,
+            "query": "https://api.plos.org/search?q=doc_type%3Afull+AND+publication_date%3A%5B2019-01-01T00%3A00%3A00Z+TO+2023-12-31T23%3A59%3A59Z%5D&fl=id%2Ctitle%2Cabstract%2Cpublication_date%2Cjournal_key&rows=400&sort=id+asc&wt=json&cursorMark=AoE8MTAuMTM3MS9qb3VybmFsLnBiaW8uMzAwMTQ3Mg%3D%3D",
+            "sha256": "a86a765e261b2c5bd72cfb8ef59d3ad9b5b7d870418e80758cf74f8ae3ec589d"
+          },
+          {
+            "bytes": 678758,
+            "query": "https://api.plos.org/search?q=doc_type%3Afull+AND+publication_date%3A%5B2019-01-01T00%3A00%3A00Z+TO+2023-12-31T23%3A59%3A59Z%5D&fl=id%2Ctitle%2Cabstract%2Cpublication_date%2Cjournal_key&rows=400&sort=id+asc&wt=json&cursorMark=AoE8MTAuMTM3MS9qb3VybmFsLnBiaW8uMzAwMTg5OA%3D%3D",
+            "sha256": "1a3c74517c5fa1cfc104975b2f10626edb973d8936a3c1dd51f38805338427f3"
+          },
+          {
+            "bytes": 1024064,
+            "query": "https://api.plos.org/search?q=doc_type%3Afull+AND+publication_date%3A%5B2019-01-01T00%3A00%3A00Z+TO+2023-12-31T23%3A59%3A59Z%5D&fl=id%2Ctitle%2Cabstract%2Cpublication_date%2Cjournal_key&rows=400&sort=id+asc&wt=json&cursorMark=AoE8MTAuMTM3MS9qb3VybmFsLnBiaW8uMzAwMjM0MQ%3D%3D",
+            "sha256": "5d9592cede09f7884dca0f079daba563f89fdf5cd8572972309bd9c79b7bd832"
+          },
+          {
+            "bytes": 1068024,
+            "query": "https://api.plos.org/search?q=doc_type%3Afull+AND+publication_date%3A%5B2019-01-01T00%3A00%3A00Z+TO+2023-12-31T23%3A59%3A59Z%5D&fl=id%2Ctitle%2Cabstract%2Cpublication_date%2Cjournal_key&rows=400&sort=id+asc&wt=json&cursorMark=AoE8MTAuMTM3MS9qb3VybmFsLnBjYmkuMTAwNjk1MQ%3D%3D",
+            "sha256": "054a8d8a1ba311bc849b7d99e49624483bbab19cb94808ff149ecaad66fe615e"
+          },
+          {
+            "bytes": 1141896,
+            "query": "https://api.plos.org/search?q=doc_type%3Afull+AND+publication_date%3A%5B2019-01-01T00%3A00%3A00Z+TO+2023-12-31T23%3A59%3A59Z%5D&fl=id%2Ctitle%2Cabstract%2Cpublication_date%2Cjournal_key&rows=400&sort=id+asc&wt=json&cursorMark=AoE8MTAuMTM3MS9qb3VybmFsLnBjYmkuMTAwNzQ1Ng%3D%3D",
+            "sha256": "374bd978b3d0c9417784612a2a0d3b305dcd5f6def526522a8a66596d2efa14a"
+          },
+          {
+            "bytes": 1117918,
+            "query": "https://api.plos.org/search?q=doc_type%3Afull+AND+publication_date%3A%5B2019-01-01T00%3A00%3A00Z+TO+2023-12-31T23%3A59%3A59Z%5D&fl=id%2Ctitle%2Cabstract%2Cpublication_date%2Cjournal_key&rows=400&sort=id+asc&wt=json&cursorMark=AoE8MTAuMTM3MS9qb3VybmFsLnBjYmkuMTAwNzkyNA%3D%3D",
+            "sha256": "db89eb6081c1e504ba6f9211bacde779c6bf67ebdc02c8dcb456960f7417ed5a"
+          },
+          {
+            "bytes": 1127811,
+            "query": "https://api.plos.org/search?q=doc_type%3Afull+AND+publication_date%3A%5B2019-01-01T00%3A00%3A00Z+TO+2023-12-31T23%3A59%3A59Z%5D&fl=id%2Ctitle%2Cabstract%2Cpublication_date%2Cjournal_key&rows=400&sort=id+asc&wt=json&cursorMark=AoE8MTAuMTM3MS9qb3VybmFsLnBjYmkuMTAwODQ0Nw%3D%3D",
+            "sha256": "42cd80d620744476a63d294bc0fa67d5aa4e6b941ea7019f5260d39e7a0b798f"
+          },
+          {
+            "bytes": 1108870,
+            "query": "https://api.plos.org/search?q=doc_type%3Afull+AND+publication_date%3A%5B2019-01-01T00%3A00%3A00Z+TO+2023-12-31T23%3A59%3A59Z%5D&fl=id%2Ctitle%2Cabstract%2Cpublication_date%2Cjournal_key&rows=400&sort=id+asc&wt=json&cursorMark=AoE8MTAuMTM3MS9qb3VybmFsLnBjYmkuMTAwODkyNg%3D%3D",
+            "sha256": "b14c92ba786520a4300b3ad89094a216a2560f4da24428b97303d3637f43778f"
+          },
+          {
+            "bytes": 1115800,
+            "query": "https://api.plos.org/search?q=doc_type%3Afull+AND+publication_date%3A%5B2019-01-01T00%3A00%3A00Z+TO+2023-12-31T23%3A59%3A59Z%5D&fl=id%2Ctitle%2Cabstract%2Cpublication_date%2Cjournal_key&rows=400&sort=id+asc&wt=json&cursorMark=AoE8MTAuMTM3MS9qb3VybmFsLnBjYmkuMTAwOTM3MA%3D%3D",
+            "sha256": "95e4788869728f68b83948cae08e60477d017fcf8bda6dcd0d51d417d9a71d98"
+          },
+          {
+            "bytes": 1138125,
+            "query": "https://api.plos.org/search?q=doc_type%3Afull+AND+publication_date%3A%5B2019-01-01T00%3A00%3A00Z+TO+2023-12-31T23%3A59%3A59Z%5D&fl=id%2Ctitle%2Cabstract%2Cpublication_date%2Cjournal_key&rows=400&sort=id+asc&wt=json&cursorMark=AoE8MTAuMTM3MS9qb3VybmFsLnBjYmkuMTAwOTg1NQ%3D%3D",
+            "sha256": "8a315214c43abbd280814496e1e7ff4e9249da8c082db9a7891bc33bddc2d56b"
+          },
+          {
+            "bytes": 1090026,
+            "query": "https://api.plos.org/search?q=doc_type%3Afull+AND+publication_date%3A%5B2019-01-01T00%3A00%3A00Z+TO+2023-12-31T23%3A59%3A59Z%5D&fl=id%2Ctitle%2Cabstract%2Cpublication_date%2Cjournal_key&rows=400&sort=id+asc&wt=json&cursorMark=AoE8MTAuMTM3MS9qb3VybmFsLnBjYmkuMTAxMDMyNg%3D%3D",
+            "sha256": "7e3dbead0ad9f5b68a3f9e8907242eeacb9084075fd5a9fd9171eb88d7f4722e"
+          },
+          {
+            "bytes": 1115579,
+            "query": "https://api.plos.org/search?q=doc_type%3Afull+AND+publication_date%3A%5B2019-01-01T00%3A00%3A00Z+TO+2023-12-31T23%3A59%3A59Z%5D&fl=id%2Ctitle%2Cabstract%2Cpublication_date%2Cjournal_key&rows=400&sort=id+asc&wt=json&cursorMark=AoE8MTAuMTM3MS9qb3VybmFsLnBjYmkuMTAxMDgxNQ%3D%3D",
+            "sha256": "e155c9c01baa82e9e1af6e0b524ac346d01857493b10831fa7c48eabf2577641"
+          },
+          {
+            "bytes": 894881,
+            "query": "https://api.plos.org/search?q=doc_type%3Afull+AND+publication_date%3A%5B2019-01-01T00%3A00%3A00Z+TO+2023-12-31T23%3A59%3A59Z%5D&fl=id%2Ctitle%2Cabstract%2Cpublication_date%2Cjournal_key&rows=400&sort=id+asc&wt=json&cursorMark=AoE8MTAuMTM3MS9qb3VybmFsLnBjYmkuMTAxMTM5Mw%3D%3D",
+            "sha256": "e460f3a1b39df78bb6853a30b76f06837800ad2a1a19fc6dba7bebb2e6fcdf9c"
+          },
+          {
+            "bytes": 1096731,
+            "query": "https://api.plos.org/search?q=doc_type%3Afull+AND+publication_date%3A%5B2019-01-01T00%3A00%3A00Z+TO+2023-12-31T23%3A59%3A59Z%5D&fl=id%2Ctitle%2Cabstract%2Cpublication_date%2Cjournal_key&rows=400&sort=id+asc&wt=json&cursorMark=AoE8MTAuMTM3MS9qb3VybmFsLnBjbG0uMDAwMDE5Nw%3D%3D",
+            "sha256": "5993e7e1b3972698a8bec65644cc2674ef692903b28ec787eb0acf8bedb8beae"
+          },
+          {
+            "bytes": 1083879,
+            "query": "https://api.plos.org/search?q=doc_type%3Afull+AND+publication_date%3A%5B2019-01-01T00%3A00%3A00Z+TO+2023-12-31T23%3A59%3A59Z%5D&fl=id%2Ctitle%2Cabstract%2Cpublication_date%2Cjournal_key&rows=400&sort=id+asc&wt=json&cursorMark=AoE8MTAuMTM3MS9qb3VybmFsLnBnZW4uMTAwNzY0Ng%3D%3D",
+            "sha256": "b5ef05dd7f3877e314f94ec87ee5740ebad2a357ed336ce33eebac09d5c42ff7"
+          },
+          {
+            "bytes": 1130560,
+            "query": "https://api.plos.org/search?q=doc_type%3Afull+AND+publication_date%3A%5B2019-01-01T00%3A00%3A00Z+TO+2023-12-31T23%3A59%3A59Z%5D&fl=id%2Ctitle%2Cabstract%2Cpublication_date%2Cjournal_key&rows=400&sort=id+asc&wt=json&cursorMark=AoE8MTAuMTM3MS9qb3VybmFsLnBnZW4uMTAwODMxOA%3D%3D",
+            "sha256": "4dcd61681c452184554552c8e70688fd5976952ae98e3b986a79c91a96decebf"
+          },
+          {
+            "bytes": 1127222,
+            "query": "https://api.plos.org/search?q=doc_type%3Afull+AND+publication_date%3A%5B2019-01-01T00%3A00%3A00Z+TO+2023-12-31T23%3A59%3A59Z%5D&fl=id%2Ctitle%2Cabstract%2Cpublication_date%2Cjournal_key&rows=400&sort=id+asc&wt=json&cursorMark=AoE8MTAuMTM3MS9qb3VybmFsLnBnZW4uMTAwODc5Ng%3D%3D",
+            "sha256": "201956f58b3af9ae02c39a389f1c80ec826b791d09c58e634ab40722e18a9f79"
+          },
+          {
+            "bytes": 1144060,
+            "query": "https://api.plos.org/search?q=doc_type%3Afull+AND+publication_date%3A%5B2019-01-01T00%3A00%3A00Z+TO+2023-12-31T23%3A59%3A59Z%5D&fl=id%2Ctitle%2Cabstract%2Cpublication_date%2Cjournal_key&rows=400&sort=id+asc&wt=json&cursorMark=AoE8MTAuMTM3MS9qb3VybmFsLnBnZW4uMTAwOTMwNg%3D%3D",
+            "sha256": "fbf55c55ef64934644151a3e1b9d1b36c1fbfd593a1b85399c1ceee54be87e02"
+          },
+          {
+            "bytes": 1139197,
+            "query": "https://api.plos.org/search?q=doc_type%3Afull+AND+publication_date%3A%5B2019-01-01T00%3A00%3A00Z+TO+2023-12-31T23%3A59%3A59Z%5D&fl=id%2Ctitle%2Cabstract%2Cpublication_date%2Cjournal_key&rows=400&sort=id+asc&wt=json&cursorMark=AoE8MTAuMTM3MS9qb3VybmFsLnBnZW4uMTAwOTc4Ng%3D%3D",
+            "sha256": "87af1632de53f8a8e76fafd97d797186c6bf2a72b0a2a167745b0cdafa450889"
+          }
+        ]
+      },
+      "records": 8740,
+      "sha256": "46e70f358142ed32ae33225834a62781b404a1706a317d5d8f4034c50f0e1ba6",
+      "target": 20600000,
+      "wall_seconds": 117.23786420000033
+    }
+  },
+  "utf8_bytes": 100035201,
+  "wall_seconds": 118.18629579999833
+}

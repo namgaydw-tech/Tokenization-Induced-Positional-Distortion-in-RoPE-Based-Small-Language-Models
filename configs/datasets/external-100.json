@@ -1,0 +1,24 @@
+{
+  "natural": 30000000,
+  "code": 25000000,
+  "science": 20000000,
+  "logs": 15000000,
+  "math": 10000000,
+  "repositories": [
+    ["python", "train", "numpy/numpy", "f14ff1a5b61f361633abe7e708e28dd055837b70", "BSD-3-Clause", "LICENSE.txt"],
+    ["python", "validation", "pandas-dev/pandas", "4e25e60b8bf6b16f6c871a757c8b6d55f54f8629", "BSD-3-Clause", "LICENSE"],
+    ["python", "test", "python/cpython", "a92a4d1e5aa7656f7a808f97c7ca4f082fbae319", "PSF-2.0", "LICENSE"],
+    ["c", "train", "sqlite/sqlite", "398900625d8889f9335482267b507805369b75a9", "blessing", "LICENSE.md"],
+    ["c", "validation", "curl/curl", "fb33362e42407edc50bc7d0c9a03e81499cb1763", "curl", "COPYING"],
+    ["c", "test", "libuv/libuv", "38a2ba80088ef38d968cfbf05455adcedd35919f", "MIT", "LICENSE"],
+    ["cpp", "train", "protocolbuffers/protobuf", "32ba43ca7d1bf0da67009940605d4140f9229d09", "BSD-3-Clause", "LICENSE"],
+    ["cpp", "validation", "google/googletest", "d8a8cd5ba501883131dfe41e39ee33759371b6e0", "BSD-3-Clause", "LICENSE"],
+    ["cpp", "test", "abseil/abseil-cpp", "7a776b01713f53c96e0100da205e4b1d33a987a2", "Apache-2.0", "LICENSE"],
+    ["java", "train", "apache/kafka", "fe6a9472d1e91ca385d93b3c7b72a1f468092e54", "Apache-2.0", "LICENSE"],
+    ["java", "validation", "google/guava", "d99e36da947b20b7d6067f13d1b087dab0758476", "Apache-2.0", "LICENSE"],
+    ["java", "test", "junit-team/junit-framework", "84fc84bbba16633bbf613748313b52435e5b84f5", "EPL-2.0", "LICENSE.md"],
+    ["javascript", "train", "eslint/eslint", "8f5174c30536b9eef15fad4251d9ed86f6693414", "MIT", "LICENSE"],
+    ["javascript", "validation", "facebook/react", "1b7f0e2940856d3bf7aaf4be97b5f236691feec3", "MIT", "LICENSE"],
+    ["javascript", "test", "prettier/prettier", "4ee3d36b3fd31532c11f41ce8e75b11dfea1fa2e", "MIT", "LICENSE"]
+  ]
+}

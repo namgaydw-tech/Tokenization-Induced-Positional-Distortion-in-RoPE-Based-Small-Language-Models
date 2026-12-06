@@ -39,3 +39,10 @@
   checks and separate reporting for canonical and reversible WordPiece.
 - Added opt-in 250 MB and 500 MB corpus targets behind the existing
   validated-pilot gate.
+## Supplementary scalability validation
+
+- Added a separately versioned 100 MB acquisition and split audit, with
+  pinned programming sources covering five languages and redacted HDFS
+  session grouping.
+- Added resumable tokenizer fitting, matched comparisons with the
+  foundation fits, and descriptive interaction and repeatability analysis.

@@ -1,0 +1,45 @@
+\section{Vocabulary and calibration results}
+All 20 large fits reached their requested vocabularies. The common
+aligned sets contain 1,078 large validation documents and 876 matched
+pilot validation documents. The earlier Unigram reversal, from the
+lowest mean phase discrepancy at 1,024 to the highest at 8,192, also
+appears when restricting the original fits to matched pilot text. For
+the larger fits, Unigram had the highest family-specific mean at both
+sizes on both cohorts. On large validation it ranked highest at every
+tested vocabulary with the family-specific character reference.
+
+At 8,192 the mean Unigram phase discrepancy was 0.3736 versus BPE's
+0.3554 with family-specific character calibration. A shared reference
+changed this contrast to 0.3443 versus 0.3780. Under the shared
+reference, Unigram had a smaller mean than BPE in logs, natural text
+and science, and a larger mean in code and mathematics. The grouped
+distance and local-rate tables accompany the release.
+
+At 8,192, BPE, reversible WordPiece and Unigram each reconstruct
+1,078 of 1,079 documents in the large validation cohort. Canonical
+WordPiece reconstructs one of 1,079 under the common decoder. The
+three matched families have different token fertility and utilization.
+Repository holdouts limit the number of aligned code observations,
+whereas Linux contributes 736 of 876 aligned documents in the
+matched cohort. These intrinsic outcomes do not identify changes in
+language-model predictions or retrieval.
+
+The full-corpus 1,024-entry BPE refit reproduced the artifact hash.
+Both WordPiece refits preserved segments and offsets. Token IDs
+changed. The Unigram refit changed segmentation or
+offsets for 25 validation documents. The release fixes tokenizer
+artifact hashes for reanalysis of these outcomes.
+
+\clearpage
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.77\linewidth]{../manifests/scalability/figures/vocabulary-rank.pdf}
+\caption{Pooled circular phase discrepancy on aligned large validation
+documents, comparing family-specific and shared character references.}
+\end{figure}
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.77\linewidth]{../manifests/scalability/figures/corpus-scale.pdf}
+\caption{Intrinsic comparison on 876 matched pilot validation documents.
+The fit corpora differ in composition as well as volume.}
+\end{figure}
