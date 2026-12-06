@@ -21,3 +21,9 @@ def first_intersecting_token(
     matches = intersecting_token_indices(token_offsets, anchor_start, anchor_end)
     return matches[0] if matches else None
 
+
+def quartile_anchor_pair(text: str) -> tuple[tuple[int, int], tuple[int, int]]:
+    """Return one-code-point spans at the interior quartiles of nonempty text."""
+    left, right = len(text) // 4, 3 * len(text) // 4
+    return (left, left + 1), (right, right + 1)
+

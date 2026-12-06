@@ -1,0 +1,1782 @@
+{
+  "corpus_sha256": "af21abf9f9dd0309e30094a14ffd81be1ccc041f8e79218366a24898ecf52d60",
+  "training_documents": 31118,
+  "training_bytes": 7201822,
+  "validation_documents": 1089,
+  "common_lossless_by_domain": {
+    "code": 11,
+    "logs": 736,
+    "math": 205,
+    "natural": 65,
+    "science": 70
+  },
+  "common_documents": 1087,
+  "common_aligned_documents": 1087,
+  "fits": [
+    {
+      "family": "bpe",
+      "requested_vocab": 1024,
+      "actual_vocab": 1024,
+      "validation_used_excluding_unk": 961,
+      "train_tokens": 2887649,
+      "tokenizer_sha256": "7090ca86aa2dd2a2fa0003a541ebc29b790e616206584f93318f731994a9f95f",
+      "training_sha256": "b21e00400e66bff4edf7fa34b9949a1d40c71625ca637be62342b0ee70fc3e58",
+      "lossless_documents": 1087,
+      "validation_tokens": 670244,
+      "unknown_tokens": 2
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 1024,
+      "actual_vocab": 1024,
+      "validation_used_excluding_unk": 875,
+      "train_tokens": 3099478,
+      "tokenizer_sha256": "c8bf1f471be8f850ebf366d71daf407f321b601526eef2412058c89b95bce5a7",
+      "training_sha256": "b21e00400e66bff4edf7fa34b9949a1d40c71625ca637be62342b0ee70fc3e58",
+      "lossless_documents": 1087,
+      "validation_tokens": 711015,
+      "unknown_tokens": 2
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 1024,
+      "actual_vocab": 1024,
+      "validation_used_excluding_unk": 967,
+      "train_tokens": 3169018,
+      "tokenizer_sha256": "bdf72ab8c5b11e650095a6d1f8c4378aa0836fc81c5a5f9ffea95604f0cdb6e0",
+      "training_sha256": "b21e00400e66bff4edf7fa34b9949a1d40c71625ca637be62342b0ee70fc3e58",
+      "lossless_documents": 1087,
+      "validation_tokens": 738206,
+      "unknown_tokens": 2
+    },
+    {
+      "family": "wordpiece",
+      "requested_vocab": 1024,
+      "actual_vocab": 1024,
+      "validation_used_excluding_unk": 877,
+      "train_tokens": 3097590,
+      "tokenizer_sha256": "dafad82325c10d48577755af5b495000c306ddbc49ffd48e0b9bd2b6f65714e3",
+      "training_sha256": "b21e00400e66bff4edf7fa34b9949a1d40c71625ca637be62342b0ee70fc3e58",
+      "lossless_documents": 0,
+      "validation_tokens": 710758,
+      "unknown_tokens": 2
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 2048,
+      "actual_vocab": 2048,
+      "validation_used_excluding_unk": 1972,
+      "train_tokens": 2477118,
+      "tokenizer_sha256": "8974d04783dc7cbe6a93d086fa46a724199366e257fd741a19a0b1350003929b",
+      "training_sha256": "b21e00400e66bff4edf7fa34b9949a1d40c71625ca637be62342b0ee70fc3e58",
+      "lossless_documents": 1087,
+      "validation_tokens": 567312,
+      "unknown_tokens": 2
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 2048,
+      "actual_vocab": 2048,
+      "validation_used_excluding_unk": 1884,
+      "train_tokens": 2567860,
+      "tokenizer_sha256": "82f393749bd6958fc887dc0b98bf71e4f482975eccb74ff6698ece066de23d2c",
+      "training_sha256": "b21e00400e66bff4edf7fa34b9949a1d40c71625ca637be62342b0ee70fc3e58",
+      "lossless_documents": 1087,
+      "validation_tokens": 598458,
+      "unknown_tokens": 2
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 2048,
+      "actual_vocab": 2048,
+      "validation_used_excluding_unk": 1968,
+      "train_tokens": 2744391,
+      "tokenizer_sha256": "ce52a6c19b5be46610620df170713666f6febced06cfeaa7e6903d3b48fd546e",
+      "training_sha256": "b21e00400e66bff4edf7fa34b9949a1d40c71625ca637be62342b0ee70fc3e58",
+      "lossless_documents": 1087,
+      "validation_tokens": 634516,
+      "unknown_tokens": 2
+    },
+    {
+      "family": "wordpiece",
+      "requested_vocab": 2048,
+      "actual_vocab": 2048,
+      "validation_used_excluding_unk": 1886,
+      "train_tokens": 2567277,
+      "tokenizer_sha256": "f1e9cc510ef4815353ba468ac13f6d8b6a9a12982fda1757318a56bea0bcf2e7",
+      "training_sha256": "b21e00400e66bff4edf7fa34b9949a1d40c71625ca637be62342b0ee70fc3e58",
+      "lossless_documents": 0,
+      "validation_tokens": 598338,
+      "unknown_tokens": 2
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 4096,
+      "actual_vocab": 4096,
+      "validation_used_excluding_unk": 3928,
+      "train_tokens": 2192241,
+      "tokenizer_sha256": "9651b6f08bad6a7155a7d7d66f76a8008bec08e25a4d0823a243b26ed6ab8fd0",
+      "training_sha256": "b21e00400e66bff4edf7fa34b9949a1d40c71625ca637be62342b0ee70fc3e58",
+      "lossless_documents": 1087,
+      "validation_tokens": 498199,
+      "unknown_tokens": 2
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 4096,
+      "actual_vocab": 4096,
+      "validation_used_excluding_unk": 3817,
+      "train_tokens": 2230055,
+      "tokenizer_sha256": "48f43476a6eada729db40d8ab3f8d38708fc716e13023ebd47592f214ddc919b",
+      "training_sha256": "b21e00400e66bff4edf7fa34b9949a1d40c71625ca637be62342b0ee70fc3e58",
+      "lossless_documents": 1087,
+      "validation_tokens": 517382,
+      "unknown_tokens": 2
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 4096,
+      "actual_vocab": 4096,
+      "validation_used_excluding_unk": 3790,
+      "train_tokens": 2454181,
+      "tokenizer_sha256": "4fde15275e405403921e40a46c81cb588549819824dd6ddb67e42b2220d4ac12",
+      "training_sha256": "b21e00400e66bff4edf7fa34b9949a1d40c71625ca637be62342b0ee70fc3e58",
+      "lossless_documents": 1087,
+      "validation_tokens": 559545,
+      "unknown_tokens": 2
+    },
+    {
+      "family": "wordpiece",
+      "requested_vocab": 4096,
+      "actual_vocab": 4096,
+      "validation_used_excluding_unk": 3819,
+      "train_tokens": 2229843,
+      "tokenizer_sha256": "0338ba34318469bbfae4603c8bec574884c5d1bd2c7a1305f46b9400a5263e08",
+      "training_sha256": "b21e00400e66bff4edf7fa34b9949a1d40c71625ca637be62342b0ee70fc3e58",
+      "lossless_documents": 0,
+      "validation_tokens": 517350,
+      "unknown_tokens": 2
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 8192,
+      "actual_vocab": 8192,
+      "validation_used_excluding_unk": 7360,
+      "train_tokens": 1975470,
+      "tokenizer_sha256": "77ea0258f76031e2f1cdbcfd3010aea2d86bb211fd248b86706b3d62fd30f9b4",
+      "training_sha256": "b21e00400e66bff4edf7fa34b9949a1d40c71625ca637be62342b0ee70fc3e58",
+      "lossless_documents": 1087,
+      "validation_tokens": 454723,
+      "unknown_tokens": 2
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 8192,
+      "actual_vocab": 8192,
+      "validation_used_excluding_unk": 7216,
+      "train_tokens": 2002223,
+      "tokenizer_sha256": "023d46082da8a1048636374dce35061f316246ac358c8b8cf3fe0172d36f8c2e",
+      "training_sha256": "b21e00400e66bff4edf7fa34b9949a1d40c71625ca637be62342b0ee70fc3e58",
+      "lossless_documents": 1087,
+      "validation_tokens": 463187,
+      "unknown_tokens": 2
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 8192,
+      "actual_vocab": 8192,
+      "validation_used_excluding_unk": 6656,
+      "train_tokens": 2264688,
+      "tokenizer_sha256": "ee3877901eae4d28366329d0ab82986e3a21e1eb36c7174cc024009b9d86d696",
+      "training_sha256": "b21e00400e66bff4edf7fa34b9949a1d40c71625ca637be62342b0ee70fc3e58",
+      "lossless_documents": 1087,
+      "validation_tokens": 517949,
+      "unknown_tokens": 2
+    },
+    {
+      "family": "wordpiece",
+      "requested_vocab": 8192,
+      "actual_vocab": 8192,
+      "validation_used_excluding_unk": 7218,
+      "train_tokens": 2002139,
+      "tokenizer_sha256": "712ed64fe0ca78236ad885648751aa3a872d24858dcaa6bd469084a9537ed6fb",
+      "training_sha256": "b21e00400e66bff4edf7fa34b9949a1d40c71625ca637be62342b0ee70fc3e58",
+      "lossless_documents": 0,
+      "validation_tokens": 463176,
+      "unknown_tokens": 2
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 16384,
+      "actual_vocab": 16384,
+      "validation_used_excluding_unk": 12004,
+      "train_tokens": 1816471,
+      "tokenizer_sha256": "56acb65bf13d892e7bbc0462b7ed545c506870eb40abd9e04d28e03d45880723",
+      "training_sha256": "b21e00400e66bff4edf7fa34b9949a1d40c71625ca637be62342b0ee70fc3e58",
+      "lossless_documents": 1087,
+      "validation_tokens": 421283,
+      "unknown_tokens": 2
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 16384,
+      "actual_vocab": 16384,
+      "validation_used_excluding_unk": 12085,
+      "train_tokens": 1834521,
+      "tokenizer_sha256": "c1f7f822f3bdb856a0bb592cbe7f9ea7a8f92bb41c227950efc31d4c7316d33b",
+      "training_sha256": "b21e00400e66bff4edf7fa34b9949a1d40c71625ca637be62342b0ee70fc3e58",
+      "lossless_documents": 1087,
+      "validation_tokens": 429180,
+      "unknown_tokens": 2
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 16384,
+      "actual_vocab": 16384,
+      "validation_used_excluding_unk": 9959,
+      "train_tokens": 2151272,
+      "tokenizer_sha256": "eacd934ef5da6281ac53fa25af8af4488ebc6a23d69f6e6167eac2fd8e60ee32",
+      "training_sha256": "b21e00400e66bff4edf7fa34b9949a1d40c71625ca637be62342b0ee70fc3e58",
+      "lossless_documents": 1087,
+      "validation_tokens": 491233,
+      "unknown_tokens": 2
+    },
+    {
+      "family": "wordpiece",
+      "requested_vocab": 16384,
+      "actual_vocab": 16384,
+      "validation_used_excluding_unk": 12086,
+      "train_tokens": 1834489,
+      "tokenizer_sha256": "943c937efd284e1f7d9d97fe58c47308da7a86fa6bfb4f6fe2f2cdde9d6f7bab",
+      "training_sha256": "b21e00400e66bff4edf7fa34b9949a1d40c71625ca637be62342b0ee70fc3e58",
+      "lossless_documents": 8,
+      "validation_tokens": 429180,
+      "unknown_tokens": 2
+    }
+  ],
+  "geometry": [
+    {
+      "family": "bpe",
+      "requested_vocab": 1024,
+      "axis": "byte",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 2.6326704547821382,
+      "mean_abs_discrepancy": 16.40102070490641,
+      "mean_phase": 0.21098365951815934
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 1024,
+      "axis": "character",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 2.6561834873512797,
+      "mean_abs_discrepancy": 16.247308839155014,
+      "mean_phase": 0.21295491781715997
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 2048,
+      "axis": "byte",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 1.6945422977685372,
+      "mean_abs_discrepancy": 16.33736563587793,
+      "mean_phase": 0.1827103219171247
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 2048,
+      "axis": "character",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 1.7147125318280114,
+      "mean_abs_discrepancy": 16.3079528649335,
+      "mean_phase": 0.184199897981764
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 4096,
+      "axis": "byte",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 2.349630135262993,
+      "mean_abs_discrepancy": 16.812727912321304,
+      "mean_phase": 0.19862280598708706
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 4096,
+      "axis": "character",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 2.367480723763329,
+      "mean_abs_discrepancy": 16.7836826380079,
+      "mean_phase": 0.19915289740125153
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 8192,
+      "axis": "byte",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 2.3262482743950077,
+      "mean_abs_discrepancy": 17.86963310352954,
+      "mean_phase": 0.1955200331037243
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 8192,
+      "axis": "character",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 2.3423337787098877,
+      "mean_abs_discrepancy": 17.807027275173738,
+      "mean_phase": 0.19607489526673866
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 16384,
+      "axis": "byte",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 2.5756096165664744,
+      "mean_abs_discrepancy": 17.785222673196184,
+      "mean_phase": 0.2029942681051782
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 16384,
+      "axis": "character",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 2.590400452219942,
+      "mean_abs_discrepancy": 17.665980406596322,
+      "mean_phase": 0.2036243355269317
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 1024,
+      "axis": "byte",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 0.9610212526774458,
+      "mean_abs_discrepancy": 21.279062366998282,
+      "mean_phase": 0.14986559761857052
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 1024,
+      "axis": "character",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 0.9868253664898248,
+      "mean_abs_discrepancy": 21.09249523800216,
+      "mean_phase": 0.15005237156354567
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 2048,
+      "axis": "byte",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 2.9563454914603557,
+      "mean_abs_discrepancy": 22.276290952915733,
+      "mean_phase": 0.22817574263099064
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 2048,
+      "axis": "character",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 2.9786920283716825,
+      "mean_abs_discrepancy": 22.19284126405585,
+      "mean_phase": 0.2277159580426426
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 4096,
+      "axis": "byte",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 2.5862560890841237,
+      "mean_abs_discrepancy": 22.188264430601485,
+      "mean_phase": 0.22696828018286228
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 4096,
+      "axis": "character",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 2.606239555836339,
+      "mean_abs_discrepancy": 22.161742202686387,
+      "mean_phase": 0.22760174168262193
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 8192,
+      "axis": "byte",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 3.691654417451584,
+      "mean_abs_discrepancy": 21.225698240758767,
+      "mean_phase": 0.2780566012880337
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 8192,
+      "axis": "character",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 3.71009491444514,
+      "mean_abs_discrepancy": 21.127963839674212,
+      "mean_phase": 0.2780924467924622
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 16384,
+      "axis": "byte",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 3.1562143579777455,
+      "mean_abs_discrepancy": 20.199051083326022,
+      "mean_phase": 0.2736448269187803
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 16384,
+      "axis": "character",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 3.1737313514215746,
+      "mean_abs_discrepancy": 20.08500808203511,
+      "mean_phase": 0.27377111773339297
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 1024,
+      "axis": "byte",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 1.6327209975475672,
+      "mean_abs_discrepancy": 14.270153459993137,
+      "mean_phase": 0.16852232379438062
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 1024,
+      "axis": "character",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 1.657958873467157,
+      "mean_abs_discrepancy": 14.285235385111339,
+      "mean_phase": 0.1710946945912789
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 2048,
+      "axis": "byte",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 1.122937778800976,
+      "mean_abs_discrepancy": 18.60521427740093,
+      "mean_phase": 0.15002139282906465
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 2048,
+      "axis": "character",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 1.1438468906123465,
+      "mean_abs_discrepancy": 18.491311238005927,
+      "mean_phase": 0.15144829727815157
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 4096,
+      "axis": "byte",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 1.5281510706596197,
+      "mean_abs_discrepancy": 19.00790514997186,
+      "mean_phase": 0.16786813792813904
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 4096,
+      "axis": "character",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 1.5463095642459166,
+      "mean_abs_discrepancy": 18.903323421758902,
+      "mean_phase": 0.1677470465242743
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 8192,
+      "axis": "byte",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 2.452549924171967,
+      "mean_abs_discrepancy": 18.57354369092948,
+      "mean_phase": 0.19598932830149723
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 8192,
+      "axis": "character",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 2.468853268037403,
+      "mean_abs_discrepancy": 18.507241504253162,
+      "mean_phase": 0.1969431830622153
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 16384,
+      "axis": "byte",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 2.6608241636630297,
+      "mean_abs_discrepancy": 19.684363904439614,
+      "mean_phase": 0.20515329725781326
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 16384,
+      "axis": "character",
+      "pairs": 1087,
+      "ambiguous_pairs": 0,
+      "median_abs_discrepancy": 2.6757619736329286,
+      "mean_abs_discrepancy": 19.507811678282614,
+      "mean_phase": 0.205677689253921
+    }
+  ],
+  "geometry_by_domain": [
+    {
+      "family": "bpe",
+      "requested_vocab": 1024,
+      "axis": "byte",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7580628410786191
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 1024,
+      "axis": "byte",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.1400192808746188
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 1024,
+      "axis": "byte",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.3065306119132513
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 1024,
+      "axis": "byte",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.3966775648714765
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 1024,
+      "axis": "byte",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.4189076965970354
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 1024,
+      "axis": "character",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7791823690018475
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 1024,
+      "axis": "character",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.14186744525716324
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 1024,
+      "axis": "character",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.3066269061238281
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 1024,
+      "axis": "character",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.4032080184018023
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 1024,
+      "axis": "character",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.4204216135351221
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 2048,
+      "axis": "byte",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.723647274386505
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 2048,
+      "axis": "byte",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.0921863052615559
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 2048,
+      "axis": "byte",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.3090457571289802
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 2048,
+      "axis": "byte",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.39414074216322315
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 2048,
+      "axis": "byte",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.48319072544439146
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 2048,
+      "axis": "character",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7401796323245852
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 2048,
+      "axis": "character",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.09387018928620726
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 2048,
+      "axis": "character",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.3088368913282568
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 2048,
+      "axis": "character",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.3914763483577343
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 2048,
+      "axis": "character",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.4891046924344733
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 4096,
+      "axis": "byte",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7259465467321481
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 4096,
+      "axis": "byte",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.11227392518493678
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 4096,
+      "axis": "byte",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.29776381346839803
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 4096,
+      "axis": "byte",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.4215627466483277
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 4096,
+      "axis": "byte",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.5262972694947662
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 4096,
+      "axis": "character",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7036727980659797
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 4096,
+      "axis": "character",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.11370366496111256
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 4096,
+      "axis": "character",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.2972708266062994
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 4096,
+      "axis": "character",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.4191186413633979
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 4096,
+      "axis": "character",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.5267095734591936
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 8192,
+      "axis": "byte",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7767797537808896
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 8192,
+      "axis": "byte",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.10522961998369426
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 8192,
+      "axis": "byte",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.3072222012189866
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 8192,
+      "axis": "byte",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.4194582902929219
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 8192,
+      "axis": "byte",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.5184479752175339
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 8192,
+      "axis": "character",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7229871553251832
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 8192,
+      "axis": "character",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.10640323606462478
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 8192,
+      "axis": "character",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.30702086779633053
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 8192,
+      "axis": "character",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.4220317240876967
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 8192,
+      "axis": "character",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.5213775819836577
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 16384,
+      "axis": "byte",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.6633156209402284
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 16384,
+      "axis": "byte",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.11487529702942616
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 16384,
+      "axis": "byte",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.31531098091762105
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 16384,
+      "axis": "byte",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.4237459160316992
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 16384,
+      "axis": "byte",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.5232549050879399
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 16384,
+      "axis": "character",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.6676234553652871
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 16384,
+      "axis": "character",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.11588210069018734
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 16384,
+      "axis": "character",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.314620776076275
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 16384,
+      "axis": "character",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.42564805700449027
+    },
+    {
+      "family": "bpe",
+      "requested_vocab": 16384,
+      "axis": "character",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.5220312257121501
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 1024,
+      "axis": "byte",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7612177345751021
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 1024,
+      "axis": "byte",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.02482031979731187
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 1024,
+      "axis": "byte",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.34881235192565235
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 1024,
+      "axis": "byte",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.4587962477877673
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 1024,
+      "axis": "byte",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.4990637987039268
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 1024,
+      "axis": "character",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7797203262329796
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 1024,
+      "axis": "character",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.025755946485817645
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 1024,
+      "axis": "character",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.3491328163127536
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 1024,
+      "axis": "character",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.44946409839686924
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 1024,
+      "axis": "character",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.4969461992505513
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 2048,
+      "axis": "byte",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7574910594997797
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 2048,
+      "axis": "byte",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.1460655515690635
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 2048,
+      "axis": "byte",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.3298855028087926
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 2048,
+      "axis": "byte",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.4388494237037456
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 2048,
+      "axis": "byte",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.5148377716287503
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 2048,
+      "axis": "character",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7614846236910573
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 2048,
+      "axis": "character",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.14674792726518454
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 2048,
+      "axis": "character",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.3280107085675084
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 2048,
+      "axis": "character",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.4324027668167986
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 2048,
+      "axis": "character",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.5113723709306274
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 4096,
+      "axis": "byte",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7857556694691035
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 4096,
+      "axis": "byte",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.14356583222398164
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 4096,
+      "axis": "byte",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.3276772729031067
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 4096,
+      "axis": "byte",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.4294857571684032
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 4096,
+      "axis": "byte",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.5330905788096796
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 4096,
+      "axis": "character",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7608990158985464
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 4096,
+      "axis": "character",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.14416300573147356
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 4096,
+      "axis": "character",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.32827145035973
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 4096,
+      "axis": "character",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.43684902154464644
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 4096,
+      "axis": "character",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.531977115594497
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 8192,
+      "axis": "byte",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7533955510204549
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 8192,
+      "axis": "byte",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.21574340803157938
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 8192,
+      "axis": "byte",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.33545235315185346
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 8192,
+      "axis": "byte",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.45419089781740957
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 8192,
+      "axis": "byte",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.5268983639051952
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 8192,
+      "axis": "character",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7597843172306346
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 8192,
+      "axis": "character",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.21580862159977907
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 8192,
+      "axis": "character",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.3344648762032303
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 8192,
+      "axis": "character",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.45054169288411205
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 8192,
+      "axis": "character",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.5320458145328938
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 16384,
+      "axis": "byte",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7513047247620112
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 16384,
+      "axis": "byte",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.20852314939038755
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 16384,
+      "axis": "byte",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.338580648212811
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 16384,
+      "axis": "byte",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.45261382442210707
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 16384,
+      "axis": "byte",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.5269372209420506
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 16384,
+      "axis": "character",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7256145822147068
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 16384,
+      "axis": "character",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.20892427842687597
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 16384,
+      "axis": "character",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.3380515533767196
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 16384,
+      "axis": "character",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.4536765879374303
+    },
+    {
+      "family": "unigram",
+      "requested_vocab": 16384,
+      "axis": "character",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.5292804141642174
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 1024,
+      "axis": "byte",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.6923238733051476
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 1024,
+      "axis": "byte",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.07768265722787183
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 1024,
+      "axis": "byte",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.30697798162496803
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 1024,
+      "axis": "byte",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.40265494437651683
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 1024,
+      "axis": "byte",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.4184387145832771
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 1024,
+      "axis": "character",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7258644000410841
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 1024,
+      "axis": "character",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.07970870867245332
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 1024,
+      "axis": "character",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.3082507297868706
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 1024,
+      "axis": "character",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.4134716056697603
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 1024,
+      "axis": "character",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.4180394437499961
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 2048,
+      "axis": "byte",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7533860397349897
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 2048,
+      "axis": "byte",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.045586802639452466
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 2048,
+      "axis": "byte",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.3015577859654737
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 2048,
+      "axis": "byte",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.40249724754614624
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 2048,
+      "axis": "byte",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.475035051600711
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 2048,
+      "axis": "character",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7685651546530422
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 2048,
+      "axis": "character",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.046986513267359295
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 2048,
+      "axis": "character",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.30188885662608306
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 2048,
+      "axis": "character",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.40284199632096707
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 2048,
+      "axis": "character",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.47880090437401374
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 4096,
+      "axis": "byte",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7512516049810529
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 4096,
+      "axis": "byte",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.06718489799466633
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 4096,
+      "axis": "byte",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.2995603394523473
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 4096,
+      "axis": "byte",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.4241473344102242
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 4096,
+      "axis": "byte",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.5111623860660767
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 4096,
+      "axis": "character",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7034183045218035
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 4096,
+      "axis": "character",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.06862161512566178
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 4096,
+      "axis": "character",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.2987048875309136
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 4096,
+      "axis": "character",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.416883760128467
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 4096,
+      "axis": "character",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.5109426162495947
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 8192,
+      "axis": "byte",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7237951096150753
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 8192,
+      "axis": "byte",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.10726603730179782
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 8192,
+      "axis": "byte",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.2988290807552604
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 8192,
+      "axis": "byte",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.42506575857678186
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 8192,
+      "axis": "byte",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.532023062021704
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 8192,
+      "axis": "character",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7085808092516974
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 8192,
+      "axis": "character",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.10816561522937812
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 8192,
+      "axis": "character",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.2979648461768915
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 8192,
+      "axis": "character",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.43559567972130114
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 8192,
+      "axis": "character",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.5325206518555676
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 16384,
+      "axis": "byte",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7565242004691851
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 16384,
+      "axis": "byte",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.1173865606801332
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 16384,
+      "axis": "byte",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.30900503966324927
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 16384,
+      "axis": "byte",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.4308653581337771
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 16384,
+      "axis": "byte",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.5275868263406048
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 16384,
+      "axis": "character",
+      "domain": "code",
+      "pairs": 11,
+      "mean_phase": 0.7794368939484516
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 16384,
+      "axis": "character",
+      "domain": "logs",
+      "pairs": 736,
+      "mean_phase": 0.11809902119265824
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 16384,
+      "axis": "character",
+      "domain": "math",
+      "pairs": 205,
+      "mean_phase": 0.30872820473333856
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 16384,
+      "axis": "character",
+      "domain": "natural",
+      "pairs": 65,
+      "mean_phase": 0.4300170091217873
+    },
+    {
+      "family": "wordpiece_reversible",
+      "requested_vocab": 16384,
+      "axis": "character",
+      "domain": "science",
+      "pairs": 70,
+      "mean_phase": 0.5262367889218877
+    }
+  ],
+  "output_sha256": {
+    "coverage.parquet": "3ec28b2305c4705de892f946eb4ab23ce32538691daf4c4ba9e40fd1a6ed1a2f",
+    "distance.csv": "50da5edfcc10cccb92c16dd4f78ae6cb9834f25c25df4a0195114227c33bcde3",
+    "distance.pdf": "9f1adb3948ba23e6d9db01a236956ad8ce955a3a4f24348db0ce722a5aada753",
+    "distance.png": "72cb3c4acb15603c0d466b1d8848d6b89b3ec01573183b08f033d5a19436d22c",
+    "distance.svg": "e61b4304e1023601492ac0ea5589d3dc7a0f9fc57cbbbc99553414f5b1e694d8",
+    "geometry-summary.parquet": "d4d4c2e24172c270aa69ecc588001a53955f08eb7c156b4755dab6f239752d72",
+    "phase.csv": "17b08379020e4e57cf93ae03c2e1650f1a7eb06a5fb4697aed90862e7764f2aa",
+    "phase.pdf": "19032f89c3a88e4c4a826314aac56d6020d54e5a80b8a230b77c291e44ce81f6",
+    "phase.png": "2cd42e729be118145a9c2ba49fdf5ad2b8a2a0b0a9781ec8be019c97833a6a17",
+    "phase.svg": "27e749242e693b004922d418ed06e498f6828d1545806a2756784ae266ee917d",
+    "positions.parquet": "249bd5bfb31c1253e7d25488ea7efb538e59ca4c012c8e61a8132d22286dc471",
+    "reconstruction.csv": "52ea921cc7c6824860fb26ef4254a95ace4748d0b661c4fad7b97c46315a5b3a",
+    "reconstruction.pdf": "ae34dbe2131328b12f401e595053b3bd5454214f6342d64c13bc3fdf86527b41",
+    "reconstruction.png": "a092bf3836405c18c94834177c572ead0bddaf1b3f7b6dee0ff70cd046c2df97",
+    "reconstruction.svg": "34881f4c9dbd19ecb9e10ce9cf77be0905d3c65cbdb0f186ba3192010c2ea6de",
+    "utilization.csv": "1a81c3569f41512c19ab7ee277ed67a42cd0b7ded178b38fd18e005fe13864b9",
+    "utilization.pdf": "76cba7edd3e5e92c01cbad6b4acd66ce829220b89b4819bab0ce7dfc35829cf4",
+    "utilization.png": "d109f2d6092cd19af3d02d50a6d9bfe1a3ef294617006879a700bf34686a9088",
+    "utilization.svg": "0ce8c7a9ed5d1925cdf19d95f261b660804e6875d203d7d95c4665eb9c4acc94"
+  }
+}

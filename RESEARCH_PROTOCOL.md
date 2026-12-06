@@ -226,3 +226,16 @@ The log sensitivity, short retrieval positive control and context-length pilots 
 
 The log study holds out HDFS sessions and event templates and evaluates Linux and OpenSSH separately. It fixes the tokenizer and raw training order across three positional variants. The short retrieval positive control uses 480 updates with one-token answers and a fixed 80% validation gate across equal exposure. The context pilot uses BPE, seed 42 and approximately one million bytes at each of three token limits. The [executed study](reports/PHASE7_RESULTS.md) reports the separate scope and measured limits of these pilots.
 
+## Bounded intrinsic vocabulary sweep
+
+Fit requested vocabularies of 1,024, 2,048, 4,096, 8,192 and 16,384 to the
+same frozen external training documents. Evaluate on validation only.
+Report raw-text reconstruction and unknown tokens for canonical WordPiece
+with the shared byte-level decoder, alongside BPE, reversible WordPiece and
+Unigram. For geometry, use the intersection of documents that reconstruct
+and align across every vocabulary size of the latter three configurations.
+Select the first token intersecting each interior quartile anchor. Fit
+code-point and UTF-8 byte scales from training only. Compute the mean
+circular discrepancy across the 32 rotary pairs of a 64-dimensional head.
+These measurements are descriptive and leave the frozen model protocols
+and checkpoints intact.

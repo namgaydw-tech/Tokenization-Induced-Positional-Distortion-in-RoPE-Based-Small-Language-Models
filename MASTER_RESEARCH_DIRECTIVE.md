@@ -1098,10 +1098,3 @@ Do not launch the complete 27-run or 54-run training matrix during the initial e
 Proceed through Phase I and the feasible portions of Phase II, ensuring that every completed milestone has executable evidence.
 
 BEGIN RESEARCH IMPLEMENTATION.
-
-## Phase V continuation
-
-The active Phase V protocol is in [RESEARCH_PROTOCOL.md](RESEARCH_PROTOCOL.md).
-The initial target is 10 MB of actual training-split exposure for each of the
-27 registered runs. The separate compute-matched queue requires an explicit
-FLOP budget. Completed runs and evidence are indexed in the experiment registry.

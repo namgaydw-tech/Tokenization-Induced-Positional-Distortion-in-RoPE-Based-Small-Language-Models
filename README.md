@@ -148,3 +148,8 @@ short retrieval and context-length pilots provide bounded follow-up evidence.
 - [Reproduction commands and artifact layout](reports/PHASE7_REPRODUCTION.md)
 - [Verified experiment registry](EXPERIMENT_REGISTRY.md)
 - [Research manuscript](paper/main.tex)
+## Bounded foundation and tokenizer verification
+
+The [foundation report](reports/FOUNDATION_VALIDATION.md) records the
+smoke rebuild, frozen corpus checks, five-size tokenizer sweep and
+independent refit results.

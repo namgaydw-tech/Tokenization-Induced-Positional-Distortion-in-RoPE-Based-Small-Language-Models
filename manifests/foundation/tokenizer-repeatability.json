@@ -1,0 +1,42 @@
+[
+  {
+    "family": "bpe",
+    "requested_vocab": 1024,
+    "first_sha256": "09da0a467b0a43a8ae7f07eb5720e8d8866d6ca0e3a64cb7b05594f6ad1aba6d",
+    "second_sha256": "09da0a467b0a43a8ae7f07eb5720e8d8866d6ca0e3a64cb7b05594f6ad1aba6d",
+    "identical_serialization": true,
+    "validation_documents": 540,
+    "same_segmentation_and_offsets": 540,
+    "same_ids": 540
+  },
+  {
+    "family": "wordpiece_reversible",
+    "requested_vocab": 1024,
+    "first_sha256": "a9d3f2f0e1f77504b91a948ecc4717bd84b19cd3f5318616be3f3f2fd2de9d18",
+    "second_sha256": "c1e10ee0a97df626f26fcf172554f9f5596571b6676449dc0c4309d01d7070b1",
+    "identical_serialization": false,
+    "validation_documents": 540,
+    "same_segmentation_and_offsets": 540,
+    "same_ids": 9
+  },
+  {
+    "family": "unigram",
+    "requested_vocab": 1024,
+    "first_sha256": "a7eabaa230ddb0cc68a196336de04a8981ce478d0d580456df000e2f1cbd1e01",
+    "second_sha256": "6e145a11b58c008f96b75fc6e64d5927eca045827f6b98ffc12d5babcacb623b",
+    "identical_serialization": false,
+    "validation_documents": 540,
+    "same_segmentation_and_offsets": 539,
+    "same_ids": 99
+  },
+  {
+    "family": "wordpiece",
+    "requested_vocab": 1024,
+    "first_sha256": "aadf2ba5fa943980190ac70e19ba535bf3814317d0d2959535cef21c5f53db6e",
+    "second_sha256": "78420aa3f72a31d5dba2cf5bf48e6a8a03a413360720c9b9a18de8126463b2a9",
+    "identical_serialization": false,
+    "validation_documents": 540,
+    "same_segmentation_and_offsets": 540,
+    "same_ids": 7
+  }
+]

@@ -53,3 +53,10 @@ comparison is authorized from this smoke artifact.
 | BPE context ablation | Seed 42 × three modes × caps 128, 256, 512 | 1,000,000-byte threshold | [Nine verified checkpoints](manifests/phase7/pilot-verified-runs.csv) |
 
 The log-system sensitivity, short positive retrieval control and context-length ablation are separate bounded series. [Results](reports/PHASE7_RESULTS.md) · [Procedures and commands](reports/PHASE7_REPRODUCTION.md)
+## Bounded foundation verification
+
+| Series | Design | Evidence |
+|---|---|---|
+| Foundation smoke rebuild | 1 MiB target, seed 2027, three 1,024-entry tokenizer configurations | [Smoke measurements](manifests/foundation/smoke-measurements.json) |
+| Intrinsic vocabulary sweep | Four tokenizer configurations at each of five vocabulary targets, frozen external train and validation splits | [Fit and geometry manifest](manifests/foundation/vocabulary-sweep.json) |
+| Tokenizer repeatability check | Two separate fits per configuration, synthetic smoke train and validation, vocabulary 1,024 | [Serialization, segmentation and ID comparisons](manifests/foundation/tokenizer-repeatability.json) |

@@ -31,3 +31,11 @@
 - Added executable distortion mathematics and fractional RoPE primitives.
 - Added CPU verification tests and cautious literature/novelty notes.
 
+## 2026-12-06 Bounded foundation verification
+
+- Regenerated and compared the logical smoke corpus and re-audited the
+  frozen external corpus and benchmark reference.
+- Added a validation-only intrinsic vocabulary sweep with tokenizer hash
+  checks and separate reporting for canonical and reversible WordPiece.
+- Added opt-in 250 MB and 500 MB corpus targets behind the existing
+  validated-pilot gate.

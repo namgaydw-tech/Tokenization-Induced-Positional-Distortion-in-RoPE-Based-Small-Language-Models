@@ -7,7 +7,7 @@ from collections import defaultdict
 import numpy as np
 from tokenizers import Tokenizer
 
-from rope_research.alignment.spans import first_intersecting_token
+from rope_research.alignment.spans import first_intersecting_token, quartile_anchor_pair
 from rope_research.data.synthetic import Document
 from rope_research.mathematics.distortion import mean_phase_discrepancy
 
@@ -20,13 +20,6 @@ def estimate_characters_per_token(tokenizer: Tokenizer, training_texts: list[str
     return characters / tokens
 
 
-def _anchor_pair(text: str) -> tuple[tuple[int, int], tuple[int, int]]:
-    # Interior quartiles avoid special leading/trailing whitespace behavior.
-    left = max(0, len(text) // 4)
-    right = min(len(text) - 1, (3 * len(text)) // 4)
-    return (left, left + 1), (right, right + 1)
-
-
 def measure_positional_distortion(
     tokenizer: Tokenizer,
     documents: list[Document],
@@ -37,7 +30,7 @@ def measure_positional_distortion(
     failures = ambiguities = 0
     for document in documents:
         encoding = tokenizer.encode(document.text, add_special_tokens=False)
-        first_span, second_span = _anchor_pair(document.text)
+        first_span, second_span = quartile_anchor_pair(document.text)
         first = first_intersecting_token(encoding.offsets, *first_span)
         second = first_intersecting_token(encoding.offsets, *second_span)
         if first is None or second is None:

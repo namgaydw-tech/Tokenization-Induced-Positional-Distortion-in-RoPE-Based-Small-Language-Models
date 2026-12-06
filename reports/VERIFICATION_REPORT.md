@@ -86,3 +86,13 @@ on source, tests and scripts. The CUDA environment also passed `pip check`.
 An independent audit matched all 27 original checkpoint/evaluation pairs to the previously published ledger. The compute-matched queue produced 27 complete and hash-verified bundles. All optimizer-step shape histories reconciled to the padded-shape proxy. The first excluded update in each run would have exceeded the shared cap. The independent exposure plan and artifact contract were recorded before its training queue started. [Comparison report](PHASE7_COMPUTE.md) · [Activation record](../manifests/phase7/replication-registration.json)
 
 All 45 independent exposure bundles passed the frozen identity, checkpoint and evaluation audit. All 18 bounded pilot checkpoints match their reported hashes. Retrieval inference replay reproduced each recorded validation metric and verified the tie and teacher-forced EOS sensitivity. The measured release includes vector figures, validated 300 DPI PNGs and source tables. [Final results](PHASE7_RESULTS.md) · [Release verification](../manifests/phase7/release-verification.json)
+## Bounded foundation recheck
+
+The smoke dataset rebuild, frozen external corpus and frozen benchmark
+passed logical content and integrity checks. All 20 intrinsic tokenizer
+fits reached their requested vocabulary sizes. The common geometry
+subset contains 1,087 validation documents. The current trainer
+reproduced the BPE smoke artifact, with serialization drift in both
+WordPiece configurations and Unigram. See the
+[foundation verification report](FOUNDATION_VALIDATION.md) for scope and
+reproduction commands.

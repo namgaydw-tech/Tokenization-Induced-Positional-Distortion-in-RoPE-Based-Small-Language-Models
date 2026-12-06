@@ -13,7 +13,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 from tokenizers import Tokenizer
 
-from rope_research.alignment.spans import intersecting_token_indices
+from rope_research.alignment.spans import intersecting_token_indices, quartile_anchor_pair
 from rope_research.benchmark import derive
 from rope_research.data.download import sha256_file
 from rope_research.mathematics.distortion import rope_frequencies
@@ -27,14 +27,13 @@ from matplotlib import pyplot as plt
 def anchors(text):
     if len(text) < 2:
         return
-    a, b = len(text) // 4, 3 * len(text) // 4
-    yield "quartile", (a, a + 1), (b, b + 1)
+    yield "quartile", *quartile_anchor_pair(text)
     words = list(re.finditer(r"\w+", text))
     if len(words) >= 2:
         yield "word", words[len(words) // 4].span(), words[3 * len(words) // 4].span()
 
 
-def draw(output, name, groups, ylabel, line=False, formats=("svg", "png")):
+def draw(output, name, groups, ylabel, line=False, formats=("svg", "png"), *, xlabel=None):
     categories = {point[0] for points in groups.values() for point in points if isinstance(point[0], str)}
     legend_rows = (len(groups) + 2) // 3 if len(groups) > 1 else 0
     width = max(8, min(18, 0.42 * len(categories) + 2))
@@ -53,10 +52,13 @@ def draw(output, name, groups, ylabel, line=False, formats=("svg", "png")):
             else:
                 ax.plot(x, y, marker="o", linestyle="none", label=series)
     ax.set_ylabel(ylabel)
+    if xlabel:
+        ax.set_xlabel(xlabel)
     if len(categories) > 7 or any(len(label) > 16 for label in categories):
         plt.setp(ax.get_xticklabels(), rotation=40, ha="right")
     if len(groups) > 1:
-        ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.02), ncol=min(3, len(groups)), fontsize=8)
+        legend_location = "lower center" if xlabel else "upper center"
+        ax.legend(loc=legend_location, bbox_to_anchor=(0.5, 1.02), ncol=min(3, len(groups)), fontsize=8)
     for suffix in formats:
         fig.savefig(output / f"{name}.{suffix}", dpi=300)
     plt.close(fig)

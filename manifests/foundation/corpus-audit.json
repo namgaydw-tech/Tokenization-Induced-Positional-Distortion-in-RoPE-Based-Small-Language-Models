@@ -1,0 +1,66 @@
+{
+  "corpus_sha256": "af21abf9f9dd0309e30094a14ffd81be1ccc041f8e79218366a24898ecf52d60",
+  "parquet_bytes": 4717150,
+  "domain_bytes": {
+    "code": 2511221,
+    "logs": 1500051,
+    "math": 1000307,
+    "natural": 3001382,
+    "science": 2001715
+  },
+  "split_bytes": {
+    "test": 1224700,
+    "train": 7201822,
+    "validation": 1588154
+  },
+  "license_labels": {
+    "code": [
+      "BSD-3-Clause",
+      "PSF-2.0"
+    ],
+    "logs": [
+      "Loghub research terms"
+    ],
+    "math": [
+      "MIT"
+    ],
+    "natural": [
+      "ODC-By-1.0"
+    ],
+    "science": [
+      "PLOS CC BY terms"
+    ]
+  },
+  "integrity": {
+    "records": 33064,
+    "groups": 3413,
+    "split_records": {
+      "test": 857,
+      "train": 31118,
+      "validation": 1089
+    }
+  },
+  "normalized_cross_split_groups": 0,
+  "benchmark": {
+    "records": 6000,
+    "domains": {
+      "code": 1000,
+      "logs": 1000,
+      "math": 1000,
+      "natural": 1000,
+      "science": 1000,
+      "synthetic": 1000
+    },
+    "sha256": "01efd986ab41b3d594a780db7ddd9d6859aa85786dbcf221fbcb9c662495b27e",
+    "utf8_prompt_bytes": 1082000,
+    "normalized_exact_matches_to_corpus": 0
+  },
+  "smoke": {
+    "records": 5026,
+    "artifact_sha256": "6c141fb867b969e10195e2fe5c1cf0bde63d658c7cb568b25521ff256f1488ea",
+    "original_sha256": "d9ba110b8d2d215a610d06265772117527dd741f3cfdd52de42acfdb9890bc9e",
+    "original_writer": "parquet-cpp-arrow version 24.0.0",
+    "current_writer": "parquet-cpp-arrow version 26.0.1",
+    "logical_table_equal": true
+  }
+}

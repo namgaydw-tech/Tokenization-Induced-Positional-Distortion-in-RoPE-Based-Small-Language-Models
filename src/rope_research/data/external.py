@@ -23,6 +23,7 @@ QUOTAS = {
     "natural": 3_000_000, "code": 2_500_000, "science": 2_000_000,
     "logs": 1_500_000, "math": 1_000_000,
 }
+SCALE_MULTIPLIERS = {"pilot": 1, "primary": 10, "extended": 25, "scalability": 50}
 FINEWEB = "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"
 GSM = "3101c7d5072418e28b9008a6636bde82a006892c"
 LOGHUB = "dd61d0952749ee7963bde24220d1be5ede023033"
@@ -306,15 +307,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path)
     parser.add_argument("--domains", nargs="+", choices=QUOTAS, default=list(QUOTAS))
-    parser.add_argument("--scale", choices=["pilot", "primary"], default="pilot")
+    parser.add_argument("--scale", choices=SCALE_MULTIPLIERS, default="pilot")
     parser.add_argument("--validated-pilot", type=Path)
     parser.add_argument("--archive-logs", action="store_true")
     parser.add_argument("--reuse", type=Path, nargs="+", default=[])
     args = parser.parse_args()
     quotas = QUOTAS
-    if args.scale == "primary":
+    if args.scale != "pilot":
         if args.validated_pilot is None:
-            parser.error("primary scale requires a validated external pilot manifest")
+            parser.error("corpus scales above pilot require a validated external pilot manifest")
         prior = json.loads(args.validated_pilot.read_text(encoding="utf-8"))
         if any(
             not prior.get(domain, {}).get("quota_met") or prior[domain].get("error")
@@ -325,5 +326,5 @@ if __name__ == "__main__":
         corpus = args.validated_pilot.with_name("corpus.parquet")
         if prior.get("parquet_sha256") != sha256_file(corpus):
             parser.error("pilot corpus SHA-256 mismatch")
-        quotas = {domain: quota * 10 for domain, quota in QUOTAS.items()}
+        quotas = {domain: quota * SCALE_MULTIPLIERS[args.scale] for domain, quota in QUOTAS.items()}
     ingest(args.output, args.domains, quotas, archive_logs=args.archive_logs, reuse=args.reuse)
