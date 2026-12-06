@@ -6,6 +6,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 from statistics import fmean
+from zipfile import ZIP_DEFLATED, ZipFile
 
 from PIL import Image
 
@@ -60,6 +61,115 @@ def compute_figures(root):
     csv_table(output / "resource-quality.csv", points)
 
 
+def primary_intervals(root, exact):
+    from matplotlib import pyplot as plt
+
+    output = root / "analysis/independent"
+    paired = csv_rows(output / "replication-seed-effects.csv")
+    rows = []
+    fig, ax = plt.subplots(figsize=(6.5, 2.6), layout="constrained")
+    for i, (mode, result) in enumerate(exact["independent"].items()):
+        low, high = result["nominal_t_ci95"]
+        estimate = result["mean"]
+        ax.errorbar(estimate, i, xerr=[[estimate - low], [high - estimate]],
+                    color="#243B61", capsize=4, marker="D", markersize=6)
+        effects = [float(r["family_mean_delta"]) for r in paired if r["baseline"] == mode]
+        ax.scatter(effects, [i + 0.15] * len(effects), color="#B64631", s=20, alpha=0.75, zorder=3)
+        rows.append({"comparator": mode, "n": len(effects), "mean": estimate, "ci_low": low, "ci_high": high,
+                     "fixed_sequence_p": result["p_fixed_sequence"]})
+    ax.set_yticks([0, 1], ["Global rescaling", "Standard RoPE"])
+    ax.set_ylim(1.48, -0.48)
+    ax.set_xlim(min(r["ci_low"] for r in rows) - 0.003, 0.002)
+    ax.axvline(0, color="0.55", linestyle="--", linewidth=1)
+    ax.set_xlabel("CA-RoPE minus comparator (test bits per byte)")
+    ax.set_title("Independent seed effects and nominal 95% intervals", fontsize=11)
+    for ext in ("svg", "pdf", "png"):
+        fig.savefig(output / f"replication-primary-intervals.{ext}", dpi=300)
+    plt.close(fig)
+    csv_table(output / "replication-primary-intervals.csv", rows)
+
+
+def pilot_ledger(root, retrieval, log, context):
+    rows = []
+    for stage, measurements, folder in (
+        ("logs", {r["run"]: r for r in log}, root / "logs"),
+        ("context", {f'c{r["context"]}-{r["mode"]}': r for r in context}, root / "context"),
+    ):
+        for name, score in sorted(measurements.items()):
+            path = folder / name
+            run = read(path / "run.json")
+            identity = run["identity"]
+            digest = sha256_file(path / "checkpoint.pt")
+            require(run["complete"] and digest == run["checkpoint_sha256"] == score["checkpoint_sha256"]
+                    and identity["model"]["mode"] == score["mode"] and run["parameters"] == 5_245_184,
+                    f"{stage}/{name}: checkpoint identity")
+            rows.append({"stage": stage, "run": name, "seed": identity["seed"],
+                         "mode": identity["model"]["mode"], "context": identity["model"]["context"],
+                         "bytes": run["bytes"], "updates": len(run["history"]), "optimizer_seconds": run["seconds"],
+                         "checkpoint_sha256": digest, "run_record_sha256": sha256_file(path / "run.json")})
+    for result in retrieval["runs"]:
+        mode, objective = result["architecture"]["mode"], result["objective"]
+        name = f"{mode}-{objective}"
+        path = root / "retrieval" / name
+        digest = sha256_file(path / "checkpoint.pt")
+        require(digest == result["checkpoint_sha256"] and len(result["validation"]) == 6,
+                f"retrieval/{name}: checkpoint identity")
+        rows.append({"stage": "retrieval", "run": name, "seed": result["seed"],
+                     "mode": mode, "context": result["architecture"]["context"],
+                     "bytes": result["raw_bytes"], "updates": result["steps"], "optimizer_seconds": result["seconds"],
+                     "checkpoint_sha256": digest, "run_record_sha256": sha256_file(path / "result.json")})
+    return rows
+
+
+def pilot_figures(root):
+    from matplotlib import pyplot as plt
+    from matplotlib.ticker import PercentFormatter
+
+    output = root / "analysis/summary-figures"
+    modes = {"standard": ("Standard RoPE", "#314B70"), "character": ("CA-RoPE", "#B64631"),
+             "rescaled": ("Global rescaling", "#18796D")}
+    for stage, source, name, xlabel, ylabel in (
+        ("retrieval", "positive-control-competence.csv", "retrieval-learning", "Optimizer updates",
+         "Practice validation candidate accuracy"),
+        ("logs", "log-system-bpb.csv", "log-system-sensitivity", "Held-out source and partition",
+         "Canonical-sequence BPB"),
+        ("context", "context-validation_bpb.csv", "context-length-ablation", "Attention cap (tokens)",
+         "Validation BPB"),
+    ):
+        rows = csv_rows(root / stage / source)
+        fig, ax = plt.subplots(figsize=(7.15, 4.05), layout="constrained")
+        levels = {"validation": "HDFS\nvalidation", "test": "HDFS\ntest", "cross_linux": "Linux",
+                  "cross_openssh": "OpenSSH"}
+        for series in sorted({r["series"] for r in rows}):
+            mode, _, objective = series.partition("-")
+            label, color = modes[mode]
+            cells = [r for r in rows if r["series"] == series]
+            x = [levels[r["x"]] if stage == "logs" else int(r["x"]) for r in cells]
+            y = [float(r["value"]) for r in cells]
+            style = "--" if objective == "full" else "-"
+            if objective:
+                label += " / " + ("full sequence" if objective == "full" else "answer only")
+            ax.plot(x, y, color=color, marker="o", linestyle="none" if stage == "logs" else style,
+                    label=label)
+        if stage == "retrieval":
+            for probability, label in ((0.25, "Chance"), (0.80, "Competence gate")):
+                ax.axhline(probability, color="0.55", linewidth=0.8, linestyle=":")
+                ax.text(1, probability + 0.008, label, transform=ax.get_yaxis_transform(),
+                        ha="right", va="bottom", fontsize=8)
+            ax.set_ylim(0.21, 0.88)
+            ax.yaxis.set_major_formatter(PercentFormatter(xmax=1))
+        if stage == "context":
+            ax.set_xticks([128, 256, 512])
+        ax.set_xlabel(xlabel)
+        ax.set_ylabel(ylabel)
+        ax.grid(axis="y", color="#dfe5eb", linewidth=0.6)
+        ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.20), ncols=3, fontsize=8, frameon=False)
+        for ext in ("svg", "pdf", "png"):
+            fig.savefig(output / f"{name}.{ext}", dpi=300)
+        plt.close(fig)
+        csv_table(output / f"{name}.csv", rows)
+
+
 def report(root, release):
     analysis = root / "analysis"
     regimes = {}
@@ -83,6 +193,8 @@ def report(root, release):
     require(len(paired) == 6 and len(shape) == 27 and len(log) == 12
             and len(retrieval["runs"]) == 6 and len(context) == 9, "missing audited follow-up cells")
     require(all(int(r["cap"]) == REFERENCE_CAP for r in shape), "wrong compute cap")
+    pilots = pilot_ledger(root, retrieval, log, context)
+    require(len(pilots) == 18, "incomplete pilot ledger")
     timings = {label: {"optimizer_minutes": state["optimizer_seconds"] / 60,
                        "last_segment_train_wall_minutes": state["last_segment_wall_seconds"] / 60,
                        "end_to_end_wall_minutes": None} for label, state in regimes.items()}
@@ -111,6 +223,13 @@ def report(root, release):
         wall_label = f"{wall:.2f}" if wall is not None else "Unobserved"
         md.append(f"| {label} | {state['complete']} | {state['bytes']:,} | {state['steps']:,} | "
                   f"{time['optimizer_minutes']:.2f} | {wall_label} |")
+    md.extend(["", "| Bounded series | Runs | Optimizer min | Observed wall min |",
+               "|---|---:|---:|---:|"])
+    for stage in ("logs", "retrieval", "context"):
+        sampled = [r for r in pilots if r["stage"] == stage]
+        optimizer = sum(r["optimizer_seconds"] for r in sampled) / 60
+        wall = (intervals[stage]["end"] - intervals[stage]["start"]).total_seconds() / 60
+        md.append(f"| {stage} | {len(sampled)} | {optimizer:.2f} | {wall:.2f} |")
     if gap := timings["Compute"].get("offline_gap_minutes"):
         md.extend(["", (f"Compute queue wall time sums the observed queue segments and excludes a "
                         f"{gap:.2f}-minute gap between the original stop and recovery.")])
@@ -168,6 +287,16 @@ def report(root, release):
     for r in retrieval["runs"]:
         md.append(f"| {r['architecture']['mode']} | {r['objective']} | {r['candidate']:.2%} | "
                   f"{r['greedy_eos_exact']:.2%} | {'Pass' if r['pass_candidate_gate'] else 'Below gate'} |")
+    if (root / "retrieval/prediction-audit.csv").is_file():
+        stats = csv_rows(root / "retrieval/prediction-audit.csv")
+        best = max(fmean(float(r["optimistic_tie_credit"]) for r in stats
+                         if (r["mode"], r["objective"]) == (mode, objective))
+                   for mode, objective in {(r["mode"], r["objective"]) for r in stats})
+        eos_min = min(float(r["eos_after_teacher_forced_gold"]) for r in stats)
+        md.extend(["", (f"Checkpoint replay reproduced each registered prediction metric. Counting every "
+                        f"maximum-logit tie in favour of the correct answer put the best candidate "
+                        f"accuracy at {best:.2%}. EOS followed the teacher-forced gold answer in "
+                        f"at least {eos_min:.2%} of each condition.")])
     md.extend(["", "## Bounded context ablation", "",
                "| Token cap | Mode | Validation BPB | Mean prior code-point span | Peak MiB | Tokens/s |",
                "|---:|---|---:|---:|---:|---:|"])
@@ -194,6 +323,7 @@ def report(root, release):
     release.mkdir(parents=True, exist_ok=True)
     (release / "RESULTS.md").write_text("\n".join(md), encoding="utf-8")
     csv_table(release / "verified-runs.csv", ledger)
+    csv_table(release / "pilot-verified-runs.csv", pilots)
     atomic_json(release / "verification.json", {"regimes": regimes, "minutes": timings,
                                                "replication_registration": registration})
     return exact, paired, log, retrieval, context
@@ -212,7 +342,9 @@ def figures(root, release):
             if vector.name == "paired-bpb-intervals.svg":
                 source = vector.with_name("seed-contrasts.csv")
             require(pdf.is_file() and png.is_file() and source.is_file(), f"incomplete figure {vector.name}")
-            require(pdf.read_bytes().startswith(b"%PDF") and "<svg" in vector.read_text(encoding="utf-8"),
+            pdf_data = pdf.read_bytes()
+            require(pdf_data.startswith(b"%PDF") and b"/Subtype /Image" not in pdf_data
+                    and "<svg" in vector.read_text(encoding="utf-8"),
                     f"invalid vector export {vector}")
             with Image.open(png) as raster:
                 dpi = raster.info.get("dpi", ())
@@ -224,11 +356,27 @@ def figures(root, release):
                 rows[-1][f"{kind}_sha256"] = sha256_file(path)
     require(bool(rows), "no verified figures")
     csv_table(release / "figures.csv", rows)
+    tmp = release / "phase7-figures.zip.tmp"
+    written = set()
+    with ZipFile(tmp, "w", compression=ZIP_DEFLATED, compresslevel=5) as archive:
+        archive.write(release / "figures.csv", "figures.csv")
+        for row in rows:
+            for key in ("svg", "pdf", "png", "data"):
+                name = row[key]
+                if name in written:
+                    continue
+                path = root.parent / name
+                require(sha256_file(path) == row[f"{key}_sha256"], f"{name} changed during export")
+                archive.write(path, name)
+                written.add(name)
+    with ZipFile(tmp) as archive:
+        require(len(archive.namelist()) == len(written) + 1 and archive.testzip() is None, "invalid figure archive")
+    tmp.replace(release / "phase7-figures.zip")
 
 
 def latex(path, exact, paired, log, retrieval, context):
     families = dict(zip(FAMILIES, ("BPE", "Reversible WordPiece", "Unigram"), strict=True))
-    lines = [r"\section{Compute-matched and independent validation}",
+    lines = [r"\section{Compute matching and replication}",
          r"Each compute run stayed below the reference cap of $2.3209\times10^{14}$ padded-shape proxy FLOPs.",
          "An independent replay checks every executed length and the first update beyond the cap.",
          r"\begin{center}\small\begin{tabular}{llrr}",
@@ -247,18 +395,19 @@ def latex(path, exact, paired, log, retrieval, context):
     lines.extend([r"\section{Bounded follow-up experiments}",
               ("The log-only comparison held out HDFS event templates and sessions. It also evaluated "
               "the distinct Linux and OpenSSH systems. The follow-up used one training seed.")])
-    for split in ("test", "cross_linux", "cross_openssh"):
+    for split, display in (("test", "held-out HDFS"), ("cross_linux", "Linux"), ("cross_openssh", "OpenSSH")):
         vals = {r["mode"]: float(r["bpb"]) for r in log if r["split"] == split}
-        lines.append(f"The {split.replace('_', ' ')} CA-minus-standard difference was "
+        lines.append(f"The {display} CA-minus-standard difference was "
                  f"{vals['character']-vals['standard']:+.4f} BPB.")
     lo, hi = (select(r["candidate"] for r in retrieval["runs"]) * 100 for select in (min, max))
     passes = sum(r["pass_candidate_gate"] for r in retrieval["runs"])
+    pass_text = "None" if not passes else str(passes)
     lines.append(rf"Short practice-validation candidate accuracy ranged from {lo:.2f}\% to {hi:.2f}\%. "
-             rf"{passes} of six runs reached the 80\% engineering gate. This measures a short, "
+             rf"{pass_text} of the six runs reached the 80\% engineering gate. This measures a short, "
              "balanced two-fact task. The original benchmark results remain separate.")
     spans = {r["context"]: float(r["mean_prior_codepoint_start_span"]) for r in context}
-    lines.append(f"Across the 128-, 256- and 512-token BPE caps, the mean prior code-point spans were "
-             f"{spans['128']:.1f} to {spans['256']:.1f} to {spans['512']:.1f}. "
+    lines.append(f"At the 128-, 256- and 512-token BPE caps, the mean prior code-point spans were "
+             f"{spans['128']:.1f}, {spans['256']:.1f} and {spans['512']:.1f}, respectively. "
              "The ablation matched raw targets and used one seed.")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -275,5 +424,7 @@ if __name__ == "__main__":
     compute_figures(args.root)
     if not args.compute_only:
         outputs = report(args.root, args.release)
+        primary_intervals(args.root, outputs[0])
+        pilot_figures(args.root)
         figures(args.root, args.release)
         latex(args.latex, *outputs)

@@ -138,3 +138,13 @@ $dest = "$out/task-extension/E04-s42"
 & $py -m rope_research.phase6_retrieval --benchmark $benchmark --tokenizer "$tok/bpe/tokenizer.json" --checkpoint "$dest/checkpoint.pt" --output "$dest/controls"
 ```
 
+## Phase VII scientific validation
+
+The study verified 27 original exposure-matched runs, 27 compute-matched runs,
+and 45 prospectively registered independent exposure runs. The log-system,
+short retrieval and context-length pilots provide bounded follow-up evidence.
+
+- [Results and limitations](reports/PHASE7_RESULTS.md)
+- [Reproduction commands and artifact layout](reports/PHASE7_REPRODUCTION.md)
+- [Verified experiment registry](EXPERIMENT_REGISTRY.md)
+- [Research manuscript](paper/main.tex)

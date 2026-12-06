@@ -103,7 +103,7 @@ def compile_data(tok, codec, steps, micro):
 
 
 @torch.inference_mode()
-def measure(model, validation, codec, eos, device):
+def measure(model, validation, codec, eos, device, *, audit=False):
     model.eval()
     groups, metrics = defaultdict(list), defaultdict(list)
     for row in validation:
@@ -117,22 +117,69 @@ def measure(model, validation, codec, eos, device):
                 logits, cache = model(ids, starts=positions, use_cache=True)
                 last = logits[:, -1]
                 greedy = last.argmax(-1)
-                candidate = choices.gather(1, last.gather(1, choices).argmax(-1, keepdim=True))[:, 0]
+                candidate_logits = last.gather(1, choices)
+                candidate = choices.gather(1, candidate_logits.argmax(-1, keepdim=True))[:, 0]
                 next_coords = torch.tensor([
                     codec.positions([*row[2], guess])[-1:]
                     for row, guess in zip(batch, greedy.tolist())
                 ], device=device)
                 follow = model(greedy[:, None], starts=next_coords, cache=cache)[:, -1].argmax(-1)
-            for row, g, c, follow_id in zip(batch, greedy.tolist(), candidate.tolist(), follow.tolist()):
+                diagnostics = [()] * len(batch)
+                if audit:
+                    gold = torch.tensor([[r[3]] for r in batch], device=device)
+                    true_coords = torch.tensor([codec.positions([*r[2], r[3]])[-1:] for r in batch],
+                                               device=device)
+                    true_next = model(gold, starts=true_coords, cache=cache)[:, -1].argmax(-1)
+                    at_top = candidate_logits == candidate_logits.max(-1, keepdim=True).values
+                    correct_at_top = (at_top & (choices == gold)).any(-1)
+                    ties = at_top.sum(-1)
+                    diagnostics = list(zip((ties > 1).tolist(), correct_at_top.tolist(),
+                                           (correct_at_top / ties).tolist(), (true_next == eos).tolist()))
+            for row, g, c, follow_id, extra in zip(batch, greedy.tolist(), candidate.tolist(),
+                                                   follow.tolist(), diagnostics):
                 mark = (float(c == row[3]), float(g == row[3]), float(g == row[3] and follow_id == eos),
-                        float(g == eos), float(follow_id == eos), len(row[2]))
+                        float(g == eos), float(follow_id == eos), len(row[2]), *extra)
                 metrics[row[0], row[1]].append(mark)
     model.train()
-    return [{"distractors": length, "fragmented": flag, "count": len(rows),
-             "candidate": fmean(r[0] for r in rows), "greedy_first": fmean(r[1] for r in rows),
-             "greedy_eos_exact": fmean(r[2] for r in rows), "first_eos": fmean(r[3] for r in rows),
-             "second_eos": fmean(r[4] for r in rows), "mean_prompt_tokens_with_bos": fmean(r[5] for r in rows)}
-            for (length, flag), rows in sorted(metrics.items())]
+    results = []
+    for (length, flag), rows in sorted(metrics.items()):
+        record = {"distractors": length, "fragmented": flag, "count": len(rows),
+                  "candidate": fmean(r[0] for r in rows), "greedy_first": fmean(r[1] for r in rows),
+                  "greedy_eos_exact": fmean(r[2] for r in rows), "first_eos": fmean(r[3] for r in rows),
+                  "second_eos": fmean(r[4] for r in rows), "mean_prompt_tokens_with_bos": fmean(r[5] for r in rows)}
+        if audit:
+            record.update({"tied_candidate_max": fmean(r[6] for r in rows),
+                           "optimistic_tie_credit": fmean(r[7] for r in rows),
+                           "uniform_tie_credit": fmean(r[8] for r in rows),
+                           "eos_after_teacher_forced_gold": fmean(r[9] for r in rows)})
+        results.append(record)
+    return results
+
+
+def audit_checkpoint_predictions(args):
+    from rope_research.phase6_audit import read
+
+    device = torch.device(args.device)
+    registered = read(args.output / "results.json")["runs"]
+    tok, codec = load_codec(args.tokenizer, "bpe")
+    _, validation, exposure, order, _ = compile_data(tok, codec, args.steps, args.micro)
+    measures = []
+    for result in registered:
+        mode, objective = result["architecture"]["mode"], result["objective"]
+        path = args.output / f"{mode}-{objective}" / "checkpoint.pt"
+        require(result["tokenizer_sha256"] == sha256_file(args.tokenizer)
+                and result["checkpoint_sha256"] == sha256_file(path)
+                and result["order_sha256"] == order and result["raw_bytes"] == exposure
+                and result["device"] == args.device, "positive-control audit identity changed")
+        state = torch.load(path, weights_only=True, map_location="cpu")
+        require(all(state["identity"][k] == result[k] for k in state["identity"]), "retrieval identity mismatch")
+        model = Decoder(ModelConfig(**state["identity"]["architecture"])).to(device)
+        model.load_state_dict(state["model"])
+        audited = measure(model, validation, codec, tok.token_to_id("[EOS]"), device, audit=True)
+        for new, old in zip(audited, result["validation"], strict=True):
+            require(all(new[k] == v for k, v in old.items()), "positive-control scoring replay differs")
+            measures.append({"mode": mode, "objective": objective, **new})
+    csv_table(args.output / "prediction-audit.csv", measures)
 
 
 def run(args):
@@ -250,4 +297,6 @@ if __name__ == "__main__":
     parser.add_argument("--steps", type=int, default=480)
     parser.add_argument("--micro", type=int, default=16)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
-    run(parser.parse_args())
+    parser.add_argument("--audit-only", action="store_true")
+    args = parser.parse_args()
+    (audit_checkpoint_predictions if args.audit_only else run)(args)

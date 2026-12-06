@@ -224,3 +224,5 @@ The Phase V checkpoint and evaluation definitions carry forward. The separate co
 
 The log sensitivity, short retrieval positive control and context-length pilots use separate output roots and report bounded findings. None changes the primary comparisons. The [replication plan](configs/experiments/phase7-replication-plan.md) establishes the estimand and stopping rule. [Execution and release documentation](reports/PHASE7_REPRODUCTION.md) records commands and verification.
 
+The log study holds out HDFS sessions and event templates and evaluates Linux and OpenSSH separately. It fixes the tokenizer and raw training order across three positional variants. The short retrieval positive control uses 480 updates with one-token answers and a fixed 80% validation gate across equal exposure. The context pilot uses BPE, seed 42 and approximately one million bytes at each of three token limits. The [executed study](reports/PHASE7_RESULTS.md) reports the separate scope and measured limits of these pilots.
+

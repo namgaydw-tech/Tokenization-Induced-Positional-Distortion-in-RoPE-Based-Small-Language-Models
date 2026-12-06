@@ -1,0 +1,60 @@
+\section{Sensitivity and limitations}
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{../manifests/phase7/figures/resource-quality.pdf}
+\caption{Test BPB and actual raw training exposure for all 54 original and
+compute-matched runs. Panels have separate exposure scales and share a BPB
+scale. Each point represents one training seed in one configuration.}
+\end{figure}
+
+Changing from shared to tokenizer-specific character calibration changed
+which tokenizer had the lowest mean absolute error in four of five domains.
+In code, BPE had the lowest measured error under both calibrations, based
+on 11 aligned validation intervals. Leave-one-domain-out prediction uses
+validation geometry to predict paired test BPB differences for each seed.
+Adding the mean absolute local residual to a global-mismatch predictor
+reduced average squared error, with the reduction concentrated in the
+held-out code fold. After excluding code or expressing both components per
+code point, the added predictor increased average error in both regimes.
+These exploratory fits do not support a general predictive explanation
+based on geometric alignment.
+
+The HDFS follow-up fits a new BPE tokenizer on the within-system training
+partition and holds out sessions and event templates. HDFS and cross-system
+effects share the same direction at one seed. Redaction removed HDFS
+timestamps and IP addresses, and changing the held-out system also changes
+templates and available fields. This pilot does not isolate which field or
+source difference produced the log effect.
+
+All six short retrieval fits used the same 794,924 raw training bytes.
+Chance and majority baselines were 25\%. An exact key lookup recovered
+every validation answer. The evaluation uses balanced one-token candidates
+and a second greedy step to verify EOS. An independent prediction replay
+confirmed that even giving full credit to correct candidates tied for the
+highest BF16 logit does not reach the 80\% gate. The small-scale positive
+control and the near-chance original benchmark do not establish robust
+associative retrieval.
+
+Increasing the attention cap increased raw context coverage and peak
+allocated memory. Under the bounded BPE pilot, CA-RoPE had higher
+validation BPB than both controls at all three caps. Equal raw exposure
+implied different update counts across caps. This one-seed, low-exposure
+result does not identify the effect of context length alone. No comparisons
+support claims about production throughput or larger models.
+
+\section{Reproducibility}
+The release includes the original protocol, prospective registration,
+checkpoint and evaluation hashes, optimizer and wall-time accounting,
+paired seed measurements, figure data, source provenance, and model and
+dataset cards. The frozen benchmark and exact runner commands are specified
+in the repository. External text and model checkpoints are retained in
+local research storage under their respective source terms.
+
+\section{Conclusion}
+Character-coordinate calibration changes the apparent geometric ranking of
+tokenizers. Character-aligned rotary positioning reduced mean predictive
+loss in both matched regimes and against both controls in the registered
+independent exposure replication. This evidence applies to the tested
+architecture, data and budgets. The exploratory local-rate analysis and
+retrieval results limit interpretations of why the change affects predictive
+loss and what additional capabilities it provides.

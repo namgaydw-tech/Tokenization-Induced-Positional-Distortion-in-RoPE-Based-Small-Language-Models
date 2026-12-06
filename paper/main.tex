@@ -5,18 +5,32 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study how subword segmentation changes relative position measurements and
-evaluate three positional encodings in small causal language models. We report
-byte-weighted and domain-balanced likelihood, alongside retrieval on generated
-prompts.
+Subword segmentation changes the token distance between fixed locations in a
+text. We measure how this change depends on tokenizer, domain and reference
+calibration, and test whether using decoded Unicode prefix coordinates for
+rotary position embeddings affects next-token prediction. We compare
+character-aligned, standard and globally rescaled rotary positioning in
+5.245-million-parameter causal language models with three tokenizers and five
+domains. The original and compute-matched studies each contain 27 runs,
+followed by a prospectively specified 45-run exposure-matched replication.
+Character alignment reduced mean canonical-sequence bits per byte for each
+tokenizer in both initial regimes. On five independent seeds, the paired
+mean reduction was 0.0217 bits per byte relative to global rescaling and
+0.0206 relative to standard positioning. Each fixed-sequence one-sided exact
+test gave \(p=0.03125\). The results are conditional on the shared corpus
+and model scale. Local positional residuals did not consistently predict
+held-domain improvements. A short associative retrieval pilot showed learning
+but fell below its 80\% validation threshold, and the frozen zero-shot
+benchmark produced no greedy exact matches.
 \end{abstract}
-Our setting uses rotary position embeddings \cite{su2021roformer} and compares
-subword families including BPE \cite{sennrich2016subword}, WordPiece
-\cite{schuster2012wordpiece}, and unigram segmentation \cite{kudo2018subword}.
+\noindent\textit{Keywords:} subword tokenization, rotary positions, small language models
+\input{sections/introduction}
 \input{sections/methodology}
 \IfFileExists{sections/results.generated.tex}
   {\input{sections/results.generated}}
   {\input{sections/results}}
+\input{sections/results.phase7}
+\input{sections/discussion}
 \bibliographystyle{plain}
 \bibliography{../references/references}
 \end{document}

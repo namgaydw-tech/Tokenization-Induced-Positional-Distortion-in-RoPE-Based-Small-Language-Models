@@ -1,22 +1,63 @@
-\section{Problem Formulation}
-Let $\Delta_t$ be token distance and $\Delta_c$ a raw-text character distance.
-With a scale $s>0$ estimated using training data only, the operational reference
-is $\Delta_p=\Delta_c/s$. We define $\delta=\Delta_t-\Delta_p$ and per-frequency
-phase discrepancy $D_i=1-\cos(\delta\theta_i)$, where
-$\theta_i=10000^{-2i/d}$. Raw characters are an operational coordinate, not an
-assertion of semantic distance.
+\section{Position geometry}
+Let $\Delta_t$ be token distance and $\Delta_c>0$ be the difference between
+two anchor starts in Unicode code points. For a training-derived scale
+$s>0$ in code points per token, the local token rate is
+$r=\Delta_t/\Delta_c$. The discrepancy follows identically as
+\begin{equation}
+\Delta_t-\Delta_c/s=\Delta_c(r-1/s).
+\end{equation}
+If $s_f$ is the tokenizer-specific training scale and $s_*$ is shared, the
+right side for calibration $s_*$ separates into
+$\Delta_c(r-1/s_f)+\Delta_c(1/s_f-1/s_*)$. The first term is a local
+deviation from that tokenizer's average rate. The second is a global
+calibration mismatch. A separate byte calculation replaces code-point
+lengths and scales with UTF-8 byte lengths and scales. Neither coordinate
+directly measures semantic distance. For signed discrepancy $\delta$, the
+circular quantity $1-\cos(\delta\theta_i)$ measures phase differences at
+frequency $\theta_i=10000^{-2i/d}$. Its periodicity means that increasing
+absolute distance error need not increase each frequency's circular error.
 
 \section{Character-Aligned Rotary Positioning}
 CA-RoPE applies the ordinary rotary transform at fractional coordinate
-$p_m=c_m/s$, using the start offset $c_m$ of the observed token. The standard
-baseline uses $p_m=m$; a global-rescaling baseline uses $p_m=m/g$. All scaling
-parameters are selected without test data. If $c_m=ms$, CA-RoPE reduces exactly
-to standard RoPE.
+$p_m=c_m/s_f$, where $c_m$ counts complete decoded code points in the prefix
+before the current token. Tokens that split a single code point can share
+a coordinate. The standard baseline uses $p_m=m$, and the global rescaling
+control uses $p_m=m/g$ with $g$ fitted by a training-only least-squares
+calibration. If $c_m=ms_f$, CA-RoPE reduces to standard RoPE.
 
-\section{Experimental Design}
-Three tokenizer families and three positional variants are compared with seeds
-42, 123, and 2027. One regime matches raw documents and UTF-8 exposure; another
-matches estimated FLOPs. Primary metrics are bits per byte, paired exact-match
-retrieval accuracy, mean phase discrepancy, and bytes per second. Token-level
-perplexity is not compared across tokenizer families.
+\section{Data and experimental design}
+The external corpus covers educational web text, Python code, scientific
+abstracts, system logs and mathematical problems. The original log split
+uses HDFS, Linux and OpenSSH for training, validation and test, respectively
+\cite{zhu2023loghub}. The common evaluation subset requires exact decoding
+under all three tokenizers. Canonical-sequence BPB divides negative log
+likelihood of the raw-text targets by the UTF-8 byte count and $\log 2$.
+EOS is reported separately. The domain macro average weights domains equally.
+We also pool the test targets after removing code, which accounts for
+52.15\% of the test bytes. Candidate likelihood and unconstrained greedy
+generation use the same 6,000 frozen common-fit prompts.
 
+The main decoders have four layers and 5,245,184 trainable parameters, share
+an 8,192-entry vocabulary-size constraint, and use a 256-token window and
+BF16 precision. The exposure-matched regime pairs the same seeded sequence
+of documents and includes the final whole document at the 10-million-byte
+threshold. The compute regime uses the longest prefix of optimizer updates
+within the reference cap. The proxy uses dense parameter and attention
+terms with executed padded microbatch lengths and a backward estimate
+twice the forward estimate. Scored tokens, repeated context, padding and
+updates are tracked separately. It omits optimizer arithmetic and is not a
+direct hardware FLOP measurement.
+
+\section{Statistical analysis}
+The original and compute comparisons pair positional modes within each
+tokenizer and training seed. Reported two-sided exact sign-flip tests use
+three seeds and Holm adjustment across the aggregate BPB comparisons.
+The independent exposure matrix uses seeds 314, 2718, 4096, 8191 and
+10007. For each comparator, its primary estimand averages the three
+tokenizer-specific CA-minus-comparator differences inside each seed. The
+prospectively registered fixed sequence tests global rescaling first and
+standard RoPE second, with both alternatives in the lower-BPB direction.
+We enumerate all 32 sign flips of the seed effects and report nominal
+two-sided Student-$t$ intervals. The eight-seed pooled estimates are
+descriptive. Evaluation items quantify a different level of uncertainty
+from training seeds and are not treated as independent training replicates.

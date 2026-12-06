@@ -36,7 +36,7 @@ pwsh -NoProfile -File ./scripts/phase7_continue.ps1
 
 The script compares both regimes, records the prospective fixed-seed protocol and confirms local disk capacity. It then executes and verifies the 45-run independent exposure matrix. It runs the HDFS sensitivity models, the short retrieval positive controls and the context-length ablation sequentially. Run identities, a follow-up lease and a stage journal support recovery. The 80% practice-validation threshold is assessed after the fixed retrieval budget. No matrix expands automatically.
 
-The final export is generated beneath `D:/RoPE_Research/experiments/phase7/release`. It joins the three run ledgers and indexes verified figure triplets and their underlying measurements. It also creates a standalone LaTeX results fragment for manuscript integration.
+The final export is generated beneath `D:/RoPE_Research/experiments/phase7/release`. It joins the three run ledgers, records the bounded pilot checkpoint hashes, and packages verified vector PDF, SVG, 300 DPI PNG and aggregate figure measurements in `phase7-figures.zip`. It also creates a standalone LaTeX results fragment for manuscript integration.
 
 ## Environment
 

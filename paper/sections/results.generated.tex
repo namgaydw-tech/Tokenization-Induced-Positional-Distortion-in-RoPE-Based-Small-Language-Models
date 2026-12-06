@@ -16,9 +16,9 @@ Code accounts for 52.15\% of test bytes. The macro metric weights domains equall
 An exact two-sided sign-flip test with three paired seeds has minimum attainable $p=0.25$. Example-level uncertainty cannot substitute for variation across training seeds.
 Candidate and exact-match entries are percentages on the common-fit generated prompts.
 
-CA-RoPE reduced mean byte-weighted BPB for each tokenizer. The changes were
-between \(-0.0221\) and \(-0.0164\) against standard RoPE and between
-\(-0.0197\) and \(-0.0112\) against global rescaling. Macro and no-code
+CA-RoPE reduced mean byte-weighted BPB for each tokenizer. Relative to
+standard RoPE the reductions were 0.0164--0.0221 BPB. Relative to global
+rescaling they were 0.0112--0.0197 BPB. Macro and no-code
 averages retained the direction of these changes. All six exact paired
 tests on byte-weighted BPB yielded unadjusted \(p=0.25\), and the
 Holm-adjusted primary comparisons yielded \(p=1\). These estimates describe
@@ -45,6 +45,5 @@ frozen benchmark. It covers one training seed and one tokenizer family.
 
 The estimated-compute pilot kept each tokenizer within 0.44\% of a
 10-TFLOP cap using a recorded padded-shape arithmetic proxy. Raw exposure
-varied from 410,975 to 441,933 bytes under that cap. This is a resource
-feasibility result. Section-level predictive comparisons use the
-exposure-matched protocol.
+varied from 410,975 to 441,933 bytes under that cap. The pilot established
+feasibility for the subsequent full compute-matched comparison.

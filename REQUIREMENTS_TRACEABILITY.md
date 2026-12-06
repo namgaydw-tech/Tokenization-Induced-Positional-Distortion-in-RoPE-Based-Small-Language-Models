@@ -38,3 +38,6 @@
 | Register independent seed replication before initiating training | [Fixed estimand and stopping rule](configs/experiments/phase7-replication-plan.md) · [Activation record](manifests/phase7/replication-registration.json) |
 | Audit calibration, local fragmentation and held-domain sensitivity | [Calibration measurements](manifests/phase7/calibration-by-domain.csv) · [Held-domain fits](manifests/phase7/geometry-held-domain.csv) |
 | Audit venue, licensing and evidence boundaries | [IICIT-2027 requirements](reports/PHASE7_VENUE.md) · [Model and dataset cards](reports/PHASE7_CARDS.md) |
+| Test the prospectively registered contrasts | [Seed estimates](manifests/phase7/replication-seed-effects.csv) · [Exact tests and uncertainty](manifests/phase7/replication-primary.json) |
+| Validate log-system sensitivity and bounded follow-ups | [Log BPB](manifests/phase7/log-sensitivity.csv) · [Retrieval inference audit](manifests/phase7/retrieval-prediction-audit.csv) · [Context-length measurements](manifests/phase7/context-ablation.csv) |
+| Verify publication exports and update research manuscript | [Figure and measurement catalog](manifests/phase7/figure-catalog.csv) · [LaTeX source](paper/main.tex) |

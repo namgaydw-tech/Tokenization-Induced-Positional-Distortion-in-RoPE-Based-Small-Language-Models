@@ -1,0 +1,30 @@
+\section{Introduction}
+Rotary position embeddings (RoPE) relate tokens by rotating queries and keys
+at position-dependent phases \cite{su2021roformer}. A fixed text span can
+have different token counts under BPE \cite{sennrich2016subword}, WordPiece
+\cite{schuster2012wordpiece}, or unigram segmentation \cite{kudo2018subword}.
+The resulting relative distances change even when the locations in the raw
+text are held fixed. We measure how shared and tokenizer-specific calibrations
+change the apparent ordering of tokenizers, then compare the predictive
+effects of three position choices while controlling raw exposure or estimated
+compute. A prospectively specified independent seed matrix tests the primary
+paired BPB contrasts.
+
+\section{Related work}
+DCARPE links fragmentation to distance distortion in multilingual machine
+translation and uses input-dependent features to modulate an additive
+relative attention bias \cite{selialia2026dcarpe}. Our causal decoder uses
+the observed prefix and a fixed calibration for the rotary coordinates.
+Position Interpolation uses a global linear scale on token indices to extend
+the context of pretrained models \cite{chen2023position}. The global control
+here is fitted to training coordinates and serves as a comparison in
+from-scratch training.
+
+Gigant et al.\ investigate assigning subword positions to bytes within a
+byte-prediction system \cite{gigant2026decoupling}. The relationship is
+direct at the level of changing coordinates across granularities. We retain
+subword prediction and use decoded Unicode prefix coordinates. SpaceByte and
+compute-optimal tokenization studies address efficiency and compression
+\cite{slagle2024spacebyte,limisiewicz2026compute}. Our contribution is a
+controlled empirical comparison across input domains, calibration choices
+and fixed budgets.

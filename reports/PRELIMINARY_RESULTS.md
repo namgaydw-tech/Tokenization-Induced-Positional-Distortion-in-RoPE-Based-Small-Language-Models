@@ -391,3 +391,5 @@ rows. The full compute-matched queue remains a separate opt-in experiment.
 ## Phase VII compute-matched comparison
 
 All 27 compute-matched runs passed the artifact and padded-shape replay audits. Mean character-aligned minus standard RoPE test BPB ranged from −0.0169 to −0.0130 across tokenizer families. Against global rescaling it ranged from −0.0191 to −0.0162. The three-seed exact probabilities remained 0.25 before and 1.00 after Holm adjustment. [Detailed results and domain sensitivity](PHASE7_COMPUTE.md)
+
+The separate, prospective five-seed exposure replication reduced mean BPB by 0.0217 versus global rescaling and 0.0206 versus standard RoPE. Both fixed-sequence one-sided exact tests gave 0.03125. The HDFS follow-up retained the directional log difference at one seed. All six retrieval positive controls fell below the 80% practice-validation gate. CA-RoPE increased validation BPB in the one-seed, 1-million-byte BPE context ablation at all three caps. [Complete Phase VII results](PHASE7_RESULTS.md)

@@ -1,0 +1,22 @@
+\section{Compute matching and replication}
+Each compute run stayed below the reference cap of $2.3209\times10^{14}$ padded-shape proxy FLOPs.
+An independent replay checks every executed length and the first update beyond the cap.
+\begin{center}\small\begin{tabular}{llrr}
+\toprule Tokenizer & Comparator & Exposure $\Delta$BPB & Compute $\Delta$BPB \\ \midrule
+BPE & rescaled & -0.0112 & -0.0162 \\
+BPE & standard & -0.0164 & -0.0130 \\
+Unigram & rescaled & -0.0159 & -0.0191 \\
+Unigram & standard & -0.0184 & -0.0141 \\
+Reversible WordPiece & rescaled & -0.0197 & -0.0162 \\
+Reversible WordPiece & standard & -0.0221 & -0.0169 \\
+\bottomrule\end{tabular}\end{center}
+Negative differences favour CA-RoPE. Each row averages three paired seeds. These comparisons remain exploratory.
+The five-seed independent contrast against rescaled was -0.0217 BPB (nominal 95\% t interval [-0.0266, -0.0168], fixed-sequence exact $p=0.03125$).
+The five-seed independent contrast against standard was -0.0206 BPB (nominal 95\% t interval [-0.0248, -0.0163], fixed-sequence exact $p=0.03125$).
+\section{Bounded follow-up experiments}
+The log-only comparison held out HDFS event templates and sessions. It also evaluated the distinct Linux and OpenSSH systems. The follow-up used one training seed.
+The held-out HDFS CA-minus-standard difference was -1.2095 BPB.
+The Linux CA-minus-standard difference was -2.4899 BPB.
+The OpenSSH CA-minus-standard difference was -2.3725 BPB.
+Short practice-validation candidate accuracy ranged from 49.48\% to 73.44\%. None of the six runs reached the 80\% engineering gate. This measures a short, balanced two-fact task. The original benchmark results remain separate.
+At the 128-, 256- and 512-token BPE caps, the mean prior code-point spans were 261.8, 463.1 and 841.8, respectively. The ablation matched raw targets and used one seed.

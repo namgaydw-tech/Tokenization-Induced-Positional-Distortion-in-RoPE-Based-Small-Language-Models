@@ -1,0 +1,13 @@
+series,x,value,count
+character,validation,6.509758387913986,17
+character,test,4.101175001429268,259
+character,cross_linux,9.922162194001988,736
+character,cross_openssh,9.369758059751181,503
+rescaled,validation,7.737392658228378,17
+rescaled,test,5.310441374708222,259
+rescaled,cross_linux,12.541981903248471,736
+rescaled,cross_openssh,11.842096729784744,503
+standard,validation,7.745935494989883,17
+standard,test,5.310702195023211,259
+standard,cross_linux,12.412061844903095,736
+standard,cross_openssh,11.74224512416944,503
