@@ -81,3 +81,6 @@ on source, tests and scripts. The CUDA environment also passed `pip check`.
   The three practice checkpoints share one training-order hash and
   199,140 raw exposure bytes. Pretrained hashes were unchanged.
 
+## Phase VII compute verification
+
+An independent audit matched all 27 original checkpoint/evaluation pairs to the previously published ledger. The compute-matched queue produced 27 complete and hash-verified bundles. All optimizer-step shape histories reconciled to the padded-shape proxy. The first excluded update in each run would have exceeded the shared cap. The independent exposure plan and artifact contract were recorded before its training queue started. [Comparison report](PHASE7_COMPUTE.md) · [Activation record](../manifests/phase7/replication-registration.json)

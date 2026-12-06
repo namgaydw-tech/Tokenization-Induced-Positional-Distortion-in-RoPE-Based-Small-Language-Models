@@ -41,3 +41,12 @@ rows are updated only after evidence is preserved.
 losslessly under the shared byte-level decoder. No cross-tokenizer likelihood
 comparison is authorized from this smoke artifact.
 
+## Phase VII compute and independent replication
+
+| Series | Run identity | Exposure rule | Audit |
+|---|---|---|---|
+| Original exposure | E01–E09 × 42, 123, 2027 | 10 million raw bytes with whole-document overrun | [27 unchanged bundles](manifests/phase7/exposure-verified-runs.csv) |
+| Compute-matched | E01–E09 × 42, 123, 2027 in separate compute root | At most 232,092,325,183,488 padded-shape proxy FLOPs | [27 verified bundles](manifests/phase7/compute-verified-runs.csv), [independent shape replay](manifests/phase7/compute-shapes.csv) |
+| Independent exposure | E01–E09 × 314, 2718, 4096, 8191, 10007 in separate replication root | Same 10-million-byte rule as original exposure | [Prospectively registered fixed 45-run matrix](manifests/phase7/replication-registration.json) |
+
+The log-system sensitivity, short positive retrieval control and context-length ablation are separate bounded series. [Procedures and commands](reports/PHASE7_REPRODUCTION.md)

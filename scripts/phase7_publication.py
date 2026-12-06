@@ -20,6 +20,46 @@ def csv_rows(path):
         return list(csv.DictReader(stream))
 
 
+def compute_figures(root):
+    from matplotlib import pyplot as plt
+
+    analysis = root / "analysis"
+    output = analysis / "summary-figures"
+    output.mkdir(exist_ok=True)
+    labels = dict(zip(FAMILIES, ("BPE", "Reversible WordPiece", "Unigram"), strict=True))
+    colors = {"standard": "#314B70", "character": "#B64631", "rescaled": "#18796D"}
+    modes = {"standard": "Standard", "character": "CA-RoPE", "rescaled": "Rescaled"}
+    points = []
+    for regime in ("exposure", "compute"):
+        audit = read(analysis / regime / "verification.json")
+        rows = csv_rows(analysis / regime / "verified-runs.csv")
+        require(len(rows) == audit["complete"] == 27 and not audit["pending"], f"{regime}: incomplete")
+        points.extend({"regime": regime, "tokenizer": row["family"], "mode": row["mode"],
+                       "seed": row["seed"], "training_megabytes": float(row["bytes"]) / 1e6,
+                       "test_bpb": float(row["bpb_byte_weighted"])} for row in rows)
+    fig, axes = plt.subplots(1, len(FAMILIES), sharey=True, figsize=(9.2, 3.55), layout="constrained")
+    for ax, family in zip(axes, FAMILIES, strict=True):
+        for mode, color in colors.items():
+            for regime, marker in (("exposure", "o"), ("compute", "s")):
+                selected = [r for r in points if (r["tokenizer"], r["mode"], r["regime"]) == (family, mode, regime)]
+                ax.scatter([r["training_megabytes"] for r in selected], [r["test_bpb"] for r in selected],
+                           color=color, marker=marker, alpha=0.80, edgecolors="white", linewidths=0.3,
+                           label=f"{modes[mode]} · {regime}")
+        ax.set_title(labels[family], loc="left", fontweight="bold", fontsize=10)
+        ax.grid(axis="y", color="#dfe5eb", linewidth=0.6)
+        ax.set_axisbelow(True)
+        ax.tick_params(labelsize=8)
+    axes[0].set_ylabel("Byte-weighted test BPB")
+    fig.supxlabel("Actual raw training exposure (decimal MB)", fontsize=10)
+    handles, legend = axes[0].get_legend_handles_labels()
+    fig.legend(handles, legend, loc="outside upper center", ncols=3, fontsize=8, frameon=False)
+    fig.savefig(output / "resource-quality.pdf")
+    fig.savefig(output / "resource-quality.svg")
+    fig.savefig(output / "resource-quality.png", dpi=300)
+    plt.close(fig)
+    csv_table(output / "resource-quality.csv", points)
+
+
 def report(root, release):
     analysis = root / "analysis"
     regimes = {}
@@ -226,9 +266,14 @@ def latex(path, exact, paired, log, retrieval, context):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("root", type=Path)
-    cli.add_argument("--release", type=Path, required=True)
-    cli.add_argument("--latex", type=Path, required=True)
+    cli.add_argument("--release", type=Path)
+    cli.add_argument("--latex", type=Path)
+    cli.add_argument("--compute-only", action="store_true")
     args = cli.parse_args()
-    outputs = report(args.root, args.release)
-    figures(args.root, args.release)
-    latex(args.latex, *outputs)
+    if not args.compute_only and not (args.release and args.latex):
+        cli.error("the complete export requires --release and --latex")
+    compute_figures(args.root)
+    if not args.compute_only:
+        outputs = report(args.root, args.release)
+        figures(args.root, args.release)
+        latex(args.latex, *outputs)

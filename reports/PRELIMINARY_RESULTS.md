@@ -388,3 +388,6 @@ six control evaluation hashes. The local pilot outputs include learning
 curves, fragmentation-conditioned tables and the underlying control Parquet
 rows. The full compute-matched queue remains a separate opt-in experiment.
 
+## Phase VII compute-matched comparison
+
+All 27 compute-matched runs passed the artifact and padded-shape replay audits. Mean character-aligned minus standard RoPE test BPB ranged from −0.0169 to −0.0130 across tokenizer families. Against global rescaling it ranged from −0.0191 to −0.0162. The three-seed exact probabilities remained 0.25 before and 1.00 after Holm adjustment. [Detailed results and domain sensitivity](PHASE7_COMPUTE.md)
