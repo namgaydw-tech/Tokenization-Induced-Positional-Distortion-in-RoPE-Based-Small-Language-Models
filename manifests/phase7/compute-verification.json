@@ -1,0 +1,11 @@
+{
+  "complete": 27,
+  "pending": [],
+  "cap": 232092325183488,
+  "optimizer_seconds": 5052.127135601914,
+  "last_segment_wall_seconds": 7060.729600900001,
+  "bytes": 262641801,
+  "steps": 165624,
+  "estimated_flops": 6265858464276480,
+  "protocol_sha256": "f8151521cca97e78d01e26804d1fd8814cfdb5b409c5479149a4b7e50baefa10"
+}
