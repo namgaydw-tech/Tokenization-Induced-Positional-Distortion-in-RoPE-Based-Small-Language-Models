@@ -1,0 +1,51 @@
+{
+  "registered_inputs": {
+    "plan": "e97a5fc1d1a6af8bebf4ba8978a7d180a55fb17bc317706ae255494e90f5155b",
+    "configuration": "aa8bc4537b2be869bf1ff1bd985ca9169253e1405f25caeb221450e0205a89e9",
+    "original_configuration": "f8151521cca97e78d01e26804d1fd8814cfdb5b409c5479149a4b7e50baefa10",
+    "original_gate": "9973d21749250afd3b3db750ead07ef3b211b12de00631ddf5f4dbdc20c37506",
+    "exposure_ledger": "fd98d55f7528367fe861dd07b560fb68bc1a7cc3b079f007b5bcab60d7c4f392",
+    "compute_ledger": "5f6e41e6a064e378e8050de8bcd3233ed981bd82ead5f209da20a0020dcad23f",
+    "compute_shapes": "214f48fdf56f8272fcdef4b6004dc85eae2bca32b032316062dc6cd34ff07ea2",
+    "paired_regimes": "23555eca53840157d944c4ba6664d6395074fdd35c3bf05ac7ae67e309c8fa0c",
+    "corpus": "af21abf9f9dd0309e30094a14ffd81be1ccc041f8e79218366a24898ecf52d60",
+    "benchmark": "01efd986ab41b3d594a780db7ddd9d6859aa85786dbcf221fbcb9c662495b27e",
+    "fit": "b7e9fbe1a6d7ec6c1c33f4fa77a822dace6f1de0976eccd55f152a6d6c40466e",
+    "analysis": "59d3d4bc486a9c870646e2e4a4c24525e676daf04e273ca467644ade951f3ea1",
+    "training": "9e843626f1cbc5843441d396b9d596addc0549c9fa5cb45b2182d9d778ca7174",
+    "queue": "cb06e6ab54e8f127bd26eb4fea12a7d06aab891c8f70b947c1935afec81ee82e",
+    "train": "994bc3649ecaee74f5e31531c492b3a2f15cede43bb4636075c45699e56832f0",
+    "validation": "fc05c0a645fe7ef3f535907f03d6a5b716b7e556abd0187f7ef0c1b7441cb61f",
+    "test": "0dd494df2cdcc461a173a6aab666179c2fc3625cca4a3b0c8d41eeacade53552",
+    "registration": "2ad54dc7afb948c4edcd67553b216e8cbd0d70c44983abc2507c5a1bf95ef1f6",
+    "frozen_bpe": "77ea0258f76031e2f1cdbcfd3010aea2d86bb211fd248b86706b3d62fd30f9b4",
+    "frozen_wordpiece_reversible": "7a5f0cc3086e875fbafac6a5afb4710bf7509828fabe5584ffc48591412f085c",
+    "frozen_unigram": "b2c4421bda8af0be0f8e1faa5b6a24d9cc99c96c45bbd38c8b982c8100a3d32c"
+  },
+  "vocabulary": {
+    "foundation": {
+      "fits": 20,
+      "corpus_sha256": "af21abf9f9dd0309e30094a14ffd81be1ccc041f8e79218366a24898ecf52d60",
+      "registered_measurement_files": 19
+    },
+    "scalability": {
+      "fits": 20,
+      "corpus_sha256": "b5cec126ce7f6bd6c0f07f79b3cd155738194947cc1bb910a8080b00a9be40d6",
+      "registered_measurement_files": 2
+    }
+  },
+  "figures": {
+    "reported_sets": 87,
+    "unique_measured_sets": 80
+  },
+  "core_runs": {
+    "exposure": 27,
+    "compute": 27,
+    "replication": 45
+  },
+  "bounded_pilots": {
+    "retrieval": 6,
+    "context": 9,
+    "logs": 3
+  }
+}
