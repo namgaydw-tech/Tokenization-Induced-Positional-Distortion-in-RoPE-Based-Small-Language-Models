@@ -123,7 +123,12 @@ try {
         $wallRate = $null
         if (Test-Path "$out/compute-wall.json") {
             $wall = Read-Json "$out/compute-wall.json"
-            $wallRate = (([DateTimeOffset]$wall.end) - ([DateTimeOffset]$wall.start)).TotalHours / 27
+            $hours = (([DateTimeOffset]$wall.end) - ([DateTimeOffset]$wall.start)).TotalHours
+            if (Test-Path "$out/compute-first-segment.json") {
+                $earlier = Read-Json "$out/compute-first-segment.json"
+                $hours += (([DateTimeOffset]$earlier.end) - ([DateTimeOffset]$earlier.start)).TotalHours
+            }
+            $wallRate = $hours / 27
         }
         Save-Json $registrationPath ([ordered]@{
             registered_at = [DateTimeOffset]::Now.ToString('o')

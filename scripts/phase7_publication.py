@@ -48,8 +48,13 @@ def report(root, release):
                        "end_to_end_wall_minutes": None} for label, state in regimes.items()}
     if (root / "compute-wall.json").is_file():
         wall = read(root / "compute-wall.json")
-        timings["Compute"]["end_to_end_wall_minutes"] = (
-            datetime.fromisoformat(wall["end"]) - datetime.fromisoformat(wall["start"])).total_seconds() / 60
+        start, end = (datetime.fromisoformat(wall[field]) for field in ("start", "end"))
+        timings["Compute"]["end_to_end_wall_minutes"] = (end - start).total_seconds() / 60
+        if (root / "compute-first-segment.json").is_file():
+            earlier = read(root / "compute-first-segment.json")
+            first, stopped = (datetime.fromisoformat(earlier[field]) for field in ("start", "end"))
+            timings["Compute"]["end_to_end_wall_minutes"] += (stopped - first).total_seconds() / 60
+            timings["Compute"]["offline_gap_minutes"] = (start - stopped).total_seconds() / 60
     stages = [json.loads(line) for line in (root / "stages.jsonl").read_text().splitlines() if line]
     intervals = {}
     for row in stages:
@@ -66,6 +71,9 @@ def report(root, release):
         wall_label = f"{wall:.2f}" if wall is not None else "Unobserved"
         md.append(f"| {label} | {state['complete']} | {state['bytes']:,} | {state['steps']:,} | "
                   f"{time['optimizer_minutes']:.2f} | {wall_label} |")
+    if gap := timings["Compute"].get("offline_gap_minutes"):
+        md.extend(["", (f"Compute queue wall time sums the observed queue segments and excludes a "
+                        f"{gap:.2f}-minute gap between the original stop and recovery.")])
     md.extend(["", ("Queue wall time includes evaluation and startup. The original resumed queue's "
                "optimizer history is complete, but one pre-restart wall segment is unavailable."), "",
                "## Byte-weighted comparisons", "",
